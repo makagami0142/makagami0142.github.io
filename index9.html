@@ -1,0 +1,335 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>雪国: декабрь в Ma Kagami</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Alegreya:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 雪国, a winter train. The hero is the tunnel from Kawabata's first line; each meeting is a real Tokyo station shown as a 駅名標 station sign along one snowy line; the reward is a 駅スタンプ帳 that fills toward an お年玉 envelope. Light = snowy morning, dark = snowy night with lit windows. */
+:root{
+  --bg:#edf1f4; --paper:#fbfcfd; --ink:#1b2532; --muted:#586577; --rule:#d2dae2;
+  --aka:#b02a39; --ai:#2b4d7d; --matsu:#2f6150; --tint:#f7e3e5; --snow:#a8b9cb; --band:#2b4d7d; --bandfg:#ffffff;
+  --jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --head:"Alegreya","Shippori Mincho",Georgia,serif;
+  --body:"Manrope","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d131c; --paper:#151d29; --ink:#e8edf3; --muted:#9daabb; --rule:#283445;
+  --aka:#ee6d77; --ai:#93b4e8; --matsu:#86c3a7; --tint:#3a1d24; --snow:#e6edf5; --band:#2f548a; --bandfg:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d131c; --paper:#151d29; --ink:#e8edf3; --muted:#9daabb; --rule:#283445;
+  --aka:#ee6d77; --ai:#93b4e8; --matsu:#86c3a7; --tint:#3a1d24; --snow:#e6edf5; --band:#2f548a; --bandfg:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding-block:36px 64px;display:grid;gap:64px}
+.jp{font-family:var(--jp)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font:700 clamp(24px,3.2vw,32px)/1.2 var(--head);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+h2 .jp{font-weight:700;color:var(--aka);font-size:.72em;letter-spacing:.08em}
+section{display:grid;gap:22px}
+.lead{color:var(--muted);max-width:64ch;margin:0}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:22px;min-width:0}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--aka);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
+@media (max-width:800px){.hero{grid-template-columns:1fr}}
+.hero .copy{display:grid;gap:18px;min-width:0}
+.brand{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-weight:700}
+.brand span{color:var(--muted);font-weight:400;font-size:14px}
+.hero h1{display:grid;gap:10px}
+.hero h1 .jp{font-size:clamp(72px,14vw,132px);line-height:1;font-weight:800;letter-spacing:.06em}
+.hero h1 .jp em{font-style:normal;color:var(--aka)}
+.hero h1 .ru{font:700 clamp(22px,3.2vw,30px)/1.25 var(--head)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:14px}
+.chip.m{background:var(--aka);border-color:var(--aka);color:var(--paper);font-weight:700}
+.scene{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:stretch}
+.scene .art{border-radius:6px;overflow:hidden;line-height:0;border:1px solid var(--rule);max-width:100%}
+.scene .art svg{width:100%;height:auto;display:block}
+.quote{writing-mode:vertical-rl;font-family:var(--jp);font-weight:700;font-size:19px;letter-spacing:.14em;line-height:1.9;color:var(--ink);padding:4px 0;max-height:330px}
+.quote small{font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.qru{grid-column:1/-1;color:var(--muted);font-size:13.5px;margin:0}
+
+/* line of stations */
+.line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;position:relative}
+@media (max-width:900px){.line{grid-template-columns:1fr}}
+.st{display:grid;gap:16px;align-content:start;padding:0 0 22px;overflow:hidden}
+.sign{background:#fff;color:#1b2532;border-bottom:1px solid var(--rule);display:grid;gap:0;text-align:center}
+.sign .num{display:flex;justify-content:space-between;padding:10px 14px 0;font-size:12px;font-weight:700;letter-spacing:.08em;color:#586577}
+.sign .num b{color:#b02a39;font-family:var(--jp)}
+.sign .kan{font-family:var(--jp);font-weight:800;font-size:40px;line-height:1.15;padding:6px 10px 0;letter-spacing:.06em}
+.sign .kana{font-family:var(--jp);font-weight:700;font-size:15px;letter-spacing:.2em}
+.sign .rom{font-size:12px;letter-spacing:.14em;color:#586577;padding-bottom:10px;text-transform:uppercase}
+.sign .band{display:grid;grid-template-columns:1fr 1fr;background:var(--band);color:var(--bandfg);font-family:var(--jp);font-size:13px;font-weight:700;padding:6px 12px}
+.sign .band span:last-child{text-align:right}
+.st .in{display:grid;gap:14px;padding:0 22px}
+.st .meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.meta .d{font-weight:700;font-variant-numeric:tabular-nums}
+.meta .sk{font-family:var(--jp);color:var(--muted);font-size:13px;width:100%}
+.st h3{font-family:var(--jp);font-weight:800;font-size:28px;line-height:1.15}
+.st .sub{color:var(--muted);font-size:14px;margin-top:-6px}
+.st ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14.5px}
+.st li{display:grid;grid-template-columns:14px 1fr;gap:8px}
+.st li svg{margin-top:5px;color:var(--ai)}
+.st li b{font-family:var(--jp);font-weight:700}
+.bars{display:grid;gap:6px;font-size:13.5px;background:var(--bg);border-radius:4px;padding:10px 12px}
+.bars div{display:grid;grid-template-columns:5.2em 1fr;gap:8px}
+.bars .k{font-family:var(--jp);font-weight:700;color:var(--matsu)}
+.bars span:last-child{color:var(--muted)}
+.ann{font-family:var(--jp);font-size:14px;color:var(--ai);font-weight:700}
+
+/* stamp book */
+.save{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+@media (max-width:800px){.save{grid-template-columns:1fr}}
+.book{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;overflow:hidden}
+.page{display:grid;justify-items:center;align-content:space-between;gap:12px;padding:20px 8px;border-right:1px dashed var(--rule);min-height:250px;text-align:center}
+.page:last-child{border-right:0}
+.page .v{writing-mode:vertical-rl;font-family:var(--jp);font-weight:700;font-size:20px;letter-spacing:.15em;min-height:6.5em}
+.page .dt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stamp{width:74px;height:74px;border-radius:50%;border:1.5px dashed var(--rule);display:grid;place-content:center;color:var(--rule)}
+.stamp svg{width:58px;height:58px}
+.page.on .stamp{border:0;color:var(--aka);transform:rotate(-10deg)}
+.page.on .v{color:var(--aka)}
+.pop{animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(1.7) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+.dlg{display:grid;gap:14px;align-content:start}
+.who{font-size:12px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+.say{font-family:var(--jp);font-weight:700;font-size:23px;line-height:1.45;min-height:68px}
+.tr{color:var(--muted);font-size:14px;margin-top:-8px}
+.yn{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:9px 20px;cursor:pointer;font-family:var(--jp);font-weight:700;font-size:17px;background:var(--aka);color:var(--paper)}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.prize{border-top:1px solid var(--rule);padding-top:14px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.prize strong{font:700 20px/1.3 var(--head);display:block}
+.prize p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.pochi{width:64px;height:92px;position:relative}
+.pochi svg{width:100%;height:100%;display:block}
+.pochi .flap{transform-origin:32px 4px;transition:transform .5s}
+.pochi.open .flap{transform:scaleY(-1)}
+.pochi .ticket{transition:transform .5s .2s}
+.pochi.open .ticket{transform:translateY(-26px)}
+.reset{justify-self:start;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+
+/* how */
+.how{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media (max-width:800px){.how{grid-template-columns:1fr}}
+.tl div{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.tl div:first-child{padding-top:0}.tl div:last-child{border-bottom:0;padding-bottom:0}
+.tl .m{font-weight:700;color:var(--aka);font-variant-numeric:tabular-nums}
+.tl p{margin:0;font-size:15px;font-weight:600}.tl p small{display:block;color:var(--muted);font-size:13.5px;font-weight:400}
+.stat{display:grid;gap:9px;align-content:start}
+.stat h3{font:700 19px var(--head)}
+.stat .row{display:grid;grid-template-columns:6.5em 1fr;gap:10px;font-size:15px}
+.stat .row .k{color:var(--muted)}
+.stat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+/* vocab */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:14px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--ai);color:var(--paper);border-color:var(--ai)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.vc{perspective:800px;height:118px;cursor:pointer;background:none;border:0;padding:0;text-align:center}
+.vc .i{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.vc.flip .i{transform:rotateY(180deg)}
+.f{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule);border-radius:6px;background:var(--paper);display:grid;place-content:center;gap:4px;padding:10px}
+.f.b{transform:rotateY(180deg);background:var(--tint);border-color:var(--aka)}
+.f .w{font-family:var(--jp);font-weight:700;font-size:21px;line-height:1.25}
+.f .r{font-family:var(--jp);color:var(--aka);font-size:14px}
+.f .t{font-size:14px;font-weight:500}
+.hint{color:var(--muted);font-size:13px;margin:0}
+
+.join{display:grid;gap:10px;border-top:4px solid var(--ai)}
+.join p{margin:0;max-width:62ch}
+.join .jp{font-size:24px;font-weight:700}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--rule);padding-top:16px}
+@media (prefers-reduced-motion:reduce){.vc .i,.pochi .flap,.pochi .ticket{transition:none}.pop{animation:none}#snow{display:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="flake" viewBox="-50 -50 100 100"><g stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none">
+<g id="arm"><path d="M0 0 V-44"/><path d="M0 -26 L-12 -38 M0 -26 L12 -38"/></g>
+<use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol>
+</defs></svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="copy">
+      <div class="brand">Ma Kagami <span>разговорный клуб японского · декабрь 2026</span></div>
+      <h1><span class="jp">雪<em>国</em></span><span class="ru">Зимний поезд японского: три станции до Нового года</span></h1>
+      <p class="lead">Декабрь в Японии называют 師走, «месяц, когда бегают даже учителя». Мы садимся в зимний поезд и делаем три остановки: книжный квартал 神保町, вокзал 東京, откуда синкансэны разъезжаются по всем 47 префектурам, и конечная 明治神宮前, где в новогоднюю ночь стоят в очереди на 初詣. На каждой станции ставишь 駅スタンプ, а за три штампа на финале получаешь お年玉.</p>
+      <div class="chips"><span class="chip m">13 · 20 · 27 декабря</span><span class="chip">воскресенье, вечером</span><span class="chip">60 минут</span><span class="chip">онлайн</span><span class="chip">4–6 человек</span><span class="chip">N4</span></div>
+    </div>
+    <div class="scene">
+      <div class="quote" lang="ja">国境の長いトンネルを抜けると雪国であった。<small>川端康成『雪国』</small></div>
+      <div class="art"><svg viewBox="0 0 320 340" role="img" aria-label="Поезд выезжает из тоннеля в заснеженную долину ночью">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2d4a"/><stop offset=".7" stop-color="#3d5a85"/><stop offset="1" stop-color="#7d97ba"/></linearGradient></defs>
+<rect width="320" height="340" fill="url(#sky)"/>
+<circle cx="250" cy="62" r="20" fill="#f4f1e6"/><circle cx="258" cy="56" r="18" fill="#2a3f62" opacity=".35"/>
+<path d="M0 180 L60 110 L105 150 L160 80 L230 160 L280 120 L320 150 V340 H0Z" fill="#c9d6e6"/>
+<path d="M160 80 L140 104 L152 100 L160 110 L170 98 L182 104Z" fill="#ffffff"/><path d="M60 110 L46 128 L58 124 L66 130Z" fill="#ffffff"/>
+<path d="M0 210 Q40 160 110 170 Q150 176 170 230 V340 H0Z" fill="#e8eef5"/>
+<path d="M40 262 V222 a34 34 0 0 1 68 0 V262Z" fill="#141c28"/>
+<path d="M36 262 V222 a38 38 0 0 1 76 0 V262" fill="none" stroke="#8796a8" stroke-width="5"/>
+<path d="M0 262 H320 V340 H0Z" fill="#f3f6fa"/>
+<g stroke="#8796a8" stroke-width="2"><path d="M0 276 H320"/><path d="M0 284 H320"/></g>
+<g stroke="#a7b3c2" stroke-width="2"><path d="M20 274 v12 M48 274 v12 M76 274 v12 M104 274 v12 M132 274 v12 M160 274 v12 M188 274 v12 M216 274 v12 M244 274 v12 M272 274 v12 M300 274 v12"/></g>
+<rect x="86" y="228" width="160" height="44" rx="8" fill="#eef2f6"/>
+<rect x="232" y="228" width="40" height="44" rx="14" fill="#eef2f6"/>
+<rect x="86" y="258" width="186" height="6" fill="#b02a39"/>
+<g fill="#ffd98a"><rect x="100" y="237" width="22" height="14" rx="2"/><rect x="130" y="237" width="22" height="14" rx="2"/><rect x="160" y="237" width="22" height="14" rx="2"/><rect x="190" y="237" width="22" height="14" rx="2"/></g>
+<rect x="244" y="236" width="20" height="13" rx="4" fill="#2a3f62"/>
+<circle cx="268" cy="262" r="3" fill="#fff6cc"/>
+<path d="M270 262 L320 250 V274Z" fill="#fff6cc" opacity=".25"/>
+<path d="M86 228 h160" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<g fill="#ffffff"><path d="M200 300 q20 -12 40 0Z"/><path d="M20 310 q30 -14 60 0Z"/></g>
+<g fill="#2f4a3e"><path d="M290 262 L280 262 L285 238Z"/><path d="M302 262 L292 262 L297 230Z"/></g>
+<g fill="#ffffff"><path d="M282 252 L288 252 L285 244Z"/><path d="M294 248 L300 248 L297 238Z"/></g>
+<rect x="150" y="300" width="6" height="30" fill="#5b4a3e"/><rect x="138" y="292" width="30" height="12" rx="2" fill="#2b4d7d"/><text x="153" y="301" text-anchor="middle" font-family="Shippori Mincho,serif" font-size="8" font-weight="700" fill="#fff">雪国</text>
+</svg></div>
+      <p class="qru">«Поезд миновал длинный тоннель на границе двух провинций, и мы оказались в снежной стране». Первая строка романа Кавабаты. На первой станции угадаем её в викторине, а на второй узнаем, какие две старые провинции разделяет этот 国境.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="map">
+    <h2 id="map"><span class="jp">路線図</span>Маршрут: три станции</h2>
+    <div class="line" id="line"></div>
+  </section>
+
+  <section aria-labelledby="save">
+    <h2 id="save"><span class="jp">駅スタンプ帳</span>Ритуал и награда</h2>
+    <p class="lead">В Японии почти на каждой станции стоит своя печать 駅スタンプ, и люди собирают их в тетрадку. У нас так же. В конце встречи ведущий просит каждого сказать одну фразу о сегодняшнем вечере, потом спрашивает про штамп и объявляет следующую станцию. Попробуй прямо здесь.</p>
+    <div class="save">
+      <div class="card book" id="slots" aria-live="polite"></div>
+      <div class="card dlg">
+        <div class="who">ПРОВОДНИК</div>
+        <div class="say" id="say" lang="ja">今日のひとことを どうぞ。</div>
+        <div class="tr" id="sayTr">Скажи одну фразу о сегодняшнем вечере.</div>
+        <div class="yn" id="yn"></div>
+        <div class="prize">
+          <div class="pochi" id="pochi"><svg viewBox="0 0 64 92" aria-hidden="true">
+            <g class="ticket"><rect x="10" y="10" width="44" height="40" rx="2" fill="var(--paper)" stroke="var(--rule)"/><text x="32" y="28" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="700" font-size="9" fill="var(--aka)">無料</text><text x="32" y="40" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="8" fill="var(--ink)">60 мин</text></g>
+            <rect x="2" y="4" width="60" height="86" rx="3" fill="var(--aka)"/>
+            <path class="flap" d="M2 4 H62 L32 26Z" fill="var(--aka)" stroke="var(--paper)" stroke-width="1.5" stroke-linejoin="round"/>
+            <text x="32" y="58" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="800" font-size="13" fill="var(--paper)">お年玉</text>
+            <use href="#flake" x="22" y="66" width="20" height="20" color="var(--paper)"/>
+          </svg></div>
+          <div><strong>Три штампа = お年玉</strong><p>На финале 27 декабря открываешь конверт ぽち袋, а там бесплатное индивидуальное занятие со мной на 60 минут, на твою тему. Плюс всем, кто доехал до конечной, сертификат 修了証 с темами и навыками серии.</p></div>
+        </div>
+        <button class="reset" type="button" id="reset">Очистить демо-штампы</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how"><span class="jp">一時間</span>Как проходит станция</h2>
+    <div class="how">
+      <div class="card tl">
+        <div><span class="m">0–5</span><p>「まもなく…」<small>Проводник объявляет станцию, и мы входим в тему: каждый здоровается и отвечает на вопрос дня.</small></p></div>
+        <div><span class="m">5–12</span><p>トーク по кругу<small>Разминка на тему станции, с образцом ответа на экране.</small></p></div>
+        <div><span class="m">12–23</span><p>Слова и грамматика<small>Слова ты получишь заранее в PDF, на встрече их только оживляем.</small></p></div>
+        <div><span class="m">23–53</span><p>日本語だけタイム<small>Полчаса ролевых, споров и игр только на японском. Говорят все, в парах и по кругу. Перешёл на русский, говоришь すみません и продолжаешь.</small></p></div>
+        <div><span class="m">53–60</span><p>今日のひとこと и штамп<small>Одна фраза о вечере от каждого, 駅スタンプ, объявление следующей станции и домашка-голосовое на 30 секунд.</small></p></div>
+      </div>
+      <div class="card stat">
+        <h3>Кто, где, когда</h3>
+        <div class="row"><span class="k">Уровень</span><span>N4: уже говоришь о прошлом и планах</span></div>
+        <div class="row"><span class="k">Группа</span><span>4–6 человек, каждому 10+ минут речи</span></div>
+        <div class="row"><span class="k">Где</span><span>онлайн, Zoom</span></div>
+        <div class="row"><span class="k">Когда</span><span>вечером по воскресеньям: 13, 20 и 27 декабря, 60 минут</span></div>
+        <div class="row"><span class="k">Заранее</span><span>PDF со словами за пару дней до станции</span></div>
+        <p>Можно сесть в поезд и на одну станцию: каждая встреча самостоятельная. お年玉 получают те, у кого все три штампа.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="vocab">
+    <h2 id="vocab"><span class="jp">ことば</span>Слова заранее</h2>
+    <div class="tabs" role="tablist" id="vtabs"></div>
+    <p class="hint">Нажми на карточку, чтобы увидеть чтение и перевод. Полный список придёт в PDF перед встречей.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section aria-labelledby="join">
+    <h2 id="join"><span class="jp">ご乗車</span>Как записаться</h2>
+    <div class="card join">
+      <span class="jp">いっしょに 雪国へ 行きませんか？</span>
+      <p>Напиши в чат клуба или мне в личку в канале Ma Kagami: как тебя зовут и на какие станции едешь. Мест в вагоне 4–6, поэтому лучше сразу на все три.</p>
+    </div>
+  </section>
+
+  <footer>Разговорный клуб Telegram-канала Ma Kagami · серия 雪国, декабрь 2026. Штампы на этой странице демонстрационные и хранятся только в твоём браузере.</footer>
+</div>
+<script>
+const ST=[
+ {kan:"神保町",kana:"じんぼうちょう",rom:"Jimbocho",no:"第1駅",prev:"← トンネル",next:"東京 →",date:"вс, 13 декабря",short:"13.12",sk:"大雪のころ · «большой снег» по старому календарю",
+  title:"本の虫",sub:"Книги, писатели и японские книжные лавки",ann:"「まもなく、神保町、神保町です。」",
+  acts:[["覆面本","книга в обложке ブックカバー: по первой строке угадываем японскую классику и автора"],["書店員のおすすめ","ролевая в книжной лавке: покупатель просит книгу под свой случай, продавец советует"],["ビブリオバトル","минута про любимую книгу, вопросы, и группа выбирает チャンプ本"]],
+  gram:"〜たことがあります · 〜という本 · 〜ほうがいいですよ · 〜てみたい",bring:"любимую книгу на любом языке и мысль, что сказать о ней за минуту",
+  w:[["本屋","ほんや","книжный магазин"],["古本屋","ふるほんや","букинист"],["作家","さっか","писатель"],["小説","しょうせつ","роман"],["漫画","まんが","манга"],["文庫本","ぶんこぼん","карманное издание"],["立ち読み","たちよみ","читать стоя в магазине"],["積読","つんどく","покупать книги и не читать"],["栞","しおり","закладка"],["書き出し","かきだし","первая строка"],["あらすじ","あらすじ","краткое содержание"],["おすすめ","おすすめ","рекомендация"]]},
+ {kan:"東京",kana:"とうきょう",rom:"Tokyo",no:"第2駅",prev:"← 神保町",next:"明治神宮前 →",date:"вс, 20 декабря",short:"20.12",sk:"冬至の前 · самые длинные ночи года",
+  title:"にっぽん47きっぷ",sub:"Административное деление Японии: префектуры, регионы, 名物 и 方言",ann:"「まもなく、東京、東京です。」",
+  acts:[["観光大使","каждый получает «родную» префектуру и минуту рекламирует её, остальные расспрашивают"],["旅行会社","ролевая «турагент и клиент»: у клиента тайные пожелания, агент подбирает префектуру по карте"],["方言とふるさと納税","пробуем фразы на 関西弁 и придумываем подарок 返礼品 для своего родного города"]],
+  gram:"〜で一番〜 · 〜より〜のほうが · 〜で有名です · 〜なら〜がいいと思います",bring:"название своего родного города и одна вещь, которой он знаменит",
+  w:[["都道府県","とどうふけん","префектуры Японии"],["県","けん","префектура"],["地方","ちほう","регион"],["県庁所在地","けんちょうしょざいち","административный центр"],["人口","じんこう","население"],["名物","めいぶつ","фирменное блюдо, местная знаменитость"],["お土産","おみやげ","сувенир"],["温泉","おんせん","горячий источник"],["方言","ほうげん","диалект"],["ふるさと","ふるさと","родные места"],["出身","しゅっしん","родом из"],["おすすめ","おすすめ","рекомендация"]]},
+ {kan:"明治神宮前",kana:"めいじじんぐうまえ",rom:"Meiji-jingumae",no:"終点",prev:"← 東京",next:"2027 →",date:"вс, 27 декабря",short:"27.12",sk:"冬至のころ · после зимнего солнцестояния",
+  title:"お正月",sub:"Японский Новый год: от 大掃除 до 初詣",ann:"「まもなく、終点、明治神宮前です。」",
+  acts:[["除夜の鐘","на каждый удар колокола называешь свой 煩悩 уходящего года и что изменишь в новом"],["おせちと年賀状","собираем свой 重箱 с пожеланиями, пишем 年賀状 соседу и читаем вслух"],["おばあちゃんの家で","ролевая за праздничным столом: родственники засыпают вопросами, а ты вручаешь お年玉"]],
+  gram:"〜たり〜たりします · 〜前に / 〜てから · 〜ようと思います · 〜ますように · 〜ことにしました",bring:"свой 今年の漢字 (один иероглиф про твой 2026) и одна цель на 2027",
+  w:[["大晦日","おおみそか","последний день года"],["お正月","おしょうがつ","новогодние праздники"],["年越しそば","としこしそば","новогодняя лапша"],["除夜の鐘","じょやのかね","108 ударов колокола"],["初詣","はつもうで","первое посещение храма"],["おせち料理","おせちりょうり","новогодняя еда в коробках"],["お年玉","おとしだま","новогодние деньги детям"],["年賀状","ねんがじょう","новогодняя открытка"],["福袋","ふくぶくろ","мешок-сюрприз"],["初日の出","はつひので","первый рассвет года"],["抱負","ほうふ","планы и решения на год"],["よいお年を","よいおとしを","хорошего Нового года"]]}
+];
+const flake='<svg width="12" height="12" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#flake"/></svg>';
+document.getElementById("line").innerHTML=ST.map(s=>`<article class="card st">
+ <div class="sign" aria-label="Табличка станции ${s.kan}"><div class="num"><span>${s.no==="終点"?"終点 · финал":s.no}</span><b>雪国線</b></div><div class="kan">${s.kan}</div><div class="kana">${s.kana}</div><div class="rom">${s.rom}</div><div class="band"><span>${s.prev}</span><span>${s.next}</span></div></div>
+ <div class="in"><div class="meta"><span class="d">${s.date}</span><span class="sk">${s.sk}</span></div>
+ <h3>${s.title}</h3><div class="sub">${s.sub}</div>
+ <div class="ann" lang="ja">${s.ann}</div>
+ <ul>${s.acts.map(a=>`<li>${flake}<span><b>${a[0]}</b>: ${a[1]}</span></li>`).join("")}</ul>
+ <div class="bars"><div><span class="k">文法</span><span>${s.gram}</span></div><div><span class="k">持ち物</span><span>${s.bring}</span></div></div></div>
+</article>`).join("");
+
+let cur=0;
+function renderCards(){
+ const t=document.getElementById("vtabs");t.innerHTML="";
+ ST.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",i===cur);b.textContent=c.kan+" · "+c.title;b.onclick=()=>{cur=i;renderCards()};t.appendChild(b);});
+ const el=document.getElementById("cards");el.innerHTML="";
+ ST[cur].w.forEach(([w,r,ru])=>{const b=document.createElement("button");b.type="button";b.className="vc";b.setAttribute("aria-label",w+": "+r+", "+ru);
+  b.innerHTML=`<div class="i"><div class="f"><div class="w">${w}</div></div><div class="f b"><div class="r">${r}</div><div class="t">${ru}</div></div></div>`;
+  b.onclick=()=>b.classList.toggle("flip");el.appendChild(b);});
+}
+function stampSvg(s){return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/><use href="#flake" x="34" y="14" width="32" height="32"/><text x="50" y="66" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="800" font-size="${s.kan.length>3?13:18}" fill="currentColor">${s.kan}</text><text x="50" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="9" fill="currentColor">${s.short}</text></svg>`;}
+let st=[false,false,false];
+try{const s=JSON.parse(localStorage.getItem("yukiguni-stamps"));if(Array.isArray(s)&&s.length===3)st=s;}catch(e){}
+function store(){try{localStorage.setItem("yukiguni-stamps",JSON.stringify(st))}catch(e){}}
+function renderSlots(popIdx){
+ document.getElementById("slots").innerHTML=ST.map((s,i)=>`<div class="page${st[i]?" on":""}"><span class="dt">${s.no}</span><span class="v">${s.kan}</span><span class="stamp${i===popIdx?" pop":""}" aria-label="${st[i]?"штамп стоит":"пусто"}">${stampSvg(s)}</span><span class="dt">${s.short}</span></div>`).join("");
+ document.getElementById("pochi").classList.toggle("open",st.every(Boolean));
+}
+let ac=null;
+function chime(notes){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;notes.forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.92);t+=.18;});}catch(e){}}
+function say(j,ru){document.getElementById("say").textContent=j;document.getElementById("sayTr").textContent=ru;}
+const LINES=["本屋さんで 立ち読みを してみたいです。","北海道に 行ってみたいです。","来年は 日本語で 本を 読む つもりです。"];
+function buttons(list){const y=document.getElementById("yn");y.innerHTML="";list.forEach(([t,cls,fn])=>{const b=document.createElement("button");b.type="button";b.className="btn"+(cls?" alt":"");b.textContent=t;b.onclick=fn;y.appendChild(b);});}
+function step1(){
+ const i=st.indexOf(false);
+ if(i===-1){say("終点です。よいお年を！","Все три штампа стоят: お年玉 открыт.");buttons([]);return;}
+ say("今日のひとことを どうぞ。","Скажи одну фразу о сегодняшнем вечере.");
+ buttons([[LINES[i],0,()=>{chime([523]);step2(i);}]]);
+}
+function step2(i){
+ say("スタンプを 押しますか？","Ставим штамп станции "+ST[i].kan+"?");
+ buttons([["はい、お願いします！",0,()=>{st[i]=true;store();renderSlots(i);chime([660,880,990]);
+   if(i===2){say("終点です。よいお年を！","Три штампа: открывай お年玉, там бесплатное занятие на 60 минут.");chime([523,659,784,1047]);buttons([]);}
+   else{say("次は、"+ST[i+1].kan+"です。","Следующая станция: "+ST[i+1].kan+", "+ST[i+1].short+".");buttons([["次の駅へ",1,step1]]);}}],
+  ["いいえ",1,()=>{chime([330,247]);say("え？ 雪国で 迷子に なりますよ…","Без штампа можно заблудиться в снежной стране. Подумай ещё раз.");}]]);
+}
+document.getElementById("reset").onclick=()=>{st=[false,false,false];store();renderSlots();step1();};
+renderCards();renderSlots();step1();
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.getElementById("snow"),x=c.getContext("2d");let W,H,F=[],col="#a8b9cb",n=0;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;}rs();addEventListener("resize",rs);
+for(let i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.3+Math.random()*.8,ph:Math.random()*6});
+function f(){if(n++%60===0)col=getComputedStyle(document.documentElement).getPropertyValue("--snow").trim()||col;
+x.clearRect(0,0,W,H);x.fillStyle=col;x.globalAlpha=.7;F.forEach(p=>{p.y+=p.v;p.ph+=.012;p.x+=Math.sin(p.ph)*.4;if(p.y>H+5){p.y=-5;p.x=Math.random()*W;}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();});requestAnimationFrame(f);}f();})();
+</script>
+</body></html>
