@@ -1,0 +1,652 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>本の虫 · 神保町駅</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Golos+Text:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Yomogi&display=swap">
+<style>
+/* Layout: an evening in a Jimbōchō bookshop on the 雪国 winter line. Header = night platform with snow and the 駅名標 sign; below, one column of "shop corners" in meeting order: the masked bunko on the counter, the shelves, the till, the battle table, the stamp book. Books are real objects: bunko proportions 105:148, kraft ブックカバー, 帯 bands, vertical text, handwritten POP. */
+:root{
+  --bg:#edf1f4; --paper:#fbfcfd; --ink:#1b2532; --muted:#586577; --rule:#d2dae2; --soft:#e4e9ee;
+  --ai:#2b4d7d; --ai-soft:#dde6f2; --aka:#b02a39; --aka-soft:#f7e3e5;
+  --kraft:#c9a273; --kraft-deep:#8d6a43; --kraft-ink:#3b2a18; --pop:#fff4b8; --pop-ink:#2a2418;
+  --night:#141c2b; --night-ink:#e8edf3; --night-muted:#9daabb;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --ru:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Yomogi","Zen Kaku Gothic New",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d131c; --paper:#151d29; --ink:#e8edf3; --muted:#9daabb; --rule:#283445; --soft:#1c2533;
+  --ai:#93b4e8; --ai-soft:#1d2a40; --aka:#ee6d77; --aka-soft:#3a1d24;
+  --kraft:#b48d5e; --kraft-deep:#d6b386; --kraft-ink:#2b1e10; --pop:#f3e7a6; --pop-ink:#2a2418;
+  --night:#0a0f18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d131c; --paper:#151d29; --ink:#e8edf3; --muted:#9daabb; --rule:#283445; --soft:#1c2533;
+  --ai:#93b4e8; --ai-soft:#1d2a40; --aka:#ee6d77; --aka-soft:#3a1d24;
+  --kraft:#b48d5e; --kraft-deep:#d6b386; --kraft-ink:#2b1e10; --pop:#f3e7a6; --pop-ink:#2a2418;
+  --night:#0a0f18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--ru)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+ruby rt{font-size:.5em;color:var(--muted);font-family:var(--jp);font-weight:400}
+html.nofuri rt{visibility:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.jp{font-family:var(--jp)}
+.muted{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+
+/* header: night platform */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--night)}
+header{background:var(--night);color:var(--night-ink);position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header rt{color:var(--night-muted)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .wrap{position:relative;padding-block:28px 26px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center}
+.sign{background:#fbfcfd;color:#1b2532;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden}
+.sign rt{color:#586577}
+.sign .top{padding:16px 18px 8px;text-align:center;position:relative}
+.sign .num{position:absolute;left:14px;top:14px;border:3px solid #2b4d7d;border-radius:8px;width:46px;text-align:center;font:700 12px/1 var(--ru);padding:5px 0 4px;color:#2b4d7d}
+.sign .num b{display:block;font-size:20px;margin-top:1px}
+.sign .kana{font:700 16px var(--jp);letter-spacing:.35em;color:#586577}
+.sign .kan{font:800 clamp(44px,8vw,72px)/1.05 var(--display);letter-spacing:.12em}
+.sign .lat{font:500 14px var(--ru);letter-spacing:.2em;color:#586577}
+.sign .band{background:#2b4d7d;color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:700 15px var(--jp);padding:7px 12px;gap:8px}
+.sign .band rt{color:#c9d6ea}
+.sign .band .r{text-align:right}
+.sign .band .line{font:600 11px var(--ru);letter-spacing:.12em;opacity:.85;text-align:center}
+.ttl .ep{display:inline-flex;gap:8px;align-items:center;border:1px solid #ee6d77;color:#ee6d77;border-radius:999px;padding:3px 14px;font:700 14px var(--jp)}
+.ttl .ep rt{color:#ee6d77}
+.ttl h1{font:800 clamp(52px,9vw,96px)/1.1 var(--display);letter-spacing:.06em;margin-top:10px}
+.ttl h1 rt{font-size:.25em;letter-spacing:.3em}
+.ttl .sub{font:500 13px var(--ru);letter-spacing:.24em;text-transform:uppercase;color:var(--night-muted)}
+.ttl .meta{margin-top:12px;color:#c7d0dc;font-size:15px;max-width:52ch}
+.ttl .lnk{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px}
+.ttl .lnk a{color:#c9d9f2}
+@media (max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* toolbar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:6px;align-items:center;padding-block:8px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;text-decoration:none;color:var(--ink);font:700 14px var(--jp);padding:5px 10px;border-radius:999px}
+.bar a:hover{background:var(--soft)}
+.bar a rt{display:none}
+.bar .sp{flex:1}
+.tg{flex:none;border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13px}
+.tg[aria-pressed="true"]{background:var(--ai);color:var(--paper);border-color:var(--ai)}
+
+main .wrap{padding-block:8px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+section{min-width:0;grid-template-columns:minmax(0,1fr)}
+section{scroll-margin-top:64px;display:grid;gap:16px}
+.sh{display:grid;gap:4px}
+.sh .t{font:600 12px var(--ru);letter-spacing:.14em;text-transform:uppercase;color:var(--aka)}
+.sh h2{font:700 clamp(30px,5vw,40px)/1.25 var(--display)}
+.sh h2 small{font:500 16px var(--ru);color:var(--muted);margin-left:10px;letter-spacing:0}
+.sh p{color:var(--muted);max-width:68ch}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.lbl{font:600 12px var(--ru);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.say{font:700 20px/1.9 var(--jp)}
+.btn{border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:9px 16px;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--ai)}
+.btn.primary{background:var(--ai);border-color:var(--ai);color:var(--paper)}
+.btn.primary rt{color:inherit;opacity:.8}
+.btn.aka{background:var(--aka);border-color:var(--aka);color:var(--paper)}
+.btn.sm{padding:5px 11px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dlg{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.dlg li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;font:400 17px/1.95 var(--jp)}
+.dlg li b{font:700 13px/2.6 var(--jp);color:var(--ai)}
+.dlg li.c b{color:var(--aka)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* host */
+.host{display:none}
+.host.on{display:grid}
+.host .panel{border:2px dashed var(--aka)}
+.host h3{font:600 22px var(--ru)}
+.host ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.host .hook{background:var(--aka-soft);border-radius:8px;padding:12px 14px;margin-top:6px}
+
+/* 入店: masked bunko */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+@media (max-width:760px){.shop{grid-template-columns:minmax(0,1fr)}}
+.ann{background:var(--ai-soft);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.ann .say{color:var(--ai)}
+.book{width:250px;max-width:100%;aspect-ratio:105/148;border-radius:3px 6px 6px 3px;position:relative;background:var(--kraft);color:var(--kraft-ink);box-shadow:inset 10px 0 0 rgba(0,0,0,.12),0 14px 26px rgba(20,28,43,.25);overflow:hidden;justify-self:center;transition:transform .5s}
+.book.flip{animation:flip .6s}
+@keyframes flip{0%{transform:rotateY(70deg);opacity:.2}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.book.flip{animation:none}}
+.book .pat{position:absolute;inset:0;opacity:.55}
+.p-stripe{background:repeating-linear-gradient(90deg,transparent 0 14px,var(--kraft-deep) 14px 16px)}
+.p-dots{background:radial-gradient(circle,var(--kraft-deep) 2px,transparent 2.5px) 0 0/14px 14px}
+.p-check{background:repeating-conic-gradient(var(--kraft-deep) 0 25%,transparent 0 50%) 0 0/24px 24px;opacity:.25!important}
+.p-wave{background:radial-gradient(circle at 50% 100%,transparent 9px,var(--kraft-deep) 10px 11px,transparent 12px) 0 0/24px 12px}
+.p-grid{background:linear-gradient(var(--kraft-deep) 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,var(--kraft-deep) 1px,transparent 1px) 0 0/18px 100%;opacity:.35!important}
+.p-diag{background:repeating-linear-gradient(45deg,transparent 0 10px,var(--kraft-deep) 10px 12px)}
+.p-plain{background:none}
+.p-snow{background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/22px 22px,radial-gradient(circle,#fff 1.4px,transparent 2px) 11px 11px/22px 22px;opacity:.8!important}
+.p-cross{background:linear-gradient(45deg,transparent 46%,var(--kraft-deep) 46% 54%,transparent 54%) 0 0/20px 20px,linear-gradient(-45deg,transparent 46%,var(--kraft-deep) 46% 54%,transparent 54%) 0 0/20px 20px;opacity:.35!important}
+.p-kraft{background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.05) 3px 4px)}
+.book .line{position:absolute;top:8%;right:12%;bottom:24%;left:12%;writing-mode:vertical-rl;font:700 17px/1.75 var(--display);background:#fbf7ef;color:#1b2532;padding:12px 8px;border-radius:2px;overflow:hidden}
+.book .line rt{color:#6b6255}
+.book .obi{position:absolute;left:0;right:0;bottom:0;height:20%;background:var(--aka);color:#fff;display:grid;place-items:center;font:700 13px var(--jp);letter-spacing:.2em;white-space:nowrap}
+.book .stamp{position:absolute;left:8px;bottom:23%;writing-mode:vertical-rl;font:700 11px var(--display);color:var(--aka);border:1.5px solid var(--aka);padding:4px 2px;border-radius:2px;background:#fbf7efcc}
+.book.empty .line{display:grid;place-items:center;font:500 15px var(--ru);writing-mode:horizontal-tb;color:#586577;text-align:center}
+.cnt{font:600 13px var(--ru);color:var(--muted);text-align:center;margin-top:8px}
+
+/* question cards */
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.q{text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.q .j{font:700 17px/1.9 var(--jp)}
+.q .a{font:400 15px/1.9 var(--jp);color:var(--muted);border-top:1px dashed var(--rule);padding-top:4px}
+.q.used{opacity:.45}
+.q.pick{border-color:var(--aka);box-shadow:0 0 0 2px var(--aka)}
+
+/* stores */
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.store{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px 16px 16px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.store .nm{writing-mode:vertical-rl;font:800 22px/1.25 var(--display);color:var(--ai);border-left:2px solid var(--ai-soft);padding-left:8px;max-height:220px}
+.store .nm rt{font-size:.45em}
+.store .pl{font:600 12px var(--ru);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.store .j{font:400 16px/1.95 var(--jp);margin-top:4px}
+.store .r{font-size:14px;color:var(--muted);margin-top:6px}
+.cult{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.cult div{border-top:3px solid var(--kraft);padding-top:8px}
+.cult b{font:700 17px var(--jp);display:block}
+.cult span{font-size:14px;color:var(--muted)}
+
+/* first lines + shelf */
+.shelf{display:flex;gap:4px;align-items:flex-end;overflow-x:auto;padding:10px 12px 0;background:var(--soft);border-radius:10px 10px 0 0;border-bottom:10px solid var(--kraft-deep)}
+.spine{flex:none;writing-mode:vertical-rl;font:700 15px/1.2 var(--display);padding:12px 6px;border-radius:3px 3px 0 0;color:#fbfcfd;display:flex;justify-content:space-between;gap:10px;min-height:190px;transition:transform .3s}
+.spine rt{color:#dfe6ef}
+.spine small{font:400 11px var(--jp);opacity:.85}
+.spine.lit{transform:translateY(-12px);box-shadow:0 0 0 3px var(--aka)}
+.lines{display:grid;gap:10px}
+.fl{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.fl .t{font:700 20px/1.9 var(--display)}
+.fl .ans{display:none;border-top:1px dashed var(--rule);padding-top:10px;gap:6px}
+.fl.open .ans{display:grid}
+.fl .ans h4{font:700 18px var(--jp)}
+.fl .ans h4 span{font:500 14px var(--ru);color:var(--muted);margin-left:8px}
+.fl .ans p{font-size:15px;max-width:72ch}
+.fl .ans .qq{font:700 16px/1.9 var(--jp);color:var(--aka)}
+.talk{margin:0;padding-left:22px;display:grid;gap:6px;font:400 17px/1.9 var(--jp)}
+
+/* timer */
+.timer{background:var(--night);color:var(--night-ink);border-radius:12px;padding:22px 20px;display:grid;gap:12px;justify-items:center;text-align:center}
+.timer rt{color:var(--night-muted)}
+.timer h3{font:700 26px var(--display)}
+.timer .clock{font:700 clamp(56px,12vw,96px)/1 var(--ru);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.timer .btn{background:transparent;border-color:#3a475c;color:var(--night-ink)}
+.timer .btn[aria-pressed="true"],.timer .btn.primary{background:#2b4d7d;border-color:#2b4d7d;color:#fff}
+.timer .rule{color:#c7d0dc;max-width:52ch}
+
+/* POP shelf */
+.kyaku{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;gap:8px}
+.kyaku .card{font:700 19px/1.9 var(--jp);background:var(--aka-soft);border-radius:8px;padding:10px 14px;min-height:3.8em}
+.kyaku .card small{display:block;font:400 13px var(--ru);color:var(--muted)}
+.pops{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.pop{background:var(--pop);color:var(--pop-ink);border-radius:2px;padding:12px 12px 10px;display:grid;gap:6px;align-content:start;box-shadow:0 2px 0 rgba(0,0,0,.08);position:relative}
+.pop:nth-child(3n+1){transform:rotate(-1.2deg)}
+.pop:nth-child(3n+2){transform:rotate(.9deg)}
+.pop::before{content:"";position:absolute;top:-6px;left:50%;width:44px;height:12px;margin-left:-22px;background:rgba(160,180,210,.55)}
+.pop rt{color:#6b6255}
+.pop .ph{font:400 18px/1.75 var(--hand)}
+.pop .bk{font:700 15px/1.8 var(--jp);border-top:1px dashed #b9a978;padding-top:4px}
+.pop .bk small{display:block;font:400 12px var(--jp);color:#5c5442}
+.pop .tags{display:flex;flex-wrap:wrap;gap:4px}
+.pop .tags span{font:400 12px var(--jp);border:1px solid #b9a978;border-radius:99px;padding:0 7px}
+.pop .tags rt{display:none}
+.pop .ru{font-size:12px;color:#5c5442}
+
+/* battle */
+.bbgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.bbgrid{grid-template-columns:minmax(0,1fr)}}
+.tpl{font:400 17px/2.1 var(--jp)}
+.tpl b{color:var(--ai);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--rule);border-radius:99px;padding:2px 10px;font:400 15px/1.9 var(--jp);background:var(--paper)}
+.chips small{font:400 12px var(--ru);color:var(--muted);margin-left:4px}
+.pres{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto auto;gap:6px;align-items:center}
+.pr input{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:7px 9px;font-size:15px;min-width:0;width:100%}
+.pr .v{display:flex;align-items:center;gap:4px}
+.pr .v b{font:700 18px var(--ru);font-variant-numeric:tabular-nums;min-width:1.4em;text-align:center}
+.pr.win{background:var(--aka-soft);border-radius:8px}
+@media (max-width:520px){.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr input{grid-column:span 1}}
+.stage{background:var(--night);color:var(--night-ink);border-radius:12px;padding:18px;display:grid;gap:8px;justify-items:center;text-align:center}
+.stage rt{color:var(--night-muted)}
+.stage .who{font:700 18px var(--jp)}
+.stage .ph{font:600 13px var(--ru);letter-spacing:.14em;text-transform:uppercase;color:#ee6d77}
+.stage .clock{font:700 64px/1 var(--ru);font-variant-numeric:tabular-nums}
+.stage .btn{background:transparent;border-color:#3a475c;color:var(--night-ink)}
+.champ{display:none;border:2px solid var(--aka);border-radius:12px;padding:16px;text-align:center;gap:6px}
+.champ.on{display:grid}
+.champ .k{font:800 28px var(--display);color:var(--aka)}
+.champ .b{font:700 22px var(--jp)}
+
+/* finale */
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+@media (max-width:820px){.fin{grid-template-columns:minmax(0,1fr)}}
+.shiori-wrap{display:grid;gap:12px;justify-items:center}
+.shiori{width:130px;min-height:330px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;position:relative;padding:34px 12px 16px;display:flex;justify-content:center;box-shadow:0 8px 20px rgba(20,28,43,.12)}
+.shiori::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--ai)}
+.shiori::after{content:"";position:absolute;top:-34px;left:50%;width:2px;height:48px;background:var(--aka)}
+.shiori .q{writing-mode:vertical-rl;font:700 20px/1.6 var(--display);border:0;background:none;padding:0;display:block}
+.shiori .a{writing-mode:vertical-rl;font:400 12px/1.4 var(--jp);color:var(--muted);margin-right:6px;border:0;padding:0}
+.shout{font-size:14px;color:var(--muted);text-align:center;max-width:34ch}
+.stampbook{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px;display:grid;gap:12px}
+.stampbook h3{font:800 24px var(--display)}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{aspect-ratio:1;border:2px dashed var(--rule);border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;font:700 14px var(--jp);color:var(--muted);padding:8px}
+.cell small{display:block;font:500 11px var(--ru)}
+.cell.on{color:transparent}
+.cell.on rt{color:transparent}
+.cell svg{pointer-events:none;position:absolute;inset:2%;width:96%;height:96%;opacity:0;transform:scale(1.5) rotate(-12deg)}
+.cell.on svg{opacity:1;transform:rotate(-8deg);transition:transform .25s cubic-bezier(.3,1.6,.6,1),opacity .15s}
+@media (prefers-reduced-motion:reduce){.cell.on svg{transition:none}}
+.next{background:var(--ai);color:#fff;border-radius:8px;padding:10px 14px;font:700 18px/1.9 var(--jp)}
+.next rt{color:#c9d6ea}
+
+/* words */
+.wgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.wg h3{font:700 20px var(--jp);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wg h3 small{font:400 14px var(--ru);color:var(--muted)}
+.wl{display:grid;margin-top:8px}
+.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--rule);align-items:baseline}
+.w .j{font:700 18px/1.8 var(--jp)}
+.w .r{font-size:14px;color:var(--muted)}
+.react{display:flex;flex-wrap:wrap;gap:8px}
+.react span{background:var(--paper);border:1px solid var(--rule);border-radius:99px;padding:4px 12px;font:700 16px/1.9 var(--jp)}
+.react small{font:400 12px var(--ru);color:var(--muted);margin-left:6px}
+.gcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gc h3{font:700 20px var(--jp)}
+.gc .what{font-size:14px;color:var(--aka);font-weight:600;margin-top:2px}
+.gc ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.gc li .j{font:400 16px/1.9 var(--jp);display:block}
+.gc li .r{font-size:13px;color:var(--muted)}
+.gc .how{font-size:14px;margin-top:8px;border-top:1px dashed var(--rule);padding-top:6px}
+.gc .ask{font-size:14px;color:var(--ai);margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fact h3{font:700 18px var(--jp)}
+.fact p{font-size:15px;margin-top:4px}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+footer .wrap{padding-block:20px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--ai)}
+</style>
+
+<header>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sign" role="img" aria-label="Табличка станции 神保町">
+      <div class="top">
+        <div class="num"><ruby>雪<rt>ゆき</rt></ruby><b>01</b></div>
+        <div class="kana">じんぼうちょう</div>
+        <div class="kan">神保町</div>
+        <div class="lat">Jimbōchō</div>
+      </div>
+      <div class="band"><span>← <ruby>雪国<rt>ゆきぐに</rt></ruby></span><span class="line">雪国線</span><span class="r"><ruby>東京<rt>とうきょう</rt></ruby> →</span></div>
+    </div>
+    <div class="ttl">
+      <span class="ep"><ruby>雪国<rt>ゆきぐに</rt></ruby> · <ruby>第<rt>だい</rt></ruby>1<ruby>駅<rt>えき</rt></ruby></span>
+      <h1><ruby>本<rt>ほん</rt></ruby>の<ruby>虫<rt>むし</rt></ruby></h1>
+      <div class="sub">Ma Kagami · にほんご クラブ</div>
+      <p class="meta">Японские книги, книжные лавки и любимые произведения. Воскресенье, 13 декабря · N4 · онлайн, 60 минут. Возьмите с собой любимую книгу: о ней будет одна минута в ビブリオバトル.</p>
+      <div class="lnk"><a href="https://claude.ai/artifact/TU5rKo5ixSbRMwfJkPeV31" target="_blank" rel="noopener">Весь декабрь: линия 雪国 →</a><span>дальше: 20.12 <ruby>東京<rt>とうきょう</rt></ruby><ruby>駅<rt>えき</rt></ruby></span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Разделы">
+  <div class="wrap">
+    <a href="#enter"><ruby>入店<rt>にゅうてん</rt></ruby></a><a href="#mushi"><ruby>本<rt>ほん</rt></ruby>の<ruby>虫<rt>むし</rt></ruby></a><a href="#honya"><ruby>本屋<rt>ほんや</rt></ruby>めぐり</a><a href="#kakidashi"><ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>し</a><a href="#mise"><ruby>本屋<rt>ほんや</rt></ruby>さんで</a><a href="#battle">ビブリオバトル</a><a href="#musubi">スタンプ</a><a href="#words">ことば</a><a href="#grammar">ぶんぽう</a><a href="#facts"><ruby>豆知識<rt>まめちしき</rt></ruby></a>
+    <span class="sp"></span>
+    <button class="tg" id="furi" aria-pressed="true">ふりがな</button>
+    <button class="tg" id="snd" aria-pressed="true">おと</button>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<section id="host" class="host" aria-label="Для ведущего">
+  <div class="panel">
+    <h3>Для ведущего</h3>
+    <p class="note" style="margin-top:6px">Этот блок видно только по ссылке с <b>#host</b> в конце. Участникам отправляйте ссылку без него и не показывайте этот блок в демонстрации экрана.</p>
+    <ul>
+<li>0–4 · Жмите «Объявить станцию»: 「まもなく、神保町、神保町です。」 Каждого гостя встречайте как продавец, по диалогу «У кассы». Кнопка «いらっしゃいませ» оборачивает книгу: гость читает первую строку вслух. Попросите запомнить свою строку (или сделать скриншот).</li><li>4–10 · 本の虫チェック: цепочкой. Вы задаёте вопрос первому, он отвечает и спрашивает следующего. Через 2–3 вопроса попросите кого-то пересказать: 「〜さんは、〜そうです。」 Под конец: «у кого больше всех 積読?».</li><li>10–18 · 本屋めぐり: прочитайте по одной фразе с шести карточек (2 мин). Комнаты по двое на 4 минуты: выбрать один магазин, партнёр спорит через 〜のほうが. Общий зал: пара называет магазин и одну причину.</li><li>18–28 · 書き出しクイズ: гости по очереди читают строки, остальные пишут в чат или говорят 『〜』だと思います. Вы жмёте «Ответ», корешок на полке поднимается. Хозяин строки задаёт вопрос под ответом любому. Остаток времени: 2–3 вопроса из «Разговора о литературе».</li><li>28 · Запустите 日本語だけタイム на 24 минуты (до конца баттла).</li><li>28–38 · 本屋さんで: комнаты по двое. Покупатель тянет карточку на странице (или вы присылаете её текст в чат), продавец советует книгу с полки POP. 4 минуты, затем смена ролей. В зале: 『〜』を買いました。〜からです。</li><li>38–52 · ビブリオバトル: впишите имена и книги, «▶» у каждого: минута рассказа, затем минута вопросов (таймер переключается сам). Голосование в чат фразой 〜さんの本がいちばん読みたくなりました. Вы жмёте ＋, потом «チャンプ本は？».</li><li>52–60 · 今日のひとこと по кругу. Затем «しおりを引く» и хук (ниже). 「スタンプを押しますか？」 ― 「はい、お願いします！」, кнопка штампа. Закончите: 「次は、東京、東京です。」 Домашка: голосовое «わたしの一冊».</li>
+    </ul>
+    <p class="lbl" style="margin-top:14px">Хук, 30 секунд (после しおり)</p>
+    <p class="hook">«Сегодня вы рассказывали о книгах по-японски, советовали книги как продавцы и провели настоящую ビブリオバトル. Следующий шаг — прочитать свою первую книгу на японском. На индивидуальных занятиях мы читаем вместе: подбираем книгу или мангу под ваш уровень, разбираем по главе и обсуждаем, как сегодня. Напишите мне в личку 「しおり」, и я пришлю три книги, которые вы сможете прочитать уже сейчас. А через неделю следующая станция, 東京, и за три штампа в 駅スタンプ帳 на финале お年玉».</p>
+  </div>
+</section>
+
+<section id="enter">
+  <div class="sh"><span class="t">0–4 мин · вход</span><h2><ruby>入店<rt>にゅうてん</rt></ruby><small>覆面本: книга в обложке</small></h2>
+  <p>Каждому гостю продавец оборачивает книгу в ブックカバー. Названия не видно, только первая строка. Прочитайте её вслух. Что это за книга, узнаем в разделе «書き出し».</p></div>
+  <div class="shop">
+    <div style="display:grid;gap:14px">
+      <div class="ann"><span class="lbl" style="margin:0">Проводник</span><p class="say">まもなく、<ruby>神保町<rt>じんぼうちょう</rt></ruby>、<ruby>神保町<rt>じんぼうちょう</rt></ruby>です。</p><div class="row"><button class="btn sm" id="chime">Объявить станцию</button></div></div>
+      <div class="panel"><p class="lbl">У кассы</p>
+        <ol class="dlg">
+          <li><b><ruby>店員<rt>てんいん</rt></ruby></b><span>いらっしゃいませ！ 〜さん、こんばんは。</span></li>
+          <li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>こんばんは。この<ruby>本<rt>ほん</rt></ruby>をください。</span></li>
+          <li><b><ruby>店員<rt>てんいん</rt></ruby></b><span>カバーをおかけしますか？</span></li>
+          <li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>はい、お<ruby>願<rt>ねが</rt></ruby>いします。</span></li>
+          <li><b><ruby>店員<rt>てんいん</rt></ruby></b><span>どうぞ。<ruby>最初<rt>さいしょ</rt></ruby>の<ruby>一行<rt>いちぎょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみてください。</span></li>
+        </ol>
+      </div>
+      <div class="row"><button class="btn primary" id="nextBook">いらっしゃいませ · следующий гость</button><button class="btn" id="resetBook">Сначала</button></div>
+    </div>
+    <div>
+      <div class="book empty" id="book"><div class="pat" id="bookPat"></div><div class="line jp" id="bookLine">Нажмите «いらっしゃいませ»</div><div class="stamp">まかがみ<ruby>書店<rt>しょてん</rt></ruby></div><div class="obi">名作の書き出し</div></div>
+      <div class="cnt" id="bookCnt">0 / 10</div>
+    </div>
+  </div>
+</section>
+
+<section id="mushi">
+  <div class="sh"><span class="t">4–10 мин · разминка</span><h2><ruby>本<rt>ほん</rt></ruby>の<ruby>虫<rt>むし</rt></ruby>チェック<small>цепочка вопросов</small></h2>
+  <p>Ведущий выбирает карточку (или жмёт «Случайный вопрос»). Первый отвечает и задаёт тот же вопрос следующему. Тот, кто ответил, передаёт ответ соседа другим: <span class="jp">〜さんは、〜そうです。</span></p></div>
+  <div class="row"><button class="btn primary" id="rndQ">Случайный вопрос</button><button class="btn" id="ansQ">Показать примеры ответов</button></div>
+  <div class="qs" id="qs"><button class="q"><span class="j"><ruby>本<rt>ほん</rt></ruby>をよく<ruby>読<rt>よ</rt></ruby>みますか？ <ruby>月<rt>つき</rt></ruby>に<ruby>何冊<rt>なんさつ</rt></ruby>ぐらい？</span><span class="a"><ruby>月<rt>つき</rt></ruby>に<ruby>二冊<rt>にさつ</rt></ruby>ぐらい<ruby>読<rt>よ</rt></ruby>みます。</span></button><button class="q"><span class="j"><ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>と<ruby>電子書籍<rt>でんししょせき</rt></ruby>と、どちらが<ruby>好<rt>す</rt></ruby>きですか？</span><span class="a"><ruby>紙<rt>かみ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>のほうが<ruby>好<rt>す</rt></ruby>きです。においがいいですから。</span></button><button class="q"><span class="j">いつ、どこで<ruby>読<rt>よ</rt></ruby>みますか？</span><span class="a"><ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、ベッドで<ruby>読<rt>よ</rt></ruby>みます。</span></button><button class="q"><span class="j"><ruby>積読<rt>つんどく</rt></ruby>は<ruby>何冊<rt>なんさつ</rt></ruby>ありますか？</span><span class="a"><ruby>正直<rt>しょうじき</rt></ruby>に<ruby>言<rt>い</rt></ruby>うと、<ruby>二十冊<rt>にじゅっさつ</rt></ruby>ぐらいあります……</span></button><button class="q"><span class="j"><ruby>子<rt>こ</rt></ruby>どものとき、どんな<ruby>本<rt>ほん</rt></ruby>が<ruby>好<rt>す</rt></ruby>きでしたか？</span><span class="a">『ハリー・ポッター』が<ruby>大好<rt>だいす</rt></ruby>きでした。</span></button><button class="q"><span class="j"><ruby>日本<rt>にほん</rt></ruby>の<ruby>漫画<rt>まんが</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだことがありますか？</span><span class="a">はい、『NARUTO』を<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>読<rt>よ</rt></ruby>みました。</span></button><button class="q"><span class="j">いちばん<ruby>最近<rt>さいきん</rt></ruby><ruby>読<rt>よ</rt></ruby>んだ<ruby>本<rt>ほん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？</span><span class="a">『〜』という<ruby>本<rt>ほん</rt></ruby>です。〜の<ruby>話<rt>はなし</rt></ruby>です。</span></button><button class="q"><span class="j"><ruby>何<rt>なに</rt></ruby>をしながら<ruby>読<rt>よ</rt></ruby>みますか？</span><span class="a">お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みながら<ruby>読<rt>よ</rt></ruby>みます。</span></button><button class="q"><span class="j"><ruby>映画<rt>えいが</rt></ruby>と<ruby>本<rt>ほん</rt></ruby>と、どちらを<ruby>先<rt>さき</rt></ruby>に<ruby>見<rt>み</rt></ruby>たほうがいいですか？</span><span class="a"><ruby>本<rt>ほん</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>読<rt>よ</rt></ruby>んだほうがいいと<ruby>思<rt>おも</rt></ruby>います。</span></button><button class="q"><span class="j"><ruby>無人島<rt>むじんとう</rt></ruby>に<ruby>一冊<rt>いっさつ</rt></ruby>だけ<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>くなら、どの<ruby>本<rt>ほん</rt></ruby>ですか？</span><span class="a">『〜』です。<ruby>何回<rt>なんかい</rt></ruby><ruby>読<rt>よ</rt></ruby>んでも、おもしろいですから。</span></button></div>
+</section>
+
+<section id="honya">
+  <div class="sh"><span class="t">10–18 мин · культура + пары</span><h2><ruby>本屋<rt>ほんや</rt></ruby>めぐり<small>книжные Японии</small></h2>
+  <p>Ведущий читает по одной фразе с карточек. Потом пары (комнаты на 4 минуты): куда пойдём вместе? Партнёр обязательно спорит. В общем зале пара объявляет выбор и одну причину.</p></div>
+  <div class="stores"><article class="store"><div class="nm"><ruby>神保町<rt>じんぼうちょう</rt></ruby></div><div><div class="pl">Токио · Тиёда</div><p class="j"><ruby>古本屋<rt>ふるほんや</rt></ruby>が<ruby>百三十<rt>ひゃくさんじゅう</rt></ruby>ぐらいある<ruby>町<rt>まち</rt></ruby>です。カレーも<ruby>有名<rt>ゆうめい</rt></ruby>です。</p><p class="r">Самый большой «книжный город» мира: около 130 букинистов на нескольких улицах. Говорят, карри здесь любят, потому что его можно есть одной рукой, а другой держать книгу. Осенью проходит ярмарка <ruby>神田古本<rt>かんだふるほん</rt></ruby>まつり.</p></div></article><article class="store"><div class="nm"><ruby>代官山<rt>だいかんやま</rt></ruby> <ruby>蔦屋書店<rt>つたやしょてん</rt></ruby></div><div><div class="pl">Токио · Сибуя</div><p class="j"><ruby>本屋<rt>ほんや</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にカフェがあります。コーヒーを<ruby>飲<rt>の</rt></ruby>みながら<ruby>本<rt>ほん</rt></ruby>が<ruby>読<rt>よ</rt></ruby>めます。</p><p class="r">Магазин-библиотека в трёх стеклянных корпусах. Книги стоят не по издательствам, а по темам: путешествия, кухня, дизайн. Можно сидеть с кофе и читать книги, которые ещё не купил.</p></div></article><article class="store"><div class="nm"><ruby>森岡書店<rt>もりおかしょてん</rt></ruby></div><div><div class="pl">Токио · Гиндза</div><p class="j"><ruby>一冊<rt>いっさつ</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>だけを<ruby>売<rt>う</rt></ruby>る<ruby>本屋<rt>ほんや</rt></ruby>です。<ruby>一週間<rt>いっしゅうかん</rt></ruby>ごとに<ruby>本<rt>ほん</rt></ruby>が<ruby>変<rt>か</rt></ruby>わります。</p><p class="r">Крошечный магазин с 2015 года: всю неделю продаётся одна книга, а вокруг неё выставка. Автор часто приходит сам и разговаривает с покупателями.</p></div></article><article class="store"><div class="nm"><ruby>紀伊國屋書店<rt>きのくにやしょてん</rt></ruby></div><div><div class="pl">Токио · Синдзюку</div><p class="j"><ruby>新宿<rt>しんじゅく</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きい<ruby>本屋<rt>ほんや</rt></ruby>です。1927<ruby>年<rt>ねん</rt></ruby>からあります。</p><p class="r">Главный магазин большой сети, открыт с 1927 года. Много этажей, отдельный этаж книг на иностранных языках и маленький театр.</p></div></article><article class="store"><div class="nm">ブックオフ</div><div><div class="pl">вся Япония</div><p class="j"><ruby>古<rt>ふる</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>が<ruby>安<rt>やす</rt></ruby>く<ruby>買<rt>か</rt></ruby>えます。<ruby>読<rt>よ</rt></ruby>んだ<ruby>本<rt>ほん</rt></ruby>を<ruby>売<rt>う</rt></ruby>ることもできます。</p><p class="r">Сеть «новых букинистов» с 1990 года: книги и мангу чистят и продают дёшево, часть стоит около 110 иен. Отличное место, чтобы купить первую книгу на японском.</p></div></article><article class="store"><div class="nm">まんだらけ</div><div><div class="pl">Токио · Накано</div><p class="j"><ruby>古<rt>ふる</rt></ruby>い<ruby>漫画<rt>まんが</rt></ruby>とアニメのグッズの<ruby>店<rt>みせ</rt></ruby>です。<ruby>中野<rt>なかの</rt></ruby>ブロードウェイにあります。</p><p class="r">Букинист манги и аниме в торговом центре Nakano Broadway: редкие первые выпуски, фигурки, кассеты. Многие говорят, что это музей, где всё продаётся.</p></div></article></div>
+  <div class="panel"><p class="lbl">Диалог в паре</p>
+    <ol class="dlg">
+      <li><b>A</b><span>どの<ruby>本屋<rt>ほんや</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってみたいですか？</span></li>
+      <li class="c"><b>B</b><span><ruby>森岡書店<rt>もりおかしょてん</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってみたいです。<ruby>一冊<rt>いっさつ</rt></ruby>だけの<ruby>本屋<rt>ほんや</rt></ruby>はおもしろいと<ruby>思<rt>おも</rt></ruby>いますから。〜さんは？</span></li>
+      <li><b>A</b><span>わたしは<ruby>神保町<rt>じんぼうちょう</rt></ruby>のほうがいいと<ruby>思<rt>おも</rt></ruby>います。<ruby>本<rt>ほん</rt></ruby>がたくさんあるし、カレーも<ruby>食<rt>た</rt></ruby>べられるし！</span></li>
+      <li class="c"><b>B</b><span>たしかに。でも、<ruby>古<rt>ふる</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>は<ruby>読<rt>よ</rt></ruby>むのがむずかしいですよ。</span></li>
+      <li><b>A</b><span>じゃあ、<ruby>漫画<rt>まんが</rt></ruby>を<ruby>買<rt>か</rt></ruby>いましょう！</span></li>
+      <li class="c"><b>B</b><span>いいですね。じゃあ、<ruby>二人<rt>ふたり</rt></ruby>で〜に<ruby>行<rt>い</rt></ruby>きましょう。</span></li>
+    </ol>
+  </div>
+  <div class="cult"><div><b>ブックカバー</b><span>На кассе спросят 「カバーをおかけしますか？」 и бесплатно обернут книгу в бумагу с логотипом магазина. В метро никто не увидит, что вы читаете.</span></div><div><b><ruby>立<rt>た</rt></ruby>ち<ruby>読<rt>よ</rt></ruby>み</b><span>Читать стоя у полки. В Японии это обычное дело, хотя часть журналов теперь запечатывают плёнкой.</span></div><div><b><ruby>手書<rt>てが</rt></ruby>きPOP</b><span>Карточки, которые продавцы пишут от руки: «плакал в метро», «не читайте ночью». Бывает, что одна такая карточка делает книгу бестселлером.</span></div><div><b><ruby>本屋大賞<rt>ほんやたいしょう</rt></ruby></b><span>Премия с 2004 года, книгу года выбирают не критики, а продавцы книжных магазинов.</span></div><div><b><ruby>縦書<rt>たてが</rt></ruby>き</b><span>Книги и манга пишутся сверху вниз и читаются справа налево, поэтому открываются «с конца».</span></div></div>
+</section>
+
+<section id="kakidashi">
+  <div class="sh"><span class="t">18–28 мин · угадайка + разговор</span><h2><ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>しクイズ<small>чья это первая строка?</small></h2>
+  <p>Каждый читает строку со своей обложки. Остальные угадывают книгу с полки: <span class="jp">『〜』だと<ruby>思<rt>おも</rt></ruby>います。</span> Ведущий жмёт «Ответ». Вопрос под ответом задаёт владелец книги любому участнику.</p></div>
+  <div>
+    <div class="shelf" id="shelf"><div class="spine" id="sp-makura" style="background:#2b4d7d"><span><ruby>枕草子<rt>まくらのそうし</rt></ruby></span><small><ruby>清少納言<rt>せいしょうなごん</rt></ruby></small></div><div class="spine" id="sp-meros" style="background:#8e2b36"><span><ruby>走<rt>はし</rt></ruby>れメロス</span><small><ruby>太宰治<rt>だざいおさむ</rt></ruby></small></div><div class="spine" id="sp-shikkaku" style="background:#2f6150"><span><ruby>人間失格<rt>にんげんしっかく</rt></ruby></span><small><ruby>太宰治<rt>だざいおさむ</rt></ruby></small></div><div class="spine" id="sp-rasho" style="background:#6b4a2b"><span><ruby>羅生門<rt>らしょうもん</rt></ruby></span><small><ruby>芥川龍之介<rt>あくたがわりゅうのすけ</rt></ruby></small></div><div class="spine" id="sp-neko" style="background:#4b3a6b"><span><ruby>吾輩<rt>わがはい</rt></ruby>は<ruby>猫<rt>ねこ</rt></ruby>である</span><small><ruby>夏目漱石<rt>なつめそうせき</rt></ruby></small></div><div class="spine" id="sp-norway" style="background:#1f2a3a"><span>ノルウェイの<ruby>森<rt>もり</rt></ruby></span><small><ruby>村上春樹<rt>むらかみはるき</rt></ruby></small></div><div class="spine" id="sp-yuki" style="background:#7a5a1e"><span><ruby>雪国<rt>ゆきぐに</rt></ruby></span><small><ruby>川端康成<rt>かわばたやすなり</rt></ruby></small></div><div class="spine" id="sp-kitchen" style="background:#3d5f7a"><span>キッチン</span><small><ruby>吉本<rt>よしもと</rt></ruby>ばなな</small></div><div class="spine" id="sp-konbini" style="background:#5e2e46"><span>コンビニ<ruby>人間<rt>にんげん</rt></ruby></span><small><ruby>村田沙耶香<rt>むらたさやか</rt></ruby></small></div><div class="spine" id="sp-ginga" style="background:#405a2a"><span><ruby>銀河鉄道<rt>ぎんがてつどう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby></span><small><ruby>宮沢賢治<rt>みやざわけんじ</rt></ruby></small></div></div>
+  </div>
+  <div class="lines" id="lines"><div class="fl" data-id="neko"><p class="t"><ruby>吾輩<rt>わがはい</rt></ruby>は<ruby>猫<rt>ねこ</rt></ruby>である。<ruby>名前<rt>なまえ</rt></ruby>はまだ<ruby>無<rt>な</rt></ruby>い。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『<ruby>吾輩<rt>わがはい</rt></ruby>は<ruby>猫<rt>ねこ</rt></ruby>である』<span>夏目漱石 · 1905</span></h4><p>Рассказчик романа — безымянный кот учителя, который свысока смотрит на людей. Нацумэ Сосэки двадцать лет (1984–2004) был на купюре в 1000 иен. По легенде, он советовал переводить «I love you» как 「<ruby>月<rt>つき</rt></ruby>が<ruby>綺麗<rt>きれい</rt></ruby>ですね」 («Красивая луна, правда?»): японец не скажет это прямо.</p><p class="qq"><ruby>猫<rt>ねこ</rt></ruby>の<ruby>目<rt>め</rt></ruby>で<ruby>見<rt>み</rt></ruby>ると、<ruby>人間<rt>にんげん</rt></ruby>はどうですか？</p></div></div><div class="fl" data-id="yuki"><p class="t"><ruby>国境<rt>こっきょう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>いトンネルを<ruby>抜<rt>ぬ</rt></ruby>けると<ruby>雪国<rt>ゆきぐに</rt></ruby>であった。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『<ruby>雪国<rt>ゆきぐに</rt></ruby>』<span>川端康成 · 1935–1948</span></h4><p>Самая известная первая строка японской литературы и девиз нашей декабрьской серии. Поезд выходит из туннеля в снежную префектуру Ниигата (город Юдзава). Кавабата в 1968 году первым из японцев получил Нобелевскую премию по литературе.</p><p class="qq"><ruby>冬<rt>ふゆ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>みたい<ruby>本<rt>ほん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？</p></div></div><div class="fl" data-id="rasho"><p class="t">ある<ruby>日<rt>ひ</rt></ruby>の<ruby>暮方<rt>くれがた</rt></ruby>の<ruby>事<rt>こと</rt></ruby>である。<ruby>一人<rt>ひとり</rt></ruby>の<ruby>下人<rt>げにん</rt></ruby>が、<ruby>羅生門<rt>らしょうもん</rt></ruby>の<ruby>下<rt>した</rt></ruby>で<ruby>雨<rt>あま</rt></ruby>やみを<ruby>待<rt>ま</rt></ruby>っていた。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『<ruby>羅生門<rt>らしょうもん</rt></ruby>』<span>芥川龍之介 · 1915</span></h4><p>Короткий рассказ о слуге, которому надо выбрать: умереть с голоду или стать вором. Фильм Куросавы «Расёмон» (1950) снят по двум рассказам Акутагавы. Его именем названа главная литературная премия для молодых авторов, <ruby>芥川賞<rt>あくたがわしょう</rt></ruby> (с 1935 года, два раза в год).</p><p class="qq"><ruby>短<rt>みじか</rt></ruby>い<ruby>話<rt>はなし</rt></ruby>と<ruby>長<rt>なが</rt></ruby>い<ruby>話<rt>はなし</rt></ruby>と、どちらが<ruby>好<rt>す</rt></ruby>きですか？</p></div></div><div class="fl" data-id="shikkaku"><p class="t"><ruby>恥<rt>はじ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>送<rt>おく</rt></ruby>って<ruby>来<rt>き</rt></ruby>ました。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『<ruby>人間失格<rt>にんげんしっかく</rt></ruby>』<span>太宰治 · 1948</span></h4><p>Исповедь человека, который не умеет жить среди людей. Строго говоря, книга открывается коротким предисловием, но эту строку из первой тетради героя знает вся Япония. Одна из самых продаваемых книг в стране, до сих пор её читают подростки.</p><p class="qq"><ruby>悲<rt>かな</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>は<ruby>好<rt>す</rt></ruby>きですか？</p></div></div><div class="fl" data-id="kitchen"><p class="t"><ruby>私<rt>わたし</rt></ruby>がこの<ruby>世<rt>よ</rt></ruby>でいちばん<ruby>好<rt>す</rt></ruby>きな<ruby>場所<rt>ばしょ</rt></ruby>は<ruby>台所<rt>だいどころ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>う。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『キッチン』<span>吉本ばなな · 1988</span></h4><p>Дебют Бананы Ёсимото: девушка после смерти бабушки спит на полу у холодильника. Простой язык, хорошая первая книга на японском для N4–N3. В конце 80-х в Японии даже говорили о «бананомании».</p><p class="qq">あなたの<ruby>家<rt>いえ</rt></ruby>で、いちばん<ruby>好<rt>す</rt></ruby>きな<ruby>場所<rt>ばしょ</rt></ruby>はどこですか？</p></div></div><div class="fl" data-id="konbini"><p class="t">コンビニエンスストアは、<ruby>音<rt>おと</rt></ruby>で<ruby>満<rt>み</rt></ruby>ちている。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『コンビニ<ruby>人間<rt>にんげん</rt></ruby>』<span>村田沙耶香 · 2016</span></h4><p>Героиня 18 лет работает в одном комбини и чувствует себя «нормальной» только там. Премия 芥川賞 2016 года. Сама Мурата годами подрабатывала в комбини и продолжала после премии.</p><p class="qq">コンビニで<ruby>働<rt>はたら</rt></ruby>いてみたいですか？</p></div></div><div class="fl" data-id="norway"><p class="t"><ruby>僕<rt>ぼく</rt></ruby>は<ruby>三十七歳<rt>さんじゅうななさい</rt></ruby>で、そのときボーイング747のシートに<ruby>座<rt>すわ</rt></ruby>っていた。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『ノルウェイの<ruby>森<rt>もり</rt></ruby>』<span>村上春樹 · 1987</span></h4><p>Название взято из песни The Beatles «Norwegian Wood»: герой слышит её в самолёте и вспоминает молодость. Самый продаваемый роман Мураками в Японии. Сам писатель бегает марафоны и каждую осень оказывается в списках кандидатов на Нобелевку.</p><p class="qq"><ruby>村上春樹<rt>むらかみはるき</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだことがありますか？</p></div></div><div class="fl" data-id="ginga"><p class="t">ではみなさんは、そういうふうに<ruby>川<rt>かわ</rt></ruby>だと<ruby>云<rt>い</rt></ruby>われたり、……このぼんやりと<ruby>白<rt>しろ</rt></ruby>いものがほんとうは<ruby>何<rt>なに</rt></ruby>かご<ruby>承知<rt>しょうち</rt></ruby>ですか。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『<ruby>銀河鉄道<rt>ぎんがてつどう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>』<span>宮沢賢治 · 1934</span></h4><p>Урок в школе: учитель спрашивает про Млечный Путь. Потом мальчик Джованни садится в поезд, который едет по звёздам. Миядзава Кэндзи из снежной префектуры Иватэ, при жизни почти не печатался, книга вышла после его смерти. Сказка про поезд, как и наша серия.</p><p class="qq"><ruby>夜<rt>よる</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>で、どこへ<ruby>行<rt>い</rt></ruby>ってみたいですか？</p></div></div><div class="fl" data-id="meros"><p class="t">メロスは<ruby>激怒<rt>げきど</rt></ruby>した。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『<ruby>走<rt>はし</rt></ruby>れメロス』<span>太宰治 · 1940</span></h4><p>Самая короткая и самая узнаваемая первая строка: «Мелос был в ярости». Рассказ о дружбе и верном слове, его читают почти все японские школьники во втором классе средней школы.</p><p class="qq"><ruby>学校<rt>がっこう</rt></ruby>で<ruby>読<rt>よ</rt></ruby>んだ<ruby>本<rt>ほん</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えていますか？</p></div></div><div class="fl" data-id="makura"><p class="t"><ruby>春<rt>はる</rt></ruby>はあけぼの。</p><div class="row"><button class="btn sm">Ответ</button></div><div class="ans"><h4>『<ruby>枕草子<rt>まくらのそうし</rt></ruby>』<span>清少納言 · около 1000 г.</span></h4><p>Записки придворной дамы эпохи Хэйан, им больше тысячи лет. «Весной рассвет» — дальше идёт «летом ночь, осенью вечер, зимой раннее утро». Книга из списков: «что красиво», «что раздражает», «что заставляет сердце биться».</p><p class="qq">あなたは、<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>がいちばんいいと<ruby>思<rt>おも</rt></ruby>いますか？</p></div></div></div>
+  <div class="panel"><p class="lbl">Разговор о японской литературе</p><ol class="talk"><li><ruby>日本<rt>にほん</rt></ruby>の<ruby>作家<rt>さっか</rt></ruby>で、<ruby>誰<rt>だれ</rt></ruby>を<ruby>知<rt>し</rt></ruby>っていますか？</li><li>ロシアでは、どの<ruby>日本<rt>にほん</rt></ruby>の<ruby>作家<rt>さっか</rt></ruby>が<ruby>有名<rt>ゆうめい</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いますか？</li><li><ruby>日本語<rt>にほんご</rt></ruby>で<ruby>読<rt>よ</rt></ruby>んでみたい<ruby>本<rt>ほん</rt></ruby>はありますか？</li><li><ruby>映画<rt>えいが</rt></ruby>やアニメになった<ruby>本<rt>ほん</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか？</li><li>「I love you」を「<ruby>月<rt>つき</rt></ruby>が<ruby>綺麗<rt>きれい</rt></ruby>ですね」と<ruby>訳<rt>やく</rt></ruby>すのは、どう<ruby>思<rt>おも</rt></ruby>いますか？</li><li><ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>しがいい<ruby>本<rt>ほん</rt></ruby>は、<ruby>最後<rt>さいご</rt></ruby>までおもしろいと<ruby>思<rt>おも</rt></ruby>いますか？</li></ol></div>
+</section>
+
+<section id="timer">
+  <div class="timer">
+    <h3><ruby>日本語<rt>にほんご</rt></ruby>だけタイム</h3>
+    <p class="rule">С этого момента только японский: продавцы, покупатели и ビブリオバトル. Перешли на русский? Скажите すみません и продолжайте.</p>
+    <div class="clock" id="clock" role="timer">24:00</div>
+    <div class="row" style="justify-content:center" role="group" aria-label="Длительность">
+      <button class="btn" data-m="10" aria-pressed="false">10 <ruby>分<rt>ぷん</rt></ruby></button><button class="btn" data-m="15" aria-pressed="false">15 <ruby>分<rt>ふん</rt></ruby></button><button class="btn" data-m="24" aria-pressed="true">24 <ruby>分<rt>ふん</rt></ruby></button>
+    </div>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="go">スタート</button><button class="btn" id="treset">Сброс</button></div>
+  </div>
+</section>
+
+<section id="mise">
+  <div class="sh"><span class="t">28–38 мин · ролевая в парах</span><h2><ruby>本屋<rt>ほんや</rt></ruby>さんで<small>продавец советует книгу</small></h2>
+  <p>Комнаты по двое, 4 минуты, потом меняемся ролями. Покупатель тянет карточку и просит книгу. Продавец выбирает с полки по рукописным POP и уговаривает. В общем зале покупатель говорит: <span class="jp">『〜』を<ruby>買<rt>か</rt></ruby>いました。〜からです。</span></p></div>
+  <div class="two">
+    <div class="kyaku"><p class="lbl" style="margin:0">Карточка покупателя</p><div class="card" id="kyaku">Нажмите «Пришёл покупатель»</div><div class="row"><button class="btn aka" id="nextKyaku">Пришёл покупатель</button></div>
+      <p class="note">В комнате каждый покупатель может открыть эту страницу сам и вытянуть карточку.</p></div>
+    <div class="panel"><p class="lbl">Совет продавца</p><ol class="dlg"><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>すみません。〔カードの<ruby>言葉<rt>ことば</rt></ruby>〕。おすすめはありますか？</span></li><li class=""><b><ruby>店員<rt>てんいん</rt></ruby></b><span>それなら、『〜』はどうですか？ 〜という<ruby>作家<rt>さっか</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>です。</span></li><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>どんな<ruby>話<rt>はなし</rt></ruby>ですか？</span></li><li class=""><b><ruby>店員<rt>てんいん</rt></ruby></b><span>〜の<ruby>話<rt>はなし</rt></ruby>です。<ruby>短<rt>みじか</rt></ruby>いし、やさしいし、おすすめですよ。</span></li><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span><ruby>長<rt>なが</rt></ruby>いですか？ <ruby>読<rt>よ</rt></ruby>んだことがありますか？</span></li><li class=""><b><ruby>店員<rt>てんいん</rt></ruby></b><span>はい、<ruby>読<rt>よ</rt></ruby>んだことがあります。〜と<ruby>思<rt>おも</rt></ruby>います。</span></li><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>じゃあ、これにします！／うーん、ほかにありますか？</span></li></ol></div>
+  </div>
+  <div class="pops"><div class="pop"><p class="ph"><ruby>猫<rt>ねこ</rt></ruby>が<ruby>人間<rt>にんげん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、わらう！ 100<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>のコメディ</p><p class="bk">『<ruby>吾輩<rt>わがはい</rt></ruby>は<ruby>猫<rt>ねこ</rt></ruby>である』<small><ruby>夏目漱石<rt>なつめそうせき</rt></ruby></small></p><div class="tags"><span><ruby>猫<rt>ねこ</rt></ruby></span><span><ruby>長<rt>なが</rt></ruby>い</span><span><ruby>古<rt>ふる</rt></ruby>い</span></div><p class="ru">роман, 1905</p></div><div class="pop"><p class="ph">さびしい<ruby>夜<rt>よる</rt></ruby>に。<ruby>台所<rt>だいどころ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きになります</p><p class="bk">『キッチン』<small><ruby>吉本<rt>よしもと</rt></ruby>ばなな</small></p><div class="tags"><span><ruby>短<rt>みじか</rt></ruby>い</span><span>やさしい</span><span><ruby>泣<rt>な</rt></ruby>ける</span></div><p class="ru">повесть, 1988</p></div><div class="pop"><p class="ph">「ふつう」って<ruby>何<rt>なん</rt></ruby>だろう？ コンビニの<ruby>音<rt>おと</rt></ruby>が<ruby>聞<rt>き</rt></ruby>こえます</p><p class="bk">『コンビニ<ruby>人間<rt>にんげん</rt></ruby>』<small><ruby>村田沙耶香<rt>むらたさやか</rt></ruby></small></p><div class="tags"><span><ruby>短<rt>みじか</rt></ruby>い</span><span><ruby>今<rt>いま</rt></ruby>の<ruby>日本<rt>にほん</rt></ruby></span></div><p class="ru">роман, 2016</p></div><div class="pop"><p class="ph"><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に。<ruby>星<rt>ほし</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ろう</p><p class="bk">『<ruby>銀河鉄道<rt>ぎんがてつどう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>』<small><ruby>宮沢賢治<rt>みやざわけんじ</rt></ruby></small></p><div class="tags"><span><ruby>泣<rt>な</rt></ruby>ける</span><span><ruby>子<rt>こ</rt></ruby>ども</span><span><ruby>冬<rt>ふゆ</rt></ruby></span></div><p class="ru">сказка, 1934</p></div><div class="pop"><p class="ph">13<ruby>歳<rt>さい</rt></ruby>の<ruby>魔女<rt>まじょ</rt></ruby>、ひとりで<ruby>知<rt>し</rt></ruby>らない<ruby>町<rt>まち</rt></ruby>へ！</p><p class="bk">『<ruby>魔女<rt>まじょ</rt></ruby>の<ruby>宅急便<rt>たっきゅうびん</rt></ruby>』<small><ruby>角野栄子<rt>かどのえいこ</rt></ruby></small></p><div class="tags"><span>やさしい</span><span><ruby>子<rt>こ</rt></ruby>ども</span><span><ruby>猫<rt>ねこ</rt></ruby></span></div><p class="ru">детская повесть, 1985 (по ней мультфильм Миядзаки)</p></div><div class="pop"><p class="ph"><ruby>学校<rt>がっこう</rt></ruby>がきらいな<ruby>人<rt>ひと</rt></ruby>にも。<ruby>本当<rt>ほんとう</rt></ruby>にあった<ruby>話<rt>はなし</rt></ruby>です</p><p class="bk">『<ruby>窓<rt>まど</rt></ruby>ぎわのトットちゃん』<small><ruby>黒柳徹子<rt>くろやなぎてつこ</rt></ruby></small></p><div class="tags"><span>やさしい</span><span><ruby>子<rt>こ</rt></ruby>ども</span><span><ruby>泣<rt>な</rt></ruby>ける</span></div><p class="ru">воспоминания, 1981, один из главных бестселлеров Японии</p></div><div class="pop"><p class="ph"><ruby>毎日<rt>まいにち</rt></ruby>がたのしくなる<ruby>漫画<rt>まんが</rt></ruby>。<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>にも！</p><p class="bk">『よつばと！』<small>あずまきよひこ</small></p><div class="tags"><span><ruby>漫画<rt>まんが</rt></ruby></span><span>やさしい</span></div><p class="ru">манга, с 2003</p></div><div class="pop"><p class="ph"><ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>みたい、<ruby>大人<rt>おとな</rt></ruby>の<ruby>恋<rt>こい</rt></ruby>の<ruby>話<rt>はなし</rt></ruby></p><p class="bk">『ノルウェイの<ruby>森<rt>もり</rt></ruby>』<small><ruby>村上春樹<rt>むらかみはるき</rt></ruby></small></p><div class="tags"><span>ロマンチック</span><span><ruby>長<rt>なが</rt></ruby>い</span></div><p class="ru">роман, 1987</p></div><div class="pop"><p class="ph">こわい！！ <ruby>夜<rt>よる</rt></ruby>は<ruby>読<rt>よ</rt></ruby>まないでください</p><p class="bk">『リング』<small><ruby>鈴木光司<rt>すずきこうじ</rt></ruby></small></p><div class="tags"><span>こわい</span><span><ruby>一気読<rt>いっきよ</rt></ruby>み</span></div><p class="ru">роман ужасов, 1991, по нему фильм «Звонок»</p></div><div class="pop"><p class="ph"><ruby>最後<rt>さいご</rt></ruby>のページまで、わかりません！</p><p class="bk">『<ruby>容疑者<rt>ようぎしゃ</rt></ruby>Xの<ruby>献身<rt>けんしん</rt></ruby>』<small><ruby>東野圭吾<rt>ひがしのけいご</rt></ruby></small></p><div class="tags"><span>ミステリー</span><span><ruby>一気読<rt>いっきよ</rt></ruby>み</span></div><p class="ru">детектив, 2005, премия Наоки</p></div></div>
+  <details class="panel"><summary class="lbl" style="cursor:pointer;margin:0">Простая покупка: если книга уже выбрана</summary><ol class="dlg" style="margin-top:10px"><li class=""><b><ruby>店員<rt>てんいん</rt></ruby></b><span>いらっしゃいませ。</span></li><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>すみません、『〜』という<ruby>本<rt>ほん</rt></ruby>はありますか？</span></li><li class=""><b><ruby>店員<rt>てんいん</rt></ruby></b><span><ruby>小説<rt>しょうせつ</rt></ruby>の<ruby>棚<rt>たな</rt></ruby>にございます。／すみません、<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れです。お<ruby>取<rt>と</rt></ruby>り<ruby>寄<rt>よ</rt></ruby>せしますか？</span></li><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>じゃあ、これをください。</span></li><li class=""><b><ruby>店員<rt>てんいん</rt></ruby></b><span>カバーをおかけしますか？</span></li><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>はい、お<ruby>願<rt>ねが</rt></ruby>いします。／いいえ、けっこうです。</span></li><li class=""><b><ruby>店員<rt>てんいん</rt></ruby></b><span><ruby>袋<rt>ふくろ</rt></ruby>はご<ruby>利用<rt>りよう</rt></ruby>ですか？</span></li><li class="c"><b><ruby>客<rt>きゃく</rt></ruby></b><span>いいえ、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。</span></li></ol></details>
+</section>
+
+<section id="battle">
+  <div class="sh"><span class="t">38–52 мин · главное событие</span><h2>ミニ・ビブリオバトル<small>книжный баттл</small></h2>
+  <p>Японская игра из Киотского университета. Каждый одну минуту рассказывает о любимой книге, потом минута вопросов. В конце все голосуют за книгу, которую больше всего захотелось прочитать. Победитель получает титул チャンプ本.</p></div>
+  <div class="bbgrid">
+    <div style="display:grid;gap:14px">
+      <div class="panel"><p class="lbl">Шаблон на одну минуту</p>
+        <p class="tpl">わたしが<ruby>紹介<rt>しょうかい</rt></ruby>する<ruby>本<rt>ほん</rt></ruby>は『<b>〜</b>』です。<br><b>〜</b>という<ruby>作家<rt>さっか</rt></ruby>が<ruby>書<rt>か</rt></ruby>きました。<br><b>〜</b>の<ruby>話<rt>はなし</rt></ruby>です。<ruby>主人公<rt>しゅじんこう</rt></ruby>は<b>〜</b>です。<br>いちばん<ruby>好<rt>す</rt></ruby>きな<ruby>場面<rt>ばめん</rt></ruby>は<b>〜</b>ところです。<br><b>〜</b>な<ruby>人<rt>ひと</rt></ruby>におすすめです。<br>ぜひ<ruby>読<rt>よ</rt></ruby>んでみてください！</p></div>
+      <div><p class="lbl">Вопросы слушателей</p><div class="chips"><span>どこで<ruby>読<rt>よ</rt></ruby>みましたか？</span><span><ruby>何回<rt>なんかい</rt></ruby><ruby>読<rt>よ</rt></ruby>みましたか？</span><span><ruby>主人公<rt>しゅじんこう</rt></ruby>はどんな<ruby>人<rt>ひと</rt></ruby>ですか？</span><span>いちばん<ruby>好<rt>す</rt></ruby>きな<ruby>場面<rt>ばめん</rt></ruby>はどこですか？</span><span><ruby>日本語<rt>にほんご</rt></ruby>の<ruby>翻訳<rt>ほんやく</rt></ruby>はありますか？</span><span><ruby>誰<rt>だれ</rt></ruby>におすすめですか？</span><span><ruby>映画<rt>えいが</rt></ruby>もありますか？</span><span><ruby>読<rt>よ</rt></ruby>んで、<ruby>何<rt>なに</rt></ruby>が<ruby>変<rt>か</rt></ruby>わりましたか？</span></div></div>
+      <div><p class="lbl">Реакции</p><div class="chips"><span>へえ、おもしろそう！<small>О, звучит интересно!</small></span><span><ruby>読<rt>よ</rt></ruby>んでみたいです！<small>Хочу прочитать!</small></span><span>それ、<ruby>読<rt>よ</rt></ruby>んだことがあります！<small>Я это читал(а)!</small></span><span>ネタバレしないで！<small>Без спойлеров!</small></span><span>どんな<ruby>話<rt>はなし</rt></ruby>ですか？<small>О чём она?</small></span><span>わかります！<small>Понимаю! Согласен!</small></span><span><ruby>意外<rt>いがい</rt></ruby>ですね！<small>Неожиданно!</small></span></div></div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="stage">
+        <span class="ph" id="stPh">Выберите участника</span>
+        <span class="who" id="stWho"><ruby>発表<rt>はっぴょう</rt></ruby><ruby>者<rt>しゃ</rt></ruby></span>
+        <span class="clock" id="stClock">1:00</span>
+        <div class="row" style="justify-content:center"><button class="btn sm" id="stPause">Пауза</button><button class="btn sm" id="stQ">Вопросы сразу</button></div>
+      </div>
+      <div class="panel"><p class="lbl">Участники и голоса</p>
+        <div class="pres" id="pres"></div>
+        <p class="note" style="margin-top:8px">«▶» запускает минуту рассказа, после неё сама начинается минута вопросов. Голосуют в чат фразой <span class="jp">〜さんの<ruby>本<rt>ほん</rt></ruby>がいちばん<ruby>読<rt>よ</rt></ruby>みたくなりました。</span> За свою книгу голосовать нельзя.</p>
+        <div class="row" style="margin-top:10px"><button class="btn aka" id="champBtn">チャンプ<ruby>本<rt>ぼん</rt></ruby>は？</button><button class="btn sm" id="bbReset">Очистить</button></div>
+      </div>
+      <div class="champ" id="champ"><span class="k">チャンプ<ruby>本<rt>ぼん</rt></ruby></span><span class="b" id="champB"></span><span class="muted" id="champW"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="musubi">
+  <div class="sh"><span class="t">52–60 мин · финал</span><h2><ruby>結<rt>むす</rt></ruby>び<small>ひとこと, しおり и штамп станции</small></h2></div>
+  <div class="panel"><p class="lbl">По кругу: 今日のひとこと</p>
+    <p class="say"><ruby>今日<rt>きょう</rt></ruby>は、〜がいちばんおもしろかったです。／〜を<ruby>読<rt>よ</rt></ruby>んでみたいです。</p></div>
+  <div class="fin">
+    <div class="shiori-wrap">
+      <div class="shiori" id="shiori"><span class="a" id="shA">まかがみ<ruby>書店<rt>しょてん</rt></ruby></span><span class="q" id="shQ"><ruby>本<rt>ほん</rt></ruby>の<ruby>虫<rt>むし</rt></ruby></span></div>
+      <p class="shout" id="shR">Закладка с цитатой на память</p>
+      <button class="btn primary" id="shBtn">しおりを<ruby>引<rt>ひ</rt></ruby>く</button>
+    </div>
+    <div class="stampbook">
+      <h3><ruby>駅<rt>えき</rt></ruby>スタンプ<ruby>帳<rt>ちょう</rt></ruby></h3>
+      <p class="dlg" style="display:block"><span class="jp" style="font-size:17px;line-height:2"><ruby>店員<rt>てんいん</rt></ruby>: スタンプを<ruby>押<rt>お</rt></ruby>しますか？ ― はい、お<ruby>願<rt>ねが</rt></ruby>いします！</span></p>
+      <div class="cells">
+        <div class="cell" id="c1"><ruby>神保町<rt>じんぼうちょう</rt></ruby><small>13.12</small><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--aka)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--aka)" stroke-width="1"/><g stroke="var(--aka)" stroke-width="2.4" stroke-linecap="round" fill="none" transform="translate(50 34)"><g transform="rotate(0)"><path d="M0 0V-13M0 -8l-4 -4M0 -8l4 -4"/></g><g transform="rotate(60)"><path d="M0 0V-13M0 -8l-4 -4M0 -8l4 -4"/></g><g transform="rotate(120)"><path d="M0 0V-13M0 -8l-4 -4M0 -8l4 -4"/></g><g transform="rotate(180)"><path d="M0 0V-13M0 -8l-4 -4M0 -8l4 -4"/></g><g transform="rotate(240)"><path d="M0 0V-13M0 -8l-4 -4M0 -8l4 -4"/></g><g transform="rotate(300)"><path d="M0 0V-13M0 -8l-4 -4M0 -8l4 -4"/></g></g><text x="50" y="66" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="800" font-size="15" fill="var(--aka)">神保町</text><text x="50" y="80" text-anchor="middle" font-family="Golos Text,sans-serif" font-weight="600" font-size="7" fill="var(--aka)">2026.12.13</text></svg></div>
+        <div class="cell"><ruby>東京<rt>とうきょう</rt></ruby><small>20.12</small></div>
+        <div class="cell"><ruby>明治神宮前<rt>めいじじんぐうまえ</rt></ruby><small>27.12</small></div>
+      </div>
+      <div class="row"><button class="btn aka" id="stampBtn">スタンプを<ruby>押<rt>お</rt></ruby>す</button></div>
+      <p class="note">Три штампа = お年玉 на финале 27.12: внутри бесплатное индивидуальное занятие на 60 минут. И всем участникам серии сертификат 修了証.</p>
+      <p class="next" id="next"><ruby>次<rt>つぎ</rt></ruby>は、<ruby>東京<rt>とうきょう</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>です。</p>
+    </div>
+  </div>
+  <div class="panel"><p class="lbl">Домашка: голосовое ведущему, 30–40 секунд</p>
+    <p class="say">わたしの<ruby>一冊<rt>いっさつ</rt></ruby></p>
+    <p class="note">По шаблону ビブリオバトル, только медленнее и подробнее. Или «<ruby>行<rt>い</rt></ruby>ってみたい<ruby>本屋<rt>ほんや</rt></ruby>»: куда и почему, с 〜てみたい и 〜から.</p></div>
+</section>
+
+<section id="words">
+  <div class="sh"><span class="t">Лексика</span><h2>ことば</h2><p>Всё это есть и в PDF к рассылке, с примерами.</p></div>
+  <div class="wgs"><div class="panel wg"><h3><ruby>本屋<rt>ほんや</rt></ruby>で<small>в книжном магазине</small></h3><div class="wl"><div class="w"><span class="j"><ruby>本屋<rt>ほんや</rt></ruby></span><span class="r">книжный магазин</span></div><div class="w"><span class="j"><ruby>古本屋<rt>ふるほんや</rt></ruby></span><span class="r">букинист</span></div><div class="w"><span class="j"><ruby>書店員<rt>しょてんいん</rt></ruby></span><span class="r">продавец книжного</span></div><div class="w"><span class="j"><ruby>棚<rt>たな</rt></ruby></span><span class="r">полка</span></div><div class="w"><span class="j"><ruby>立<rt>た</rt></ruby>ち<ruby>読<rt>よ</rt></ruby>み</span><span class="r">читать стоя в магазине</span></div><div class="w"><span class="j">ブックカバー</span><span class="r">бумажная обложка от магазина</span></div><div class="w"><span class="j"><ruby>新刊<rt>しんかん</rt></ruby></span><span class="r">новинка</span></div><div class="w"><span class="j"><ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れ</span><span class="r">распродано</span></div><div class="w"><span class="j"><ruby>取<rt>と</rt></ruby>り<ruby>寄<rt>よ</rt></ruby>せる</span><span class="r">заказать в магазин</span></div></div></div><div class="panel wg"><h3><ruby>本<rt>ほん</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby><small>какие бывают книги</small></h3><div class="wl"><div class="w"><span class="j"><ruby>小説<rt>しょうせつ</rt></ruby></span><span class="r">роман, художественная проза</span></div><div class="w"><span class="j"><ruby>漫画<rt>まんが</rt></ruby></span><span class="r">манга</span></div><div class="w"><span class="j"><ruby>文庫本<rt>ぶんこぼん</rt></ruby></span><span class="r">карманное издание</span></div><div class="w"><span class="j"><ruby>絵本<rt>えほん</rt></ruby></span><span class="r">книжка с картинками</span></div><div class="w"><span class="j"><ruby>推理小説<rt>すいりしょうせつ</rt></ruby>／ミステリー</span><span class="r">детектив</span></div><div class="w"><span class="j">ホラー</span><span class="r">ужасы</span></div><div class="w"><span class="j">エッセイ</span><span class="r">эссе</span></div><div class="w"><span class="j"><ruby>電子書籍<rt>でんししょせき</rt></ruby></span><span class="r">электронная книга</span></div></div></div><div class="panel wg"><h3><ruby>本<rt>ほん</rt></ruby>について<ruby>話<rt>はな</rt></ruby>す<small>говорим о книге</small></h3><div class="wl"><div class="w"><span class="j"><ruby>作家<rt>さっか</rt></ruby></span><span class="r">писатель</span></div><div class="w"><span class="j"><ruby>主人公<rt>しゅじんこう</rt></ruby></span><span class="r">главный герой</span></div><div class="w"><span class="j">あらすじ</span><span class="r">краткое содержание</span></div><div class="w"><span class="j"><ruby>書<rt>か</rt></ruby>き<ruby>出<rt>だ</rt></ruby>し</span><span class="r">первая строка</span></div><div class="w"><span class="j"><ruby>場面<rt>ばめん</rt></ruby></span><span class="r">сцена</span></div><div class="w"><span class="j"><ruby>結末<rt>けつまつ</rt></ruby></span><span class="r">концовка</span></div><div class="w"><span class="j">ネタバレ</span><span class="r">спойлер</span></div><div class="w"><span class="j"><ruby>翻訳<rt>ほんやく</rt></ruby></span><span class="r">перевод</span></div><div class="w"><span class="j"><ruby>泣<rt>な</rt></ruby>ける</span><span class="r">до слёз, трогательный</span></div><div class="w"><span class="j"><ruby>感動<rt>かんどう</rt></ruby>する</span><span class="r">быть тронутым</span></div><div class="w"><span class="j">おすすめ</span><span class="r">рекомендация</span></div></div></div><div class="panel wg"><h3><ruby>本<rt>ほん</rt></ruby>の<ruby>虫<rt>むし</rt></ruby>のことば<small>слова книжного червя</small></h3><div class="wl"><div class="w"><span class="j"><ruby>本<rt>ほん</rt></ruby>の<ruby>虫<rt>むし</rt></ruby></span><span class="r">книжный червь</span></div><div class="w"><span class="j"><ruby>積読<rt>つんどく</rt></ruby></span><span class="r">покупать книги и не читать</span></div><div class="w"><span class="j"><ruby>栞<rt>しおり</rt></ruby></span><span class="r">закладка</span></div><div class="w"><span class="j"><ruby>一気読<rt>いっきよ</rt></ruby>み</span><span class="r">прочитать залпом</span></div><div class="w"><span class="j">〜<ruby>冊<rt>さつ</rt></ruby></span><span class="r">счётное для книг</span></div><div class="w"><span class="j"><ruby>読書<rt>どくしょ</rt></ruby></span><span class="r">чтение</span></div><div class="w"><span class="j"><ruby>図書館<rt>としょかん</rt></ruby></span><span class="r">библиотека</span></div></div></div><div class="panel wg"><h3>リアクション<small>реакции</small></h3><div class="react" style="margin-top:8px"><span>へえ、おもしろそう！<small>О, звучит интересно!</small></span><span><ruby>読<rt>よ</rt></ruby>んでみたいです！<small>Хочу прочитать!</small></span><span>それ、<ruby>読<rt>よ</rt></ruby>んだことがあります！<small>Я это читал(а)!</small></span><span>ネタバレしないで！<small>Без спойлеров!</small></span><span>どんな<ruby>話<rt>はなし</rt></ruby>ですか？<small>О чём она?</small></span><span>わかります！<small>Понимаю! Согласен!</small></span><span><ruby>意外<rt>いがい</rt></ruby>ですね！<small>Неожиданно!</small></span></div></div></div>
+</section>
+
+<section id="grammar">
+  <div class="sh"><span class="t">N4</span><h2>ぶんぽう<small>грамматика встречи</small></h2></div>
+  <div class="gcs"><div class="panel gc"><h3>〜たことがあります</h3><div class="what">опыт: «доводилось»</div><ul><li><span class="j">『<ruby>雪国<rt>ゆきぐに</rt></ruby>』を<ruby>読<rt>よ</rt></ruby>んだことがあります。</span><span class="r">Я читал «Снежную страну».</span></li><li><span class="j"><ruby>日本<rt>にほん</rt></ruby>の<ruby>本屋<rt>ほんや</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことがありません。</span><span class="r">Я не бывал в японском книжном.</span></li></ul><div class="how">Глагол в た-форме + ことがあります. Вопрос: 〜を<ruby>読<rt>よ</rt></ruby>んだことがありますか？</div><div class="ask">Спросите соседа про любую книгу с экрана.</div></div><div class="panel gc"><h3>〜という〜／〜の<ruby>話<rt>はなし</rt></ruby>です</h3><div class="what">называется… / книга о…</div><ul><li><span class="j">『キッチン』という<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みました。</span><span class="r">Я прочитал книгу под названием «Кухня».</span></li><li><span class="j"><ruby>宮沢賢治<rt>みやざわけんじ</rt></ruby>という<ruby>作家<rt>さっか</rt></ruby>を<ruby>知<rt>し</rt></ruby>っていますか？</span><span class="r">Знаете писателя Миядзаву Кэндзи?</span></li><li><span class="j"><ruby>猫<rt>ねこ</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>です。</span><span class="r">Это история про кота.</span></li></ul><div class="how">という нужно, когда собеседник может не знать названия или имени.</div><div class="ask">Назовите книгу, которую никто тут не знает: 〜という<ruby>本<rt>ほん</rt></ruby>です。</div></div><div class="panel gc"><h3>〜と<ruby>思<rt>おも</rt></ruby>います／〜ほうがいいですよ</h3><div class="what">мнение и совет</div><ul><li><span class="j">この<ruby>本<rt>ほん</rt></ruby>は、はじめての<ruby>人<rt>ひと</rt></ruby>にいいと<ruby>思<rt>おも</rt></ruby>います。</span><span class="r">По-моему, эта книга хороша для начала.</span></li><li><span class="j"><ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>まないほうがいいですよ。</span><span class="r">Перед сном лучше не читать.</span></li><li><span class="j"><ruby>本<rt>ほん</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>読<rt>よ</rt></ruby>んだほうがいいです。</span><span class="r">Лучше сначала прочитать книгу.</span></li></ul><div class="how">Совет: глагол в た-форме + ほうがいい, отрицание ない-форма + ほうがいい.</div><div class="ask">Посоветуйте соседу книгу на зиму.</div></div><div class="panel gc"><h3>〜てみたい</h3><div class="what">хочу попробовать</div><ul><li><span class="j"><ruby>神保町<rt>じんぼうちょう</rt></ruby>に<ruby>行<rt>い</rt></ruby>ってみたいです。</span><span class="r">Хочу съездить в Дзимботё.</span></li><li><span class="j"><ruby>日本語<rt>にほんご</rt></ruby>で<ruby>漫画<rt>まんが</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでみたいです。</span><span class="r">Хочу попробовать читать мангу на японском.</span></li></ul><div class="how">て-форма + みたい(です).</div><div class="ask">Какую книгу хотите прочитать в оригинале?</div></div><div class="panel gc"><h3>〜ながら</h3><div class="what">делать одновременно</div><ul><li><span class="j">コーヒーを<ruby>飲<rt>の</rt></ruby>みながら<ruby>読<rt>よ</rt></ruby>みます。</span><span class="r">Читаю за кофе.</span></li><li><span class="j"><ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>りながら、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。</span><span class="r">Читаю в электричке.</span></li></ul><div class="how">Основа ます-формы + ながら. Главное действие в конце.</div><div class="ask"><ruby>何<rt>なに</rt></ruby>をしながら<ruby>読<rt>よ</rt></ruby>みますか？</div></div></div>
+  <div class="panel"><p class="lbl">Бонус для сильных</p><div class="gcs"><div class="gc"><h3>〜そうです</h3><div class="what">передать чужие слова: «говорит, что…»</div><ul><li><span class="j">〜さんは、<ruby>毎日<rt>まいにち</rt></ruby><ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むそうです。</span></li></ul></div><div class="gc"><h3>〜し、〜し</h3><div class="what">перечислить причины</div><ul><li><span class="j"><ruby>短<rt>みじか</rt></ruby>いし、やさしいし、おすすめです。</span></li></ul></div><div class="gc"><h3>〜なら</h3><div class="what">«если речь о…»</div><ul><li><span class="j"><ruby>泣<rt>な</rt></ruby>ける<ruby>本<rt>ほん</rt></ruby>なら、これです。</span></li></ul></div></div></div>
+</section>
+
+<section id="facts">
+  <div class="sh"><span class="t">Культура</span><h2><ruby>豆知識<rt>まめちしき</rt></ruby><small>факты о книгах в Японии</small></h2></div>
+  <div class="facts"><div class="panel fact"><h3><ruby>本<rt>ほん</rt></ruby>の<ruby>虫<rt>むし</rt></ruby></h3><p>Книжный червь по-японски тоже «червь»: 本の虫. А 積読 (цундоку), «купить и сложить стопкой», вошло в английский как tsundoku.</p></div><div class="panel fact"><h3>ブックカバー</h3><p>В японском книжном на кассе бесплатно оборачивают книгу в бумажную обложку магазина. Соседи в метро не видят, что вы читаете, а сама книга остаётся чистой.</p></div><div class="panel fact"><h3><ruby>文庫本<rt>ぶんこぼん</rt></ruby></h3><p>Карманный формат A6 (105×148 мм). Классика стоит дешевле обеда. Серия 岩波文庫 выходит с 1927 года.</p></div><div class="panel fact"><h3><ruby>縦書<rt>たてが</rt></ruby>き</h3><p>Романы и манга печатаются вертикально и читаются справа налево. Учебники и интернет чаще горизонтальные.</p></div><div class="panel fact"><h3><ruby>神保町<rt>じんぼうちょう</rt></ruby></h3><p>Около 130 букинистов на нескольких улицах Токио. Самый большой «книжный город» мира и место паломничества книжных червей.</p></div><div class="panel fact"><h3><ruby>本屋大賞<rt>ほんやたいしょう</rt></ruby></h3><p>С 2004 года книгу года выбирают продавцы книжных. Премия часто продаёт книги лучше «серьёзных».</p></div><div class="panel fact"><h3><ruby>芥川賞<rt>あくたがわしょう</rt></ruby>と<ruby>直木賞<rt>なおきしょう</rt></ruby></h3><p>Две главные премии, обе вручают два раза в год, с 1935 года. Акутагава для «чистой» литературы, Наоки для популярной.</p></div><div class="panel fact"><h3>ノーベル<ruby>賞<rt>しょう</rt></ruby></h3><p>Японские нобелевские лауреаты по литературе: Кавабата Ясунари (1968) и Оэ Кэндзабуро (1994). Кадзуо Исигуро (2017) родился в Нагасаки, но пишет по-английски.</p></div><div class="panel fact"><h3>ビブリオバトル</h3><p>Книжный баттл придумали в Киотском университете в 2007 году. Каждый 5 минут рассказывает о книге, потом вопросы, и все голосуют за книгу, которую больше всего захотелось прочитать: チャンプ本.</p></div><div class="panel fact"><h3><ruby>漫画<rt>まんが</rt></ruby></h3><p>Мангу в Японии читают все возрасты: в комбини лежат журналы манги, а в 漫画喫茶 (манга-кафе) можно читать часами и даже переночевать.</p></div></div>
+</section>
+
+</div></main>
+<footer><div class="wrap"><span>Ma Kagami · にほんご クラブ · 雪国 第1駅</span><a href="https://claude.ai/artifact/TU5rKo5ixSbRMwfJkPeV31" target="_blank" rel="noopener">Страница декабрьской серии</a></div></footer>
+
+<script>
+const D = {"books": [{"id": "neko", "line": "<ruby>吾輩<rt>わがはい</rt></ruby>は<ruby>猫<rt>ねこ</rt></ruby>である。<ruby>名前<rt>なまえ</rt></ruby>はまだ<ruby>無<rt>な</rt></ruby>い。"}, {"id": "yuki", "line": "<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>いトンネルを<ruby>抜<rt>ぬ</rt></ruby>けると<ruby>雪国<rt>ゆきぐに</rt></ruby>であった。"}, {"id": "rasho", "line": "ある<ruby>日<rt>ひ</rt></ruby>の<ruby>暮方<rt>くれがた</rt></ruby>の<ruby>事<rt>こと</rt></ruby>である。<ruby>一人<rt>ひとり</rt></ruby>の<ruby>下人<rt>げにん</rt></ruby>が、<ruby>羅生門<rt>らしょうもん</rt></ruby>の<ruby>下<rt>した</rt></ruby>で<ruby>雨<rt>あま</rt></ruby>やみを<ruby>待<rt>ま</rt></ruby>っていた。"}, {"id": "shikkaku", "line": "<ruby>恥<rt>はじ</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>生涯<rt>しょうがい</rt></ruby>を<ruby>送<rt>おく</rt></ruby>って<ruby>来<rt>き</rt></ruby>ました。"}, {"id": "kitchen", "line": "<ruby>私<rt>わたし</rt></ruby>がこの<ruby>世<rt>よ</rt></ruby>でいちばん<ruby>好<rt>す</rt></ruby>きな<ruby>場所<rt>ばしょ</rt></ruby>は<ruby>台所<rt>だいどころ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>う。"}, {"id": "konbini", "line": "コンビニエンスストアは、<ruby>音<rt>おと</rt></ruby>で<ruby>満<rt>み</rt></ruby>ちている。"}, {"id": "norway", "line": "<ruby>僕<rt>ぼく</rt></ruby>は<ruby>三十七歳<rt>さんじゅうななさい</rt></ruby>で、そのときボーイング747のシートに<ruby>座<rt>すわ</rt></ruby>っていた。"}, {"id": "ginga", "line": "ではみなさんは、そういうふうに<ruby>川<rt>かわ</rt></ruby>だと<ruby>云<rt>い</rt></ruby>われたり、……このぼんやりと<ruby>白<rt>しろ</rt></ruby>いものがほんとうは<ruby>何<rt>なに</rt></ruby>かご<ruby>承知<rt>しょうち</rt></ruby>ですか。"}, {"id": "meros", "line": "メロスは<ruby>激怒<rt>げきど</rt></ruby>した。"}, {"id": "makura", "line": "<ruby>春<rt>はる</rt></ruby>はあけぼの。"}], "covers": ["stripe", "dots", "check", "wave", "grid", "diag", "plain", "snow", "cross", "kraft"], "kyaku": [["<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>にいい<ruby>本<rt>ほん</rt></ruby>がほしいです。やさしい<ruby>本<rt>ほん</rt></ruby>がいいです。", "хочу книгу для учёбы, простую"], ["<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>読<rt>よ</rt></ruby>める、<ruby>短<rt>みじか</rt></ruby>い<ruby>本<rt>ほん</rt></ruby>がほしいです。", "короткую, читать в электричке"], ["こわい<ruby>話<rt>はなし</rt></ruby>が<ruby>大好<rt>だいす</rt></ruby>きです。<ruby>夜<rt>よる</rt></ruby>、<ruby>眠<rt>ねむ</rt></ruby>れない<ruby>本<rt>ほん</rt></ruby>がいいです。", "страшную, чтобы не уснуть"], ["<ruby>泣<rt>な</rt></ruby>ける<ruby>本<rt>ほん</rt></ruby>がほしいです。<ruby>最近<rt>さいきん</rt></ruby>、ぜんぜん<ruby>泣<rt>な</rt></ruby>いていませんから。", "чтобы поплакать"], ["<ruby>十歳<rt>じゅっさい</rt></ruby>の<ruby>子<rt>こ</rt></ruby>どもにプレゼントしたいです。", "подарок ребёнку 10 лет"], ["<ruby>猫<rt>ねこ</rt></ruby>が<ruby>出<rt>で</rt></ruby>てくる<ruby>本<rt>ほん</rt></ruby>はありますか？", "книгу, где есть кот"], ["<ruby>最後<rt>さいご</rt></ruby>のページまで<ruby>犯人<rt>はんにん</rt></ruby>がわからない<ruby>本<rt>ほん</rt></ruby>がいいです。", "детектив до последней страницы"], ["<ruby>冬休<rt>ふゆやす</rt></ruby>みに、<ruby>雪<rt>ゆき</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>読<rt>よ</rt></ruby>みたいです。", "на зимние каникулы, в снежный день"], ["<ruby>本<rt>ほん</rt></ruby>があまり<ruby>好<rt>す</rt></ruby>きじゃないんですが、<ruby>読<rt>よ</rt></ruby>んでみたいです。", "не люблю книги, но хочу попробовать"], ["<ruby>彼女<rt>かのじょ</rt></ruby>・<ruby>彼氏<rt>かれし</rt></ruby>にプレゼントしたいです。ロマンチックな<ruby>本<rt>ほん</rt></ruby>がいいです。", "романтичный подарок"]], "shiori": [["<ruby>月<rt>つき</rt></ruby>が<ruby>綺麗<rt>きれい</rt></ruby>ですね", "<ruby>夏目漱石<rt>なつめそうせき</rt></ruby> (легенда)", "«Я тебя люблю», сказанное по-японски"], ["<ruby>雨<rt>あめ</rt></ruby>ニモマケズ　<ruby>風<rt>かぜ</rt></ruby>ニモマケズ", "<ruby>宮沢賢治<rt>みやざわけんじ</rt></ruby>", "«Не сдаваясь дождю, не сдаваясь ветру»"], ["<ruby>春<rt>はる</rt></ruby>はあけぼの", "<ruby>清少納言<rt>せいしょうなごん</rt></ruby>", "«Весной рассвет»"], ["<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>いトンネルを<ruby>抜<rt>ぬ</rt></ruby>けると<ruby>雪国<rt>ゆきぐに</rt></ruby>であった", "<ruby>川端康成<rt>かわばたやすなり</rt></ruby>", "«За длинным туннелем была снежная страна»"], ["メロスは<ruby>激怒<rt>げきど</rt></ruby>した", "<ruby>太宰治<rt>だざいおさむ</rt></ruby>", "«Мелос был в ярости»"], ["<ruby>本<rt>ほん</rt></ruby>は<ruby>友達<rt>ともだち</rt></ruby>", "японская пословица библиотекарей", "«Книга — это друг»"]]};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// host
+const host = $('#host');
+const route = () => host.classList.toggle('on', location.hash === '#host');
+addEventListener('hashchange', route); route();
+
+// toggles
+const furi = $('#furi'), snd = $('#snd');
+function setFuri(on){document.documentElement.classList.toggle('nofuri', !on); furi.setAttribute('aria-pressed', on)}
+setFuri(store.get('hon-furi') !== '0');
+furi.onclick = () => {const on = furi.getAttribute('aria-pressed') !== 'true'; setFuri(on); store.set('hon-furi', on ? '1' : '0')};
+let soundOn = true;
+snd.onclick = () => {soundOn = !soundOn; snd.setAttribute('aria-pressed', soundOn)};
+
+// audio
+let ac;
+function tone(f, t0, dur, type='sine', vol=.18){
+  if(!soundOn) return;
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + t0;
+    o.type = type; o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.start(t); o.stop(t + dur + .05);
+  }catch(e){}
+}
+const chime = () => {[784, 659, 523, 659, 784].forEach((f,i)=>tone(f, i*.32, .9, 'sine', .14))};
+const bell = () => {tone(1319, 0, .4, 'triangle', .1); tone(1760, .12, .5, 'triangle', .08)};
+const thud = () => {tone(110, 0, .25, 'square', .12); tone(70, 0, .3, 'sine', .25)};
+$('#chime').onclick = chime;
+
+// snow
+(() => {
+  const c = $('#snow'), x = c.getContext('2d');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let w, h, fl = [];
+  const size = () => {w = c.width = c.offsetWidth; h = c.height = c.offsetHeight; fl = Array.from({length: Math.round(w/12)}, () => ({x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.8+.6, s: Math.random()*.5+.25, d: Math.random()*6}))};
+  size(); addEventListener('resize', size);
+  (function f(){
+    x.clearRect(0,0,w,h); x.fillStyle = 'rgba(255,255,255,.75)';
+    for(const p of fl){p.y += p.s; p.d += .01; p.x += Math.sin(p.d)*.3; if(p.y > h){p.y = -4; p.x = Math.random()*w} x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill()}
+    requestAnimationFrame(f);
+  })();
+})();
+
+// masked books
+const shuffle = a => {a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]} return a};
+let deck = shuffle(D.books.map((b,i)=>i)), dpos = 0;
+const book = $('#book');
+function showBook(){
+  if(dpos >= deck.length){deck = shuffle(deck); dpos = 0}
+  const i = deck[dpos++], b = D.books[i];
+  book.classList.remove('empty','flip'); void book.offsetWidth; book.classList.add('flip');
+  $('#bookPat').className = 'pat p-' + D.covers[i % D.covers.length];
+  $('#bookLine').innerHTML = b.line;
+  $('#bookCnt').textContent = dpos + ' / ' + deck.length;
+  bell();
+}
+$('#nextBook').onclick = showBook;
+$('#resetBook').onclick = () => {deck = shuffle(deck); dpos = 0; book.classList.add('empty'); $('#bookLine').textContent = 'Нажмите «いらっしゃいませ»'; $('#bookPat').className = 'pat'; $('#bookCnt').textContent = '0 / ' + deck.length};
+
+// mushi questions
+const qs = $$('#qs .q');
+qs.forEach(q => q.onclick = () => {qs.forEach(o => o.classList.remove('pick')); q.classList.add('pick','used')});
+$('#rndQ').onclick = () => {const free = qs.filter(q => !q.classList.contains('used')); const pool = free.length ? free : qs; if(!free.length) qs.forEach(q=>q.classList.remove('used')); pool[Math.random()*pool.length|0].click()};
+let ans = false;
+$('#ansQ').onclick = e => {ans = !ans; $$('#qs .a').forEach(a => a.hidden = !ans); e.target.textContent = ans ? 'Скрыть примеры ответов' : 'Показать примеры ответов'};
+$$('#qs .a').forEach(a => a.hidden = true);
+
+// first lines
+$$('.fl').forEach(f => f.querySelector('button').onclick = e => {
+  const open = f.classList.toggle('open');
+  e.target.textContent = open ? 'Скрыть' : 'Ответ';
+  const sp = $('#sp-' + f.dataset.id); if(sp) sp.classList.toggle('lit', open);
+  if(open) bell();
+});
+
+// timer
+let tLeft = 24*60, tMin = 24, tInt = null;
+const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+const tDraw = () => $('#clock').textContent = fmt(tLeft).padStart(5,'0');
+$$('#timer [data-m]').forEach(b => b.onclick = () => {$$('#timer [data-m]').forEach(o=>o.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); tMin = +b.dataset.m; clearInterval(tInt); tInt = null; tLeft = tMin*60; $('#go').textContent = 'スタート'; tDraw()});
+$('#go').onclick = () => {
+  if(tInt){clearInterval(tInt); tInt = null; $('#go').textContent = 'スタート'; return}
+  $('#go').textContent = 'ストップ';
+  tInt = setInterval(() => {tLeft--; tDraw(); if(tLeft <= 0){clearInterval(tInt); tInt = null; chime(); $('#go').textContent = 'スタート'}}, 1000);
+};
+$('#treset').onclick = () => {clearInterval(tInt); tInt = null; tLeft = tMin*60; $('#go').textContent = 'スタート'; tDraw()};
+tDraw();
+
+// customer cards
+let kdeck = shuffle(D.kyaku.map((k,i)=>i)), kpos = 0;
+$('#nextKyaku').onclick = () => {
+  if(kpos >= kdeck.length){kdeck = shuffle(kdeck); kpos = 0}
+  const k = D.kyaku[kdeck[kpos++]];
+  $('#kyaku').innerHTML = k[0] + '<small>' + k[1] + '</small>';
+  bell();
+};
+
+// bibliobattle
+const pres = $('#pres');
+let P = [];
+try{P = JSON.parse(store.get('hon-bb') || '[]')}catch(e){P = []}
+if(!Array.isArray(P) || P.length !== 6) P = Array.from({length:6}, () => ({n:'', b:'', v:0}));
+const save = () => store.set('hon-bb', JSON.stringify(P));
+function drawP(){
+  pres.innerHTML = '';
+  P.forEach((p,i) => {
+    const r = document.createElement('div'); r.className = 'pr';
+    r.innerHTML = `<input id="bbn${i}" placeholder="Имя ${i+1}" aria-label="Имя участника ${i+1}"><input id="bbb${i}" placeholder="Книга" aria-label="Книга участника ${i+1}"><button class="btn sm" aria-label="Начать рассказ участника ${i+1}">▶</button><span class="v"><button class="btn sm" aria-label="Убрать голос">−</button><b>${p.v}</b><button class="btn sm" aria-label="Добавить голос">＋</button></span>`;
+    const [n,b] = r.querySelectorAll('input'), [go,mn,pl] = r.querySelectorAll('button');
+    n.value = p.n; b.value = p.b;
+    n.oninput = () => {p.n = n.value; save()}; b.oninput = () => {p.b = b.value; save()};
+    go.onclick = () => startTalk(i);
+    mn.onclick = () => {p.v = Math.max(0, p.v-1); save(); drawP()};
+    pl.onclick = () => {p.v++; save(); drawP()};
+    pres.appendChild(r);
+  });
+}
+drawP();
+let sLeft = 60, sPhase = 0, sInt = null, sWho = -1;
+const sDraw = () => {$('#stClock').textContent = fmt(sLeft)};
+function tick(){
+  sLeft--; sDraw();
+  if(sLeft <= 0){
+    if(sPhase === 1){sPhase = 2; sLeft = 60; $('#stPh').textContent = '質問タイム · вопросы'; bell()}
+    else {clearInterval(sInt); sInt = null; $('#stPh').textContent = 'Следующий участник'; chime()}
+  }
+}
+function startTalk(i){
+  clearInterval(sInt); sWho = i; sPhase = 1; sLeft = 60;
+  const p = P[i]; $('#stWho').textContent = (p.n || 'Участник ' + (i+1)) + (p.b ? ' · 『' + p.b + '』' : '');
+  $('#stPh').textContent = '発表 · рассказ'; sDraw(); bell();
+  sInt = setInterval(tick, 1000); $('#stPause').textContent = 'Пауза';
+}
+$('#stPause').onclick = () => {
+  if(sPhase === 0) return;
+  if(sInt){clearInterval(sInt); sInt = null; $('#stPause').textContent = 'Дальше'} else {sInt = setInterval(tick, 1000); $('#stPause').textContent = 'Пауза'}
+};
+$('#stQ').onclick = () => {if(sWho < 0) return; clearInterval(sInt); sPhase = 2; sLeft = 60; $('#stPh').textContent = '質問タイム · вопросы'; sDraw(); sInt = setInterval(tick, 1000)};
+$('#champBtn').onclick = () => {
+  const max = Math.max(...P.map(p => p.v));
+  if(max <= 0){$('#champ').classList.add('on'); $('#champB').textContent = 'Пока нет голосов'; $('#champW').textContent = 'Нажимайте ＋ за каждый голос из чата.'; return}
+  const w = P.filter(p => p.v === max);
+  $('#champB').textContent = w.map(p => '『' + (p.b || '?') + '』').join(' ・ ');
+  $('#champW').textContent = w.map(p => p.n || 'участник').join(', ') + ' · ' + max + ' голос(а)' + (w.length > 1 ? ' · ничья, две チャンプ本!' : '');
+  $('#champ').classList.add('on'); chime();
+  $$('#pres .pr').forEach((r,i) => r.classList.toggle('win', P[i].v === max));
+};
+$('#bbReset').onclick = () => {P = Array.from({length:6}, () => ({n:'', b:'', v:0})); save(); drawP(); $('#champ').classList.remove('on'); clearInterval(sInt); sInt = null; sPhase = 0; sWho = -1; sLeft = 60; sDraw(); $('#stWho').textContent = 'Участник'; $('#stPh').textContent = 'Выберите участника'};
+
+// shiori
+let shDeck = shuffle(D.shiori.map((s,i)=>i)), shPos = 0;
+$('#shBtn').onclick = () => {
+  if(shPos >= shDeck.length){shDeck = shuffle(shDeck); shPos = 0}
+  const s = D.shiori[shDeck[shPos++]];
+  $('#shQ').innerHTML = s[0]; $('#shA').innerHTML = s[1];
+  $('#shR').innerHTML = s[2] + '<br><b style="color:var(--aka)">Хотите прочитать первую книгу на японском? Напишите ведущему 「しおり」: пришлём три книги под ваш уровень.</b>';
+  bell();
+};
+
+// stamp
+$('#stampBtn').onclick = () => {const c = $('#c1'); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); thud(); setTimeout(chime, 700)};
+</script>
+
+</body></html>
