@@ -1,0 +1,728 @@
+<title>にっぽん47きっぷ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: a JR paper ticket (乗車券) opens the page; every section header is a 駅名標 station sign with the previous and next stop on the line bar, because the hour runs as a train ride from 東京駅 through nine stops to the stamp */
+:root{
+  --bg:#e9f0ef; --paper:#ffffff; --ink:#18263a; --muted:#566576; --rule:#cfdbdd; --soft:#dfe9ea;
+  --line:#1f6fb2; --line-ink:#ffffff; --line-soft:#dcebf7;
+  --stamp:#c2343b; --stamp-soft:#f8e1e1;
+  --ticket:#dcefe9; --ticket-pat:#c3e1d8; --ticket-ink:#1a3b35;
+  --good:#2e8a57; --good-soft:#dcf1e4;
+  --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --ru:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e161c; --paper:#16212a; --ink:#e3ecf2; --muted:#9aabb9; --rule:#2a3a46; --soft:#1c2a34;
+  --line:#5aa2e0; --line-ink:#08131c; --line-soft:#15314a;
+  --stamp:#ff6f73; --stamp-soft:#3b1d20;
+  --ticket:#16302b; --ticket-pat:#1d3c36; --ticket-ink:#d5efe8;
+  --good:#5cc489; --good-soft:#163323; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e161c; --paper:#16212a; --ink:#e3ecf2; --muted:#9aabb9; --rule:#2a3a46; --soft:#1c2a34;
+  --line:#5aa2e0; --line-ink:#08131c; --line-soft:#15314a;
+  --stamp:#ff6f73; --stamp-soft:#3b1d20;
+  --ticket:#16302b; --ticket-pat:#1d3c36; --ticket-ink:#d5efe8;
+  --good:#5cc489; --good-soft:#163323; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--ru)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.jp,.j{font-family:var(--jp)}
+rt{font-size:.5em;font-family:var(--jp);font-weight:500;color:var(--muted)}
+.nofuri rt{visibility:hidden}
+h1,h2,h3,p{margin:0}
+h2,h3{text-wrap:balance}
+a{color:var(--line)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.note{font-size:14px;color:var(--muted)}
+.lbl{font:600 12px/1.3 var(--ru);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--paper);color:var(--line);border-radius:6px;padding:8px 14px;font:600 15px var(--ru);cursor:pointer}
+.btn:hover{background:var(--line-soft)}
+.btn.primary{background:var(--line);color:var(--line-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.red{border-color:var(--stamp);color:var(--stamp)}
+.btn.red.primary{background:var(--stamp);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn.big{padding:12px 20px;font-size:17px}
+.chip{border:1px solid var(--rule);background:var(--paper);border-radius:99px;padding:4px 12px;font:500 14px var(--jp);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] rt{color:var(--bg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{border:1px dashed var(--rule);border-radius:99px;padding:2px 10px;font:500 14px var(--jp)}
+
+/* ticket header */
+header{padding-block:28px 12px}
+.ticket{position:relative;background:var(--ticket);color:var(--ticket-ink);border-radius:10px;padding:22px 26px 20px;overflow:hidden;
+  background-image:repeating-linear-gradient(45deg,transparent 0 9px,var(--ticket-pat) 9px 10px),repeating-linear-gradient(-45deg,transparent 0 9px,var(--ticket-pat) 9px 10px);
+  display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket rt{color:var(--ticket-ink);opacity:.75}
+.tk-top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font:600 13px var(--mono);letter-spacing:.06em}
+.tk-top .kind{font:900 20px var(--jp);letter-spacing:.3em;border:2px solid currentColor;padding:0 8px 0 12px;border-radius:3px}
+.tk-route{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:900 clamp(30px,6vw,52px)/1.15 var(--jp)}
+.tk-route .ar{font-size:.6em;opacity:.7}
+.tk-name{font:700 clamp(18px,2.8vw,24px) var(--jp);margin-top:6px}
+.tk-meta{font:500 14px var(--ru);margin-top:6px}
+.tk-valid{font:600 14px var(--jp);margin-top:4px}
+.tk-no{font:600 12px var(--mono);opacity:.8;text-align:right}
+.ekistamp{width:118px;height:118px;color:var(--stamp);transform:rotate(-8deg);opacity:.9}
+.series{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:stretch}
+.series>a,.series>span{flex:1 1 200px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:8px 12px;text-decoration:none;color:var(--ink);font-size:13px}
+.series b{font:700 16px var(--jp)}
+.series .now{border:2px solid var(--line)}
+.series .now b{color:var(--line)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.bar .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
+nav.bar a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font:700 15px var(--jp);padding:2px 9px;border-radius:6px}
+nav.bar a:hover{background:var(--soft)}
+nav.bar a span{font:500 11px var(--ru);color:var(--muted)}
+nav.bar a i{font:600 10px var(--mono);font-style:normal;color:var(--line)}
+nav .tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex:0 0 auto}
+
+main{padding-block:20px 60px}
+main .wrap{display:grid;gap:44px}
+section{display:grid;gap:14px;min-width:0}
+
+/* 駅名標 */
+.eki{background:var(--paper);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.ek-main{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;padding:12px 16px 10px}
+.ek-no{grid-row:1/3;width:54px;height:54px;border:4px solid var(--line);border-radius:8px;display:grid;place-items:center;text-align:center;font:600 11px/1 var(--mono);color:var(--line)}
+.ek-no b{display:block;font:700 22px/1 var(--mono)}
+.ek-main h2{font:900 clamp(24px,3.6vw,34px)/1.35 var(--jp);letter-spacing:.04em}
+.ek-main p{grid-column:2;color:var(--muted);font-size:15px}
+.ek-t{grid-row:1/3;grid-column:3;font:600 14px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.ek-bar{display:flex;justify-content:space-between;gap:8px;background:var(--line);color:var(--line-ink);padding:5px 12px;font:700 14px var(--jp)}
+.ek-bar a{color:inherit;text-decoration:none}
+.ek-bar a:hover{text-decoration:underline}
+.ek-bar rt{color:inherit;opacity:.8}
+.ek-bar .nx{text-align:right}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.gg{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.say{background:var(--line-soft);border-radius:6px;padding:10px 12px;font:700 18px/1.9 var(--jp)}
+.tmpl{font:500 18px/2.1 var(--jp)}
+.tmpl u{text-decoration:none;border-bottom:2px dotted var(--line);color:var(--line)}
+.ask{font:700 20px/1.8 var(--jp)}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ql li{display:block;font:500 17px/1.8 var(--jp);border-bottom:1px dashed var(--rule);padding-bottom:4px}
+.ql small{font:400 13px var(--ru);color:var(--muted);margin-left:10px;display:inline-block}
+
+/* passport */
+.pass{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.pcard{border-radius:10px;border:1px solid var(--rule);background:var(--paper);overflow:hidden;min-height:250px}
+.pcard .ph{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;font:600 12px var(--mono);letter-spacing:.06em;background:var(--rc,var(--line));color:#fff}
+.pcard .pb{padding:14px 16px;display:grid;gap:8px}
+.pcard .pn{font:900 40px/1.4 var(--jp)}
+.pcard .pr{font:500 14px var(--ru);color:var(--muted)}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.94) rotate(-1deg);opacity:.3}to{transform:none;opacity:1}}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+.dl dt{color:var(--muted);font:600 13px var(--ru);padding-top:4px}
+.dl dd{margin:0;font:500 16px/1.8 var(--jp)}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(13,1fr);gap:3px;aspect-ratio:14/13;max-width:100%;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px;position:relative}
+.tile{border:0;border-radius:4px;background:var(--rc);color:#fff;font:700 clamp(9px,1.25vw,14px)/1.1 var(--jp);cursor:pointer;display:grid;place-items:center;padding:0;min-width:0;overflow:hidden;transition:transform .12s,opacity .2s,box-shadow .2s}
+.tile:hover{transform:scale(1.08);z-index:2}
+.tile .s{display:none}
+.map.dim .tile{opacity:.22}
+.map.dim .tile.on{opacity:1}
+.tile.sel{box-shadow:0 0 0 3px var(--ink);z-index:3}
+.tile.flash{animation:flash 1s ease 2}
+@keyframes flash{50%{transform:scale(1.25);box-shadow:0 0 0 4px var(--stamp)}}
+.maplabel{position:absolute;left:12px;top:10px;font:600 12px var(--ru);color:var(--muted);max-width:44%}
+@media (max-width:640px){.tile .f{display:none}.tile .s{display:block}}
+.regions{display:flex;flex-wrap:wrap;gap:6px}
+.regions .chip{border-left:6px solid var(--rc)}
+.info .in{font:900 32px/1.45 var(--jp)}
+.info .rgn{display:inline-block;background:var(--rc);color:#fff;border-radius:99px;padding:1px 10px;font:600 13px var(--ru);justify-self:start}
+.info .rgn rt{color:#fff}
+.riddle{display:grid;gap:8px}
+.riddle .hint{font:500 18px/1.9 var(--jp);padding:8px 12px;border-left:4px solid var(--line);background:var(--soft);border-radius:0 6px 6px 0}
+.riddle .hint b{font:600 12px var(--mono);color:var(--line);margin-right:8px}
+.rnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+/* words */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.vg h3{font:700 20px var(--jp);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.vg h3 small{font:500 13px var(--ru);color:var(--muted)}
+.vl{list-style:none;margin:0;padding:0;display:grid}
+.vl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.vl .w{font:700 18px/1.8 var(--jp)}
+.vl .m{font-size:14px;color:var(--muted);align-self:center}
+.vl .ex{grid-column:1/-1;font:400 15px/1.8 var(--jp)}
+.vl .exr{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.vg.mini .ex,.vg.mini .exr{display:none}
+
+/* grammar */
+.gr .gh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.gr .gn{font:700 13px var(--mono);color:var(--line-ink);background:var(--line);border-radius:4px;padding:0 6px}
+.gr b{font:900 20px/1.6 var(--jp)}
+.gr .gh span:last-child{color:var(--muted);font-size:14px}
+.gr ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gr .j{display:block;font-size:17px;line-height:1.9}
+.gr .r{display:block;font-size:13px;color:var(--muted)}
+.gr .how{font-size:14px;border-top:1px dashed var(--rule);padding-top:8px}
+.gr .q{font:700 16px/1.8 var(--jp);color:var(--line)}
+
+/* vote */
+.vote{display:grid;gap:6px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;font:700 17px var(--jp)}
+.vrow .bar{grid-column:1/-1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.vrow .bar i{display:block;height:100%;background:var(--rc,var(--line));transition:width .3s}
+.vrow .n{font:600 15px var(--mono)}
+
+/* wish / overlay */
+.ovl{position:fixed;inset:0;z-index:30;background:rgba(8,14,20,.78);display:grid;place-items:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sc{background:var(--paper);border-radius:10px;max-width:500px;width:100%;padding:18px;display:grid;gap:10px}
+.sc .warnb{background:var(--stamp-soft);color:var(--stamp);font:700 13px var(--ru);padding:6px 10px;border-radius:4px}
+.sc h3{font:900 28px/1.5 var(--jp)}
+
+/* hogen */
+.hq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px}
+.hq .panel{gap:8px}
+.hq .hw{font:900 26px/1.4 var(--jp)}
+.hq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.hq .opts button{border:1px solid var(--rule);background:var(--soft);border-radius:6px;padding:4px 10px;font:500 15px var(--jp);cursor:pointer}
+.hq .opts button.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.hq .opts button.ng{text-decoration:line-through;opacity:.55}
+.hq .where{font-size:13px;color:var(--muted)}
+.ktab{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 14px;font:500 16px/1.9 var(--jp)}
+.ktab span b{color:var(--stamp)}
+.kcards{display:grid;gap:8px}
+.kc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;border-bottom:1px dashed var(--rule);padding-bottom:6px}
+.kc .std{font:500 17px/1.9 var(--jp)}
+.kc .ks{grid-column:1/-1;font:700 18px/1.9 var(--jp);color:var(--stamp)}
+
+/* nozei */
+.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.gift{text-align:left;border:1.5px solid var(--rule);background:var(--paper);border-radius:8px;padding:12px;cursor:pointer;display:grid;gap:4px;align-content:start;position:relative}
+.gift .gp{font:600 12px var(--ru);color:#fff;background:var(--rc);border-radius:99px;padding:0 8px;justify-self:start}
+.gift .gp rt{color:#fff}
+.gift .gn{font:700 18px/1.7 var(--jp)}
+.gift .gy{font:600 14px var(--mono);color:var(--muted)}
+.gift[aria-pressed="true"]{border-color:var(--line);background:var(--line-soft)}
+.gift[aria-pressed="true"]::after{content:"✓";position:absolute;right:10px;top:8px;font:700 18px var(--ru);color:var(--line)}
+.budget{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 16px var(--ru)}
+.budget .sum{font:700 20px var(--mono)}
+.budget .sum.over{color:var(--stamp)}
+
+/* stamp book */
+.book{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{border:2px dashed var(--rule);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;text-align:center;position:relative;background:var(--paper);padding:6px;max-width:100%}
+.cell .cl{position:absolute;top:8px;left:0;right:0;font:600 12px var(--ru);color:var(--muted)}
+.cell .cs{font:700 15px var(--jp)}
+.cell svg{width:68%;margin-top:18px;height:auto;color:var(--stamp)}
+.cell.later svg{color:var(--line)}
+.cell .stampsvg{opacity:0;transform:scale(1.6) rotate(-14deg)}
+.cell.done .stampsvg{opacity:.92;transform:rotate(-8deg);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+.annc{font:900 24px/1.6 var(--jp);color:var(--line)}
+.hook{border:2px solid var(--line);background:var(--line-soft)}
+
+/* timer */
+.timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.clock{font:700 56px/1 var(--mono);min-width:5ch;font-variant-numeric:tabular-nums}
+.clock.end{color:var(--stamp)}
+
+/* facts */
+.fact h3{font:700 18px/1.6 var(--jp)}
+.fact p{font-size:15px}
+
+/* host */
+.host{display:none;border:2px dashed var(--stamp);border-radius:10px;padding:16px;background:var(--stamp-soft)}
+.host.on{display:grid;gap:12px}
+.host h3{font:700 20px var(--ru);color:var(--stamp)}
+.host ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px}
+.links div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--paper);border-radius:6px;padding:6px 10px;font:600 15px var(--jp);min-width:0;flex-wrap:wrap}
+.links .u{flex-basis:100%;font:400 11px var(--mono);word-break:break-all;color:var(--muted)}
+.links .u:empty{display:none}
+@media (max-width:760px){.pass,.mapwrap{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}.ekistamp{position:absolute;right:10px;top:34px;width:84px;height:84px;opacity:.5}.ek-t{display:none}.ek-main{grid-template-columns:auto 1fr}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="ticket">
+      <div class="tk-top"><span class="kind">乗車券</span><span>雪国線 · YUKIGUNI LINE</span><span>Ma Kagami にほんご クラブ</span></div>
+      <div>
+        <div class="tk-route"><span>東京</span><span class="ar">→</span><span>47<ruby>都道府県<rt>とどうふけん</rt></ruby></span></div>
+        <h1 class="tk-name">にっぽん47きっぷ</h1>
+        <p class="tk-valid">12<ruby>月<rt>がつ</rt></ruby>16<ruby>日<rt>にち</rt></ruby>（<ruby>水<rt>すい</rt></ruby>）から1<ruby>日間<rt>にちかん</rt></ruby><ruby>有効<rt>ゆうこう</rt></ruby> · <ruby>第<rt>だい</rt></ruby>2<ruby>駅<rt>えき</rt></ruby></p>
+        <p class="tk-meta">Административное деление Японии: регионы, префектуры, 名物 и диалекты · N4 · онлайн, 60 минут</p>
+      </div>
+      <div style="display:grid;justify-items:end;gap:4px">
+        <svg class="ekistamp" viewBox="0 0 120 120"  aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="60" y="36" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor" font-family="Zen Kaku Gothic New,sans-serif">東京駅</text><path fill="currentColor" d="M22 80h76v-14h-5v-6h-6v6h-8v-8h-8v-5h-6l-5-5-5 5h-6v5h-8v8h-8v-6h-6v6h-5z"/><path fill="currentColor" d="M27 61q6-12 12 0zM81 61q6-12 12 0z"/><rect x="22" y="82" width="76" height="2.5" fill="currentColor"/><g transform="translate(30 44) scale(0.8)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5M0-7l-2-2M0-7l2-2M0 7l-2 2M0 7l2 2"/></g><g transform="translate(90 44) scale(0.8)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5M0-7l-2-2M0-7l2-2M0 7l-2 2M0 7l2 2"/></g><text x="60" y="99" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" font-family="IBM Plex Mono,monospace">2026.12.20</text></svg>
+        <span class="tk-no">No. 0002 · ¥0 · 小</span>
+      </div>
+    </div>
+    <div class="series">
+      <a href="https://claude.ai/artifact/TU5rKo5ixSbRMwfJkPeV31" target="_blank" rel="noopener"><span>← <ruby>第<rt>だい</rt></ruby>1<ruby>駅<rt>えき</rt></ruby> · вс, 13.12</span><b><ruby>神保町<rt>じんぼうちょう</rt></ruby></b><span>книги и книжные лавки</span></a>
+      <span class="now"><span><ruby>第<rt>だい</rt></ruby>2<ruby>駅<rt>えき</rt></ruby> · сегодня, 20.12</span><b><ruby>東京<rt>とうきょう</rt></ruby></b><span>префектуры Японии</span></span>
+      <a href="https://claude.ai/artifact/TU5rKo5ixSbRMwfJkPeV31" target="_blank" rel="noopener"><span><ruby>終点<rt>しゅうてん</rt></ruby> · вс, 27.12 →</span><b><ruby>明治神宮前<rt>めいじじんぐうまえ</rt></ruby></b><span>японский Новый год · вся серия 雪国</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Разделы">
+  <div class="wrap">
+    <a href="#eki"><i>01</i><ruby>東京駅<rt>とうきょうえき</rt></ruby><span>вход</span></a>
+    <a href="#kotoba"><i>02</i>ことば<span>слова</span></a>
+    <a href="#chizu"><i>03</i><ruby>地図<rt>ちず</rt></ruby><span>карта</span></a>
+    <a href="#bunpo"><i>04</i><ruby>文法<rt>ぶんぽう</rt></ruby><span>грамматика</span></a>
+    <a href="#taishi"><i>05</i><ruby>観光大使<rt>かんこうたいし</rt></ruby><span>реклама</span></a>
+    <a href="#ryoko"><i>06</i><ruby>旅行会社<rt>りょこうがいしゃ</rt></ruby><span>турагент</span></a>
+    <a href="#hogen"><i>07</i><ruby>方言<rt>ほうげん</rt></ruby><span>диалекты</span></a>
+    <a href="#nozei"><i>08</i><ruby>納税<rt>のうぜい</rt></ruby><span>подарки</span></a>
+    <a href="#stamp"><i>09</i>スタンプ<span>финал</span></a>
+    <a href="#talk">トーク<span>вопросы</span></a>
+    <a href="#facts"><ruby>豆知識<rt>まめちしき</rt></ruby><span>факты</span></a>
+    <a href="#timer">タイマー<span>таймер</span></a>
+    <div class="tools">
+      <button class="chip" id="snd" aria-pressed="true" title="Звук: мелодия станции и штамп">おと</button>
+      <button class="chip" id="furi" aria-pressed="true" title="Показать или скрыть чтения над кандзи">ふりがな</button>
+    </div>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<section id="host" class="host" aria-label="Для ведущего">
+  <h3>Для ведущего</h3>
+  <p class="note">Блок видно только по ссылке с <b>#host</b> в конце. Участникам давайте ссылку без него и не показывайте этот блок в демонстрации экрана: здесь ответы и тайные карточки.</p>
+  <p class="lbl">Ход часа</p><ul><li><b>0–10</b> · 東京駅: Вход: каждый пассажир получает префектуру-«родину». Разминка по кругу</li><li><b>10–13</b> · ことば: Пять наборов слов: деление, природа, 名物, советы, диалекты</li><li><b>13–17</b> · 日本地図: Карта 47 префектур и загадки «どこでしょう？»</li><li><b>17–22</b> · 文法: Пять конструкций, чтобы сравнивать, хвалить и советовать</li><li><b>22–31</b> · 観光大使: Посол префектуры: 45 секунд рекламы, вопросы и голосование</li><li><b>31–40</b> · 旅行会社: Ролевая «турагент и клиент» с тайными пожеланиями</li><li><b>40–47</b> · 方言: Угадай значение и заговори на 関西弁</li><li><b>47–55</b> · ふるさと納税: Выбираем подарки из каталога и придумываем свой</li><li><b>55–60</b> · スタンプ: 今日のひとこと, штамп 雪国 и следующая станция</li></ul><p class="lbl">0–6 мин · карточки префектур для гостей (после «Следующий пассажир» пришлите гостю ссылку его префектуры в личку)</p><div class="links"><div><span><ruby>北海道<rt>ほっかいどう</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-hokkaido">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>青森<rt>あおもり</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-aomori">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>宮城<rt>みやぎ</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-miyagi">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>長野<rt>ながの</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-nagano">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>静岡<rt>しずおか</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-shizuoka">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>京都<rt>きょうと</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-kyoto">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>大阪<rt>おおさか</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-osaka">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>奈良<rt>なら</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-nara">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>広島<rt>ひろしま</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-hiroshima">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>香川<rt>かがわ</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-kagawa">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>福岡<rt>ふくおか</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-fukuoka">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>熊本<rt>くまもと</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-kumamoto">Копировать ссылку</button><span class="u"></span></div><div><span><ruby>沖縄<rt>おきなわ</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#pref-okinawa">Копировать ссылку</button><span class="u"></span></div></div><p class="lbl">13–17 мин · ответы к «どこでしょう？»</p><ul><li>1. <ruby>北海道<rt>ほっかいどう</rt></ruby></li><li>2. <ruby>奈良<rt>なら</rt></ruby></li><li>3. <ruby>香川<rt>かがわ</rt></ruby></li><li>4. <ruby>沖縄<rt>おきなわ</rt></ruby></li><li>5. <ruby>青森<rt>あおもり</rt></ruby></li><li>6. <ruby>千葉<rt>ちば</rt></ruby></li><li>7. <ruby>大阪<rt>おおさか</rt></ruby></li><li>8. <ruby>熊本<rt>くまもと</rt></ruby></li></ul><p class="lbl">31–40 мин · тайные карточки клиента (в личку) и что лучше посоветовать</p><div class="links"><div><span><ruby>雪<rt>ゆき</rt></ruby>とサル</span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#wish-saru">Копировать ссылку</button><span class="u"></span><span class="note" style="flex-basis:100%;font-family:var(--jp)">→ <ruby>長野<rt>ながの</rt></ruby>（<ruby>地獄谷<rt>じごくだに</rt></ruby>のサル）、<ruby>北海道<rt>ほっかいどう</rt></ruby></span></div><div><span><ruby>寒<rt>さむ</rt></ruby>いのはきらい</span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#wish-atsui">Копировать ссылку</button><span class="u"></span><span class="note" style="flex-basis:100%;font-family:var(--jp)">→ <ruby>沖縄<rt>おきなわ</rt></ruby>、<ruby>宮崎<rt>みやざき</rt></ruby>（マンゴー）</span></div><div><span><ruby>歴史<rt>れきし</rt></ruby>マニア</span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#wish-rekishi">Копировать ссылку</button><span class="u"></span><span class="note" style="flex-basis:100%;font-family:var(--jp)">→ <ruby>奈良<rt>なら</rt></ruby>（シカと<ruby>大仏<rt>だいぶつ</rt></ruby>）、<ruby>京都<rt>きょうと</rt></ruby></span></div><div><span><ruby>食<rt>く</rt></ruby>いしん<ruby>坊<rt>ぼう</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#wish-taberu">Копировать ссылку</button><span class="u"></span><span class="note" style="flex-basis:100%;font-family:var(--jp)">→ <ruby>大阪<rt>おおさか</rt></ruby>、<ruby>福岡<rt>ふくおか</rt></ruby>（<ruby>屋台<rt>やたい</rt></ruby>）</span></div><div><span><ruby>温泉<rt>おんせん</rt></ruby>マニア</span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#wish-onsen">Копировать ссылку</button><span class="u"></span><span class="note" style="flex-basis:100%;font-family:var(--jp)">→ <ruby>大分<rt>おおいた</rt></ruby>（<ruby>別府<rt>べっぷ</rt></ruby>の<ruby>地獄<rt>じごく</rt></ruby>めぐり、<ruby>由布院<rt>ゆふいん</rt></ruby>）、<ruby>群馬<rt>ぐんま</rt></ruby>（<ruby>草津<rt>くさつ</rt></ruby>）</span></div><div><span><ruby>子<rt>こ</rt></ruby>どもと<ruby>旅行<rt>りょこう</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#wish-kodomo">Копировать ссылку</button><span class="u"></span><span class="note" style="flex-basis:100%;font-family:var(--jp)">→ <ruby>福井<rt>ふくい</rt></ruby>（<ruby>恐竜博物館<rt>きょうりゅうはくぶつかん</rt></ruby>と<ruby>越前<rt>えちぜん</rt></ruby>ガニ）</span></div><div><span>お<ruby>金<rt>かね</rt></ruby>がない<ruby>学生<rt>がくせい</rt></ruby></span><button class="btn sm cp" data-url="https://claude.ai/artifact/KtBY5qCHjofvXyUTVgZwQL#wish-gakusei">Копировать ссылку</button><span class="u"></span><span class="note" style="flex-basis:100%;font-family:var(--jp)">→ <ruby>神奈川<rt>かながわ</rt></ruby>（<ruby>箱根<rt>はこね</rt></ruby>）、<ruby>山梨<rt>やまなし</rt></ruby>（<ruby>河口湖<rt>かわぐちこ</rt></ruby>）、<ruby>栃木<rt>とちぎ</rt></ruby>（<ruby>日光<rt>にっこう</rt></ruby>）</span></div></div><p class="lbl">Напоминания</p><ul>
+<li>Вход: вы проводник. 「まもなく、<ruby>東京<rt>とうきょう</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>です。」 Кнопка «Мелодия станции», потом «Следующий пассажир» на каждого гостя. Гость читает приветствие с карточки вслух.</li>
+<li>Загадки: читайте подсказку вслух, участники отвечают голосом, не в чат: 「〜だと<ruby>思<rt>おも</rt></ruby>います。〜からです。」</li>
+<li>観光大使: таймер 0:45. Каждый слушатель задаёт один вопрос. Голосуйте кнопками «＋», за себя нельзя.</li>
+<li>旅行会社: пара в общем зале, остальные слушают и в конце угадывают, что было на карточке клиента. 3 минуты на пару, потом меняются ролями.</li>
+<li>方言: кликать варианты может ведущий, участник говорит свой ответ вслух. В 関西弁 участник сначала говорит сам, потом вы раскрываете ответ кнопкой.</li>
+<li>Финал: 「<ruby>今日<rt>きょう</rt></ruby>のひとことをどうぞ。」 → каждый по фразе → 「スタンプを<ruby>押<rt>お</rt></ruby>しますか？」 → 「はい、お<ruby>願<rt>ねが</rt></ruby>いします！」 → кнопка штампа → 「<ruby>次<rt>つぎ</rt></ruby>は、<ruby>明治神宮前<rt>めいじじんぐうまえ</rt></ruby>です。」 → хук и домашка.</li>
+</ul>
+</section>
+
+<section id="eki">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>01</b></span><h2><ruby>東京駅<rt>とうきょうえき</rt></ruby></h2><span class="ek-t">0–10 мин</span><p>Вход: каждый пассажир получает префектуру-«родину». Разминка по кругу</p></div><div class="ek-bar"><span>← <ruby>神保町<rt>じんぼうちょう</rt></ruby> 13.12</span><a class="nx" href="#kotoba">ことば →</a></div></div>
+  <div class="pass">
+    <div class="panel">
+      <p class="say">「まもなく、<ruby>東京<rt>とうきょう</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>です。」</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button class="btn" id="chime">♪ Мелодия станции</button>
+        <button class="btn primary big" id="nextP">Следующий пассажир</button>
+        <button class="btn sm" id="pReset" style="align-self:center">Сначала</button>
+      </div>
+      <div class="pcard" id="pcard" aria-live="polite"></div>
+      <p class="note" id="pCnt"></p>
+    </div>
+    <div class="panel">
+      <p class="lbl">Разминка по кругу · 6–10 мин</p>
+      <p class="ask"><ruby>日本<rt>にほん</rt></ruby>で、どこに<ruby>行<rt>い</rt></ruby>ったことがありますか？ どこに<ruby>行<rt>い</rt></ruby>ってみたいですか？</p>
+      <p class="note">Образец: <span class="jp"><ruby>大阪<rt>おおさか</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことがあります。たこ<ruby>焼<rt>や</rt></ruby>きがおいしかったです。いつか<ruby>北海道<rt>ほっかいどう</rt></ruby>で<ruby>雪<rt>ゆき</rt></ruby>まつりを<ruby>見<rt>み</rt></ruby>てみたいです。</span></p>
+      <div class="tags"><span class="tag"><ruby>行<rt>い</rt></ruby>ったことがあります</span><span class="tag">まだ<ruby>行<rt>い</rt></ruby>ったことがありません</span><span class="tag">〜に<ruby>行<rt>い</rt></ruby>ってみたいです</span><span class="tag">〜が<ruby>見<rt>み</rt></ruby>たいです</span><span class="tag">〜が<ruby>食<rt>た</rt></ruby>べたいです</span><span class="tag"><ruby>雪<rt>ゆき</rt></ruby></span><span class="tag"><ruby>温泉<rt>おんせん</rt></ruby></span><span class="tag">お<ruby>寺<rt>てら</rt></ruby></span><span class="tag"><ruby>海<rt>うみ</rt></ruby></span><span class="tag">アニメの<ruby>聖地<rt>せいち</rt></ruby></span></div>
+      <p class="note">Каждый, кто ответил, задаёт следующему один вопрос: <span class="jp">どうしてですか？／だれと<ruby>行<rt>い</rt></ruby>きましたか？／<ruby>何<rt>なに</rt></ruby>を<ruby>食<rt>た</rt></ruby>べましたか？</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="kotoba">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>02</b></span><h2>ことば</h2><span class="ek-t">10–13 мин</span><p>Пять наборов слов: деление, природа, 名物, советы, диалекты</p></div><div class="ek-bar"><a href="#eki">← <ruby>東京駅<rt>とうきょうえき</rt></ruby></a><a class="nx" href="#chizu"><ruby>日本地図<rt>にほんちず</rt></ruby> →</a></div></div>
+  <div class="vgrid"><div class="panel vg"><h3><ruby>都道府県<rt>とどうふけん</rt></ruby>の<ruby>基本<rt>きほん</rt></ruby><small>основы деления</small></h3><ul class="vl"><li><span class="w"><ruby>都道府県<rt>とどうふけん</rt></ruby></span><span class="m">префектуры Японии (все 47)</span><span class="ex"><ruby>日本<rt>にほん</rt></ruby>には47の<ruby>都道府県<rt>とどうふけん</rt></ruby>があります。</span><span class="exr">В Японии 47 префектур.</span></li><li><span class="w"><ruby>都<rt>と</rt></ruby>・<ruby>道<rt>どう</rt></ruby>・<ruby>府<rt>ふ</rt></ruby>・<ruby>県<rt>けん</rt></ruby></span><span class="m">1 то, 1 до, 2 фу, 43 кэн</span><span class="ex"><ruby>東京都<rt>とうきょうと</rt></ruby>、<ruby>北海道<rt>ほっかいどう</rt></ruby>、<ruby>大阪府<rt>おおさかふ</rt></ruby>、<ruby>青森県<rt>あおもりけん</rt></ruby>。</span><span class="exr">Токио, Хоккайдо, Осака, Аомори.</span></li><li><span class="w"><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">регион (их 8)</span><span class="ex"><ruby>京都<rt>きょうと</rt></ruby>は<ruby>近畿<rt>きんき</rt></ruby><ruby>地方<rt>ちほう</rt></ruby>にあります。</span><span class="exr">Киото в регионе Кинки.</span></li><li><span class="w"><ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby></span><span class="m">административный центр префектуры</span><span class="ex"><ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>名古屋<rt>なごや</rt></ruby>です。</span><span class="exr">Центр префектуры Айти — Нагоя.</span></li><li><span class="w"><ruby>首都<rt>しゅと</rt></ruby></span><span class="m">столица страны</span><span class="ex"><ruby>昔<rt>むかし</rt></ruby>、<ruby>京都<rt>きょうと</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>首都<rt>しゅと</rt></ruby>でした。</span><span class="exr">Раньше столицей Японии был Киото.</span></li><li><span class="w"><ruby>市<rt>し</rt></ruby>・<ruby>町<rt>まち</rt></ruby>・<ruby>村<rt>むら</rt></ruby></span><span class="m">город, городок, деревня</span><span class="ex">わたしは<ruby>小<rt>ちい</rt></ruby>さい<ruby>町<rt>まち</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。</span><span class="exr">Я живу в маленьком городке.</span></li><li><span class="w"><ruby>人口<rt>じんこう</rt></ruby></span><span class="m">население</span><span class="ex"><ruby>東京<rt>とうきょう</rt></ruby>は<ruby>人口<rt>じんこう</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>多<rt>おお</rt></ruby>いです。</span><span class="exr">В Токио больше всех жителей.</span></li><li><span class="w"><ruby>面積<rt>めんせき</rt></ruby></span><span class="m">площадь</span><span class="ex"><ruby>香川<rt>かがわ</rt></ruby>は<ruby>面積<rt>めんせき</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>小<rt>ちい</rt></ruby>さいです。</span><span class="exr">У Кагавы самая маленькая площадь.</span></li><li><span class="w"><ruby>北<rt>きた</rt></ruby>・<ruby>南<rt>みなみ</rt></ruby>・<ruby>東<rt>ひがし</rt></ruby>・<ruby>西<rt>にし</rt></ruby></span><span class="m">север, юг, восток, запад</span><span class="ex"><ruby>沖縄<rt>おきなわ</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>南<rt>みなみ</rt></ruby>にあります。</span><span class="exr">Окинава на юге Японии.</span></li><li><span class="w"><ruby>島<rt>しま</rt></ruby></span><span class="m">остров</span><span class="ex"><ruby>長崎<rt>ながさき</rt></ruby>には<ruby>島<rt>しま</rt></ruby>がたくさんあります。</span><span class="exr">В Нагасаки много островов.</span></li></ul></div><div class="panel vg"><h3><ruby>自然<rt>しぜん</rt></ruby>と<ruby>気候<rt>きこう</rt></ruby><small>природа и климат</small></h3><ul class="vl"><li><span class="w"><ruby>山<rt>やま</rt></ruby>・<ruby>海<rt>うみ</rt></ruby>・<ruby>湖<rt>みずうみ</rt></ruby></span><span class="m">гора, море, озеро</span><span class="ex"><ruby>日本<rt>にほん</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby><ruby>大<rt>おお</rt></ruby>きい<ruby>湖<rt>みずうみ</rt></ruby>は<ruby>琵琶湖<rt>びわこ</rt></ruby>です。</span><span class="exr">Самое большое озеро Японии — Бива.</span></li><li><span class="w"><ruby>火山<rt>かざん</rt></ruby></span><span class="m">вулкан</span><span class="ex"><ruby>鹿児島<rt>かごしま</rt></ruby>には<ruby>桜島<rt>さくらじま</rt></ruby>という<ruby>火山<rt>かざん</rt></ruby>があります。</span><span class="exr">В Кагосиме есть вулкан Сакурадзима.</span></li><li><span class="w"><ruby>温泉<rt>おんせん</rt></ruby></span><span class="m">горячий источник</span><span class="ex"><ruby>大分<rt>おおいた</rt></ruby>には<ruby>温泉<rt>おんせん</rt></ruby>がたくさんあります。</span><span class="exr">В Оите много онсэнов.</span></li><li><span class="w"><ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る</span><span class="m">идёт снег</span><span class="ex"><ruby>新潟<rt>にいがた</rt></ruby>は<ruby>冬<rt>ふゆ</rt></ruby>、<ruby>雪<rt>ゆき</rt></ruby>がたくさん<ruby>降<rt>ふ</rt></ruby>ります。</span><span class="exr">В Ниигате зимой много снега.</span></li><li><span class="w"><ruby>暖<rt>あたた</rt></ruby>かい</span><span class="m">тёплый</span><span class="ex"><ruby>沖縄<rt>おきなわ</rt></ruby>は<ruby>冬<rt>ふゆ</rt></ruby>も<ruby>暖<rt>あたた</rt></ruby>かいです。</span><span class="exr">На Окинаве тепло и зимой.</span></li><li><span class="w"><ruby>都会<rt>とかい</rt></ruby>・<ruby>田舎<rt>いなか</rt></ruby></span><span class="m">большой город, провинция</span><span class="ex"><ruby>都会<rt>とかい</rt></ruby>と<ruby>田舎<rt>いなか</rt></ruby>と、どちらが<ruby>好<rt>す</rt></ruby>きですか？</span><span class="exr">Что вам больше нравится: город или провинция?</span></li><li><span class="w"><ruby>自然<rt>しぜん</rt></ruby></span><span class="m">природа</span><span class="ex"><ruby>北海道<rt>ほっかいどう</rt></ruby>は<ruby>自然<rt>しぜん</rt></ruby>がきれいです。</span><span class="exr">На Хоккайдо красивая природа.</span></li><li><span class="w"><ruby>景色<rt>けしき</rt></ruby></span><span class="m">пейзаж, вид</span><span class="ex"><ruby>宮島<rt>みやじま</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>はすばらしいです。</span><span class="exr">Вид на Миядзиме прекрасный.</span></li></ul></div><div class="panel vg"><h3><ruby>名物<rt>めいぶつ</rt></ruby>と<ruby>旅<rt>たび</rt></ruby><small>знаменитое и поездка</small></h3><ul class="vl"><li><span class="w"><ruby>名物<rt>めいぶつ</rt></ruby></span><span class="m">местная знаменитость, фирменное блюдо</span><span class="ex"><ruby>大阪<rt>おおさか</rt></ruby>の<ruby>名物<rt>めいぶつ</rt></ruby>はたこ<ruby>焼<rt>や</rt></ruby>きです。</span><span class="exr">Фирменное блюдо Осаки — такояки.</span></li><li><span class="w"><ruby>名所<rt>めいしょ</rt></ruby></span><span class="m">достопримечательность</span><span class="ex"><ruby>京都<rt>きょうと</rt></ruby>には<ruby>名所<rt>めいしょ</rt></ruby>がたくさんあります。</span><span class="exr">В Киото много знаменитых мест.</span></li><li><span class="w">〜で<ruby>有名<rt>ゆうめい</rt></ruby></span><span class="m">знаменит чем-то</span><span class="ex"><ruby>青森<rt>あおもり</rt></ruby>はりんごで<ruby>有名<rt>ゆうめい</rt></ruby>です。</span><span class="exr">Аомори знаменит яблоками.</span></li><li><span class="w">とれる</span><span class="m">добывается, родится (урожай, улов)</span><span class="ex"><ruby>広島<rt>ひろしま</rt></ruby>ではかきがたくさんとれます。</span><span class="exr">В Хиросиме много устриц.</span></li><li><span class="w">お<ruby>土産<rt>みやげ</rt></ruby></span><span class="m">сувенир, гостинец</span><span class="ex">お<ruby>土産<rt>みやげ</rt></ruby>に<ruby>明太子<rt>めんたいこ</rt></ruby>を<ruby>買<rt>か</rt></ruby>いました。</span><span class="exr">В подарок купил(а) мэнтайко.</span></li><li><span class="w">ご<ruby>当地<rt>とうち</rt></ruby>〜</span><span class="m">местный, есть только здесь</span><span class="ex">ご<ruby>当地<rt>とうち</rt></ruby>ラーメンを<ruby>食<rt>た</rt></ruby>べてみたいです。</span><span class="exr">Хочу попробовать местный рамэн.</span></li><li><span class="w"><ruby>祭<rt>まつ</rt></ruby>り</span><span class="m">праздник, фестиваль</span><span class="ex"><ruby>夏<rt>なつ</rt></ruby>に<ruby>青森<rt>あおもり</rt></ruby>でねぶた<ruby>祭<rt>まつ</rt></ruby>りがあります。</span><span class="exr">Летом в Аомори фестиваль Нэбута.</span></li><li><span class="w"><ruby>新幹線<rt>しんかんせん</rt></ruby>・<ruby>飛行機<rt>ひこうき</rt></ruby></span><span class="m">синкансэн, самолёт</span><span class="ex"><ruby>東京<rt>とうきょう</rt></ruby>から<ruby>新幹線<rt>しんかんせん</rt></ruby>で2<ruby>時間半<rt>じかんはん</rt></ruby>です。</span><span class="exr">Из Токио 2,5 часа на синкансэне.</span></li><li><span class="w">〜ぐらいかかる</span><span class="m">занимает около…</span><span class="ex"><ruby>大阪<rt>おおさか</rt></ruby>まで、どのぐらいかかりますか？</span><span class="exr">Сколько ехать до Осаки?</span></li><li><span class="w"><ruby>世界遺産<rt>せかいいさん</rt></ruby></span><span class="m">всемирное наследие</span><span class="ex"><ruby>白川郷<rt>しらかわごう</rt></ruby>は<ruby>世界遺産<rt>せかいいさん</rt></ruby>です。</span><span class="exr">Сиракава-го — всемирное наследие.</span></li><li><span class="w"><ruby>観光客<rt>かんこうきゃく</rt></ruby></span><span class="m">турист</span><span class="ex"><ruby>京都<rt>きょうと</rt></ruby>は<ruby>観光客<rt>かんこうきゃく</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いです。</span><span class="exr">В Киото много туристов.</span></li></ul></div><div class="panel vg"><h3><ruby>紹介<rt>しょうかい</rt></ruby>する・すすめる<small>рассказать и посоветовать</small></h3><ul class="vl"><li><span class="w">おすすめ</span><span class="m">рекомендация</span><span class="ex"><ruby>北海道<rt>ほっかいどう</rt></ruby>のおすすめは<ruby>何<rt>なん</rt></ruby>ですか？</span><span class="exr">Что посоветуете на Хоккайдо?</span></li><li><span class="w"><ruby>紹介<rt>しょうかい</rt></ruby>する</span><span class="m">представлять, рассказывать о</span><span class="ex">わたしの<ruby>町<rt>まち</rt></ruby>を<ruby>紹介<rt>しょうかい</rt></ruby>します。</span><span class="exr">Расскажу о своём городе.</span></li><li><span class="w"><ruby>案内<rt>あんない</rt></ruby>する</span><span class="m">показывать, водить</span><span class="ex"><ruby>京都<rt>きょうと</rt></ruby>を<ruby>案内<rt>あんない</rt></ruby>しましょうか？</span><span class="exr">Показать вам Киото?</span></li><li><span class="w">ふるさと</span><span class="m">родные места, малая родина</span><span class="ex">わたしのふるさとはカザンです。</span><span class="exr">Моя малая родина — Казань.</span></li><li><span class="w">〜<ruby>出身<rt>しゅっしん</rt></ruby></span><span class="m">родом из…</span><span class="ex">わたしはノボシビルスク<ruby>出身<rt>しゅっしん</rt></ruby>です。</span><span class="exr">Я из Новосибирска.</span></li><li><span class="w"><ruby>自慢<rt>じまん</rt></ruby></span><span class="m">гордость</span><span class="ex"><ruby>町<rt>まち</rt></ruby>の<ruby>自慢<rt>じまん</rt></ruby>は<ruby>古<rt>ふる</rt></ruby>いお<ruby>城<rt>しろ</rt></ruby>です。</span><span class="exr">Гордость города — старая крепость.</span></li><li><span class="w"><ruby>予算<rt>よさん</rt></ruby></span><span class="m">бюджет</span><span class="ex"><ruby>予算<rt>よさん</rt></ruby>はどのぐらいですか？</span><span class="exr">Какой у вас бюджет?</span></li><li><span class="w"><ruby>日帰<rt>ひがえ</rt></ruby>り</span><span class="m">поездка на один день</span><span class="ex"><ruby>箱根<rt>はこね</rt></ruby>なら<ruby>日帰<rt>ひがえ</rt></ruby>りで<ruby>行<rt>い</rt></ruby>けます。</span><span class="exr">В Хаконэ можно съездить за день.</span></li><li><span class="w">〜<ruby>泊<rt>はく</rt></ruby>〜<ruby>日<rt>か</rt></ruby></span><span class="m">… ночей … дней</span><span class="ex">2<ruby>泊<rt>はく</rt></ruby>3<ruby>日<rt>か</rt></ruby>で<ruby>行<rt>い</rt></ruby>きたいです。</span><span class="exr">Хочу поехать на 3 дня, 2 ночи.</span></li><li><span class="w">ぜひ</span><span class="m">обязательно (приглашение)</span><span class="ex">ぜひ<ruby>来<rt>き</rt></ruby>てください！</span><span class="exr">Обязательно приезжайте!</span></li></ul></div><div class="panel vg"><h3><ruby>方言<rt>ほうげん</rt></ruby><small>диалекты</small></h3><ul class="vl"><li><span class="w"><ruby>方言<rt>ほうげん</rt></ruby></span><span class="m">диалект</span><span class="ex"><ruby>日本<rt>にほん</rt></ruby>には<ruby>方言<rt>ほうげん</rt></ruby>がたくさんあります。</span><span class="exr">В Японии много диалектов.</span></li><li><span class="w"><ruby>標準語<rt>ひょうじゅんご</rt></ruby></span><span class="m">литературный (стандартный) язык</span><span class="ex">ニュースは<ruby>標準語<rt>ひょうじゅんご</rt></ruby>で<ruby>話<rt>はな</rt></ruby>します。</span><span class="exr">Новости говорят на стандартном языке.</span></li><li><span class="w"><ruby>関西弁<rt>かんさいべん</rt></ruby></span><span class="m">кансайский диалект</span><span class="ex"><ruby>大阪<rt>おおさか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>関西弁<rt>かんさいべん</rt></ruby>を<ruby>話<rt>はな</rt></ruby>します。</span><span class="exr">В Осаке говорят на кансай-бэн.</span></li><li><span class="w">〜と<ruby>言<rt>い</rt></ruby>う</span><span class="m">говорят так-то</span><span class="ex"><ruby>関西弁<rt>かんさいべん</rt></ruby>で「ありがとう」は「おおきに」と<ruby>言<rt>い</rt></ruby>います。</span><span class="exr">На кансай-бэн «спасибо» — «оокини».</span></li><li><span class="w">〜と<ruby>呼<rt>よ</rt></ruby>ばれている</span><span class="m">называют так-то</span><span class="ex"><ruby>香川<rt>かがわ</rt></ruby>は「うどん<ruby>県<rt>けん</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれています。</span><span class="exr">Кагаву называют «удон-кэн».</span></li></ul></div><div class="panel vg"><h3>8つの<ruby>地方<rt>ちほう</rt></ruby><small>восемь регионов, с севера на юг</small></h3><ul class="vl"><li><span class="w"><ruby>北海道<rt>ほっかいどう</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Хоккайдо · 1</span></li><li><span class="w"><ruby>東北<rt>とうほく</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Тохоку · 6</span></li><li><span class="w"><ruby>関東<rt>かんとう</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Канто · 7</span></li><li><span class="w"><ruby>中部<rt>ちゅうぶ</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Тюбу · 9</span></li><li><span class="w"><ruby>近畿<rt>きんき</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Кинки (Кансай) · 7</span></li><li><span class="w"><ruby>中国<rt>ちゅうごく</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Тюгоку · 5</span></li><li><span class="w"><ruby>四国<rt>しこく</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Сикоку · 4</span></li><li><span class="w"><ruby>九州<rt>きゅうしゅう</rt></ruby>・<ruby>沖縄<rt>おきなわ</rt></ruby><ruby>地方<rt>ちほう</rt></ruby></span><span class="m">Кюсю и Окинава · 8</span></li></ul></div></div>
+</section>
+
+<section id="chizu">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>03</b></span><h2><ruby>日本地図<rt>にほんちず</rt></ruby></h2><span class="ek-t">13–17 мин</span><p>Карта 47 префектур и загадки «どこでしょう？»</p></div><div class="ek-bar"><a href="#kotoba">← ことば</a><a class="nx" href="#bunpo"><ruby>文法<rt>ぶんぽう</rt></ruby> →</a></div></div>
+  <div class="regions" id="regions"><button class="chip" style="--rc:#4f86c6" data-r="hk" aria-pressed="false"><ruby>北海道<rt>ほっかいどう</rt></ruby></button><button class="chip" style="--rc:#3f9e8f" data-r="th" aria-pressed="false"><ruby>東北<rt>とうほく</rt></ruby></button><button class="chip" style="--rc:#d0673f" data-r="kt" aria-pressed="false"><ruby>関東<rt>かんとう</rt></ruby></button><button class="chip" style="--rc:#8a6fc4" data-r="cb" aria-pressed="false"><ruby>中部<rt>ちゅうぶ</rt></ruby></button><button class="chip" style="--rc:#c9496f" data-r="kk" aria-pressed="false"><ruby>近畿<rt>きんき</rt></ruby></button><button class="chip" style="--rc:#c79a2e" data-r="cg" aria-pressed="false"><ruby>中国<rt>ちゅうごく</rt></ruby></button><button class="chip" style="--rc:#5a9e48" data-r="sk" aria-pressed="false"><ruby>四国<rt>しこく</rt></ruby></button><button class="chip" style="--rc:#2f8fb0" data-r="ks" aria-pressed="false"><ruby>九州<rt>きゅうしゅう</rt></ruby>・<ruby>沖縄<rt>おきなわ</rt></ruby></button></div>
+  <div class="mapwrap">
+    <div class="map" id="map" role="group" aria-label="Карта 47 префектур, плитками"><button class="tile" data-id="hokkaido" data-r="hk" style="--rc:#4f86c6;grid-column:13/span 2;grid-row:1/span 2" title="北海道" aria-label="北海道"><span class="f">北海道</span><span class="s">北</span></button><button class="tile" data-id="aomori" data-r="th" style="--rc:#3f9e8f;grid-column:13/span 2;grid-row:3/span 1" title="青森" aria-label="青森"><span class="f">青森</span><span class="s">青</span></button><button class="tile" data-id="akita" data-r="th" style="--rc:#3f9e8f;grid-column:13/span 1;grid-row:4/span 1" title="秋田" aria-label="秋田"><span class="f">秋田</span><span class="s">秋</span></button><button class="tile" data-id="iwate" data-r="th" style="--rc:#3f9e8f;grid-column:14/span 1;grid-row:4/span 1" title="岩手" aria-label="岩手"><span class="f">岩手</span><span class="s">岩</span></button><button class="tile" data-id="yamagata" data-r="th" style="--rc:#3f9e8f;grid-column:13/span 1;grid-row:5/span 1" title="山形" aria-label="山形"><span class="f">山形</span><span class="s">山</span></button><button class="tile" data-id="miyagi" data-r="th" style="--rc:#3f9e8f;grid-column:14/span 1;grid-row:5/span 1" title="宮城" aria-label="宮城"><span class="f">宮城</span><span class="s">宮</span></button><button class="tile" data-id="fukushima" data-r="th" style="--rc:#3f9e8f;grid-column:13/span 2;grid-row:6/span 1" title="福島" aria-label="福島"><span class="f">福島</span><span class="s">福</span></button><button class="tile" data-id="ibaraki" data-r="kt" style="--rc:#d0673f;grid-column:14/span 1;grid-row:8/span 1" title="茨城" aria-label="茨城"><span class="f">茨城</span><span class="s">茨</span></button><button class="tile" data-id="tochigi" data-r="kt" style="--rc:#d0673f;grid-column:14/span 1;grid-row:7/span 1" title="栃木" aria-label="栃木"><span class="f">栃木</span><span class="s">栃</span></button><button class="tile" data-id="gunma" data-r="kt" style="--rc:#d0673f;grid-column:13/span 1;grid-row:7/span 1" title="群馬" aria-label="群馬"><span class="f">群馬</span><span class="s">群</span></button><button class="tile" data-id="saitama" data-r="kt" style="--rc:#d0673f;grid-column:13/span 1;grid-row:8/span 1" title="埼玉" aria-label="埼玉"><span class="f">埼玉</span><span class="s">埼</span></button><button class="tile" data-id="chiba" data-r="kt" style="--rc:#d0673f;grid-column:14/span 1;grid-row:9/span 1" title="千葉" aria-label="千葉"><span class="f">千葉</span><span class="s">千</span></button><button class="tile" data-id="tokyo" data-r="kt" style="--rc:#d0673f;grid-column:13/span 1;grid-row:9/span 1" title="東京" aria-label="東京"><span class="f">東京</span><span class="s">東</span></button><button class="tile" data-id="kanagawa" data-r="kt" style="--rc:#d0673f;grid-column:13/span 1;grid-row:10/span 1" title="神奈川" aria-label="神奈川"><span class="f">神奈川</span><span class="s">神</span></button><button class="tile" data-id="niigata" data-r="cb" style="--rc:#8a6fc4;grid-column:12/span 1;grid-row:5/span 1" title="新潟" aria-label="新潟"><span class="f">新潟</span><span class="s">新</span></button><button class="tile" data-id="toyama" data-r="cb" style="--rc:#8a6fc4;grid-column:11/span 1;grid-row:6/span 1" title="富山" aria-label="富山"><span class="f">富山</span><span class="s">富</span></button><button class="tile" data-id="ishikawa" data-r="cb" style="--rc:#8a6fc4;grid-column:10/span 1;grid-row:6/span 1" title="石川" aria-label="石川"><span class="f">石川</span><span class="s">石</span></button><button class="tile" data-id="fukui" data-r="cb" style="--rc:#8a6fc4;grid-column:10/span 1;grid-row:7/span 1" title="福井" aria-label="福井"><span class="f">福井</span><span class="s">福</span></button><button class="tile" data-id="yamanashi" data-r="cb" style="--rc:#8a6fc4;grid-column:12/span 1;grid-row:8/span 1" title="山梨" aria-label="山梨"><span class="f">山梨</span><span class="s">山</span></button><button class="tile" data-id="nagano" data-r="cb" style="--rc:#8a6fc4;grid-column:12/span 1;grid-row:6/span 2" title="長野" aria-label="長野"><span class="f">長野</span><span class="s">長</span></button><button class="tile" data-id="gifu" data-r="cb" style="--rc:#8a6fc4;grid-column:11/span 1;grid-row:7/span 1" title="岐阜" aria-label="岐阜"><span class="f">岐阜</span><span class="s">岐</span></button><button class="tile" data-id="shizuoka" data-r="cb" style="--rc:#8a6fc4;grid-column:12/span 1;grid-row:9/span 1" title="静岡" aria-label="静岡"><span class="f">静岡</span><span class="s">静</span></button><button class="tile" data-id="aichi" data-r="cb" style="--rc:#8a6fc4;grid-column:11/span 1;grid-row:8/span 1" title="愛知" aria-label="愛知"><span class="f">愛知</span><span class="s">愛</span></button><button class="tile" data-id="mie" data-r="kk" style="--rc:#c9496f;grid-column:11/span 1;grid-row:9/span 1" title="三重" aria-label="三重"><span class="f">三重</span><span class="s">三</span></button><button class="tile" data-id="shiga" data-r="kk" style="--rc:#c9496f;grid-column:10/span 1;grid-row:8/span 1" title="滋賀" aria-label="滋賀"><span class="f">滋賀</span><span class="s">滋</span></button><button class="tile" data-id="kyoto" data-r="kk" style="--rc:#c9496f;grid-column:9/span 1;grid-row:8/span 1" title="京都" aria-label="京都"><span class="f">京都</span><span class="s">京</span></button><button class="tile" data-id="osaka" data-r="kk" style="--rc:#c9496f;grid-column:9/span 1;grid-row:9/span 1" title="大阪" aria-label="大阪"><span class="f">大阪</span><span class="s">大</span></button><button class="tile" data-id="hyogo" data-r="kk" style="--rc:#c9496f;grid-column:8/span 1;grid-row:8/span 2" title="兵庫" aria-label="兵庫"><span class="f">兵庫</span><span class="s">兵</span></button><button class="tile" data-id="nara" data-r="kk" style="--rc:#c9496f;grid-column:10/span 1;grid-row:9/span 1" title="奈良" aria-label="奈良"><span class="f">奈良</span><span class="s">奈</span></button><button class="tile" data-id="wakayama" data-r="kk" style="--rc:#c9496f;grid-column:9/span 2;grid-row:10/span 1" title="和歌山" aria-label="和歌山"><span class="f">和歌山</span><span class="s">和</span></button><button class="tile" data-id="tottori" data-r="cg" style="--rc:#c79a2e;grid-column:7/span 1;grid-row:8/span 1" title="鳥取" aria-label="鳥取"><span class="f">鳥取</span><span class="s">鳥</span></button><button class="tile" data-id="shimane" data-r="cg" style="--rc:#c79a2e;grid-column:6/span 1;grid-row:8/span 1" title="島根" aria-label="島根"><span class="f">島根</span><span class="s">島</span></button><button class="tile" data-id="okayama" data-r="cg" style="--rc:#c79a2e;grid-column:7/span 1;grid-row:9/span 1" title="岡山" aria-label="岡山"><span class="f">岡山</span><span class="s">岡</span></button><button class="tile" data-id="hiroshima" data-r="cg" style="--rc:#c79a2e;grid-column:6/span 1;grid-row:9/span 1" title="広島" aria-label="広島"><span class="f">広島</span><span class="s">広</span></button><button class="tile" data-id="yamaguchi" data-r="cg" style="--rc:#c79a2e;grid-column:5/span 1;grid-row:9/span 1" title="山口" aria-label="山口"><span class="f">山口</span><span class="s">山</span></button><button class="tile" data-id="tokushima" data-r="sk" style="--rc:#5a9e48;grid-column:7/span 1;grid-row:12/span 1" title="徳島" aria-label="徳島"><span class="f">徳島</span><span class="s">徳</span></button><button class="tile" data-id="kagawa" data-r="sk" style="--rc:#5a9e48;grid-column:7/span 1;grid-row:11/span 1" title="香川" aria-label="香川"><span class="f">香川</span><span class="s">香</span></button><button class="tile" data-id="ehime" data-r="sk" style="--rc:#5a9e48;grid-column:6/span 1;grid-row:11/span 1" title="愛媛" aria-label="愛媛"><span class="f">愛媛</span><span class="s">愛</span></button><button class="tile" data-id="kochi" data-r="sk" style="--rc:#5a9e48;grid-column:6/span 1;grid-row:12/span 1" title="高知" aria-label="高知"><span class="f">高知</span><span class="s">高</span></button><button class="tile" data-id="fukuoka" data-r="ks" style="--rc:#2f8fb0;grid-column:4/span 1;grid-row:10/span 1" title="福岡" aria-label="福岡"><span class="f">福岡</span><span class="s">福</span></button><button class="tile" data-id="saga" data-r="ks" style="--rc:#2f8fb0;grid-column:3/span 1;grid-row:10/span 1" title="佐賀" aria-label="佐賀"><span class="f">佐賀</span><span class="s">佐</span></button><button class="tile" data-id="nagasaki" data-r="ks" style="--rc:#2f8fb0;grid-column:2/span 1;grid-row:11/span 1" title="長崎" aria-label="長崎"><span class="f">長崎</span><span class="s">長</span></button><button class="tile" data-id="kumamoto" data-r="ks" style="--rc:#2f8fb0;grid-column:3/span 1;grid-row:11/span 1" title="熊本" aria-label="熊本"><span class="f">熊本</span><span class="s">熊</span></button><button class="tile" data-id="oita" data-r="ks" style="--rc:#2f8fb0;grid-column:4/span 1;grid-row:11/span 1" title="大分" aria-label="大分"><span class="f">大分</span><span class="s">大</span></button><button class="tile" data-id="miyazaki" data-r="ks" style="--rc:#2f8fb0;grid-column:4/span 1;grid-row:12/span 1" title="宮崎" aria-label="宮崎"><span class="f">宮崎</span><span class="s">宮</span></button><button class="tile" data-id="kagoshima" data-r="ks" style="--rc:#2f8fb0;grid-column:3/span 1;grid-row:12/span 1" title="鹿児島" aria-label="鹿児島"><span class="f">鹿児島</span><span class="s">鹿</span></button><button class="tile" data-id="okinawa" data-r="ks" style="--rc:#2f8fb0;grid-column:1/span 1;grid-row:13/span 1" title="沖縄" aria-label="沖縄"><span class="f">沖縄</span><span class="s">沖</span></button><span class="maplabel" id="maplabel">Нажмите на префектуру</span></div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="panel info" id="info" aria-live="polite"></div>
+      <div class="panel riddle">
+        <p class="lbl">どこでしょう？ · три подсказки</p>
+        <div class="rnav" id="rnav"></div>
+        <div id="rhints" style="display:grid;gap:6px"></div>
+        <div class="rnav"><button class="btn" id="rMore">次のヒント</button><button class="btn red" id="rAns">Ответ</button></div>
+        <p class="note">Отвечаем полным предложением: <span class="jp">〜だと<ruby>思<rt>おも</rt></ruby>います。〜からです。</span> Кто угадал с первой подсказки, получает 3 очка, со второй 2, с третьей 1.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bunpo">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>04</b></span><h2><ruby>文法<rt>ぶんぽう</rt></ruby></h2><span class="ek-t">17–22 мин</span><p>Пять конструкций, чтобы сравнивать, хвалить и советовать</p></div><div class="ek-bar"><a href="#chizu">← <ruby>日本地図<rt>にほんちず</rt></ruby></a><a class="nx" href="#taishi"><ruby>観光大使<rt>かんこうたいし</rt></ruby> →</a></div></div>
+  <div class="g3 gg"><div class="panel gr"><div class="gh"><span class="gn">1</span><b>〜で<ruby>一番<rt>いちばん</rt></ruby>〜</b><span>самый в чём-то</span></div><ul><li><span class="j"><ruby>日本<rt>にほん</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby><ruby>大<rt>おお</rt></ruby>きい<ruby>県<rt>けん</rt></ruby>は<ruby>北海道<rt>ほっかいどう</rt></ruby>です。</span><span class="r">Самая большая префектура Японии — Хоккайдо.</span></li><li><span class="j">47<ruby>都道府県<rt>とどうふけん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、どこが<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きですか？</span><span class="r">Какая из 47 префектур вам нравится больше всех?</span></li></ul><p class="how">Место или группа + で（の中で）+ 一番 + прилагательное. Вопрос: どこ／何／だれ が一番〜ですか？</p><p class="q">あなたの<ruby>国<rt>くに</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby><ruby>寒<rt>さむ</rt></ruby>い<ruby>町<rt>まち</rt></ruby>はどこですか？</p></div><div class="panel gr"><div class="gh"><span class="gn">2</span><b>AはBより〜 ／ Bのほうが〜</b><span>сравнение двух мест</span></div><ul><li><span class="j"><ruby>北海道<rt>ほっかいどう</rt></ruby>は<ruby>沖縄<rt>おきなわ</rt></ruby>より<ruby>寒<rt>さむ</rt></ruby>いです。</span><span class="r">На Хоккайдо холоднее, чем на Окинаве.</span></li><li><span class="j"><ruby>大阪<rt>おおさか</rt></ruby>と<ruby>京都<rt>きょうと</rt></ruby>と、どちらが<ruby>好<rt>す</rt></ruby>きですか？ ── <ruby>京都<rt>きょうと</rt></ruby>のほうが<ruby>好<rt>す</rt></ruby>きです。<ruby>静<rt>しず</rt></ruby>かですから。</span><span class="r">Осака или Киото? — Киото больше. Там тише.</span></li></ul><p class="how">Вопрос: AとBと、どちらが〜ですか？ Ответ: Bのほうが〜です. Добавляйте причину через 〜から.</p><p class="q"><ruby>夏<rt>なつ</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>と、どちらが<ruby>好<rt>す</rt></ruby>きですか？</p></div><div class="panel gr"><div class="gh"><span class="gn">3</span><b>〜で<ruby>有名<rt>ゆうめい</rt></ruby>です</b><span>чем знамениты</span></div><ul><li><span class="j"><ruby>青森<rt>あおもり</rt></ruby>はりんごで<ruby>有名<rt>ゆうめい</rt></ruby>です。</span><span class="r">Аомори знаменит яблоками.</span></li><li><span class="j"><ruby>広島<rt>ひろしま</rt></ruby>はお<ruby>好<rt>この</rt></ruby>み<ruby>焼<rt>や</rt></ruby>きが<ruby>有名<rt>ゆうめい</rt></ruby>です。</span><span class="r">В Хиросиме знамениты окономияки.</span></li></ul><p class="how">XはYで有名です: X знаменит Y-ом. XはYが有名です: в X знаменито Y. Обе формы правильные.</p><p class="q">あなたの<ruby>町<rt>まち</rt></ruby>は<ruby>何<rt>なに</rt></ruby>で<ruby>有名<rt>ゆうめい</rt></ruby>ですか？</p></div><div class="panel gr"><div class="gh"><span class="gn">4</span><b>〜たことがあります ／ 〜てみたいです</b><span>опыт и мечта</span></div><ul><li><span class="j"><ruby>大阪<rt>おおさか</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことがあります。でも、<ruby>北海道<rt>ほっかいどう</rt></ruby>はまだです。</span><span class="r">В Осаке я был(а). А на Хоккайдо ещё нет.</span></li><li><span class="j">いつか<ruby>沖縄<rt>おきなわ</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>で<ruby>泳<rt>およ</rt></ruby>いでみたいです。</span><span class="r">Когда-нибудь хочу поплавать в море на Окинаве.</span></li></ul><p class="how">た-форма + ことがあります: опыт. て-форма + みたい: хочу попробовать.</p><p class="q"><ruby>日本<rt>にほん</rt></ruby>で<ruby>何<rt>なに</rt></ruby>をしてみたいですか？</p></div><div class="panel gr"><div class="gh"><span class="gn">5</span><b>〜なら、〜がいいと<ruby>思<rt>おも</rt></ruby>います</b><span>совет: если так, то…</span></div><ul><li><span class="j"><ruby>温泉<rt>おんせん</rt></ruby>なら、<ruby>大分<rt>おおいた</rt></ruby>がいいと<ruby>思<rt>おも</rt></ruby>います。</span><span class="r">Если онсэны, думаю, лучше всего Оита.</span></li><li><span class="j"><ruby>雪<rt>ゆき</rt></ruby>が<ruby>見<rt>み</rt></ruby>たいんですか？ それなら、<ruby>北海道<rt>ほっかいどう</rt></ruby>はどうですか？</span><span class="r">Хотите снег? Тогда как насчёт Хоккайдо?</span></li></ul><p class="how">Желание собеседника + なら → ваш совет. Главная фраза турагента. Мягче: 〜はどうですか？</p><p class="q">ラーメンが<ruby>食<rt>た</rt></ruby>べたいです。どこがいいですか？</p></div></div>
+</section>
+
+<section id="taishi">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>05</b></span><h2><ruby>観光大使<rt>かんこうたいし</rt></ruby></h2><span class="ek-t">22–31 мин</span><p>Посол префектуры: 45 секунд рекламы, вопросы и голосование</p></div><div class="ek-bar"><a href="#bunpo">← <ruby>文法<rt>ぶんぽう</rt></ruby></a><a class="nx" href="#ryoko"><ruby>旅行会社<rt>りょこうがいしゃ</rt></ruby> →</a></div></div>
+  <div class="g2">
+    <div class="panel">
+      <p class="lbl">Как играем</p>
+      <ol class="steps">
+        <li>У каждого префектура со входа. Откройте её на карте (или по ссылке от ведущего): там всё для рекламы.</li>
+        <li>Минута на подготовку по шаблону. Потом 45 секунд рекламы, таймер внизу страницы.</li>
+        <li>Каждый слушатель задаёт послу один вопрос из списка или свой. Посол отвечает.</li>
+        <li>В конце голосуем: <span class="jp">〜に<ruby>一番<rt>いちばん</rt></ruby><ruby>行<rt>い</rt></ruby>きたいです。〜からです。</span> За себя голосовать нельзя.</li>
+      </ol>
+      <p class="lbl">Шаблон рекламы</p>
+      <p class="tmpl"><u>〇〇</u>へようこそ！<br><u>〇〇</u>は<u>〜</u><ruby>地方<rt>ちほう</rt></ruby>にあります。<ruby>東京<rt>とうきょう</rt></ruby>から<u>〜</u>で<u>〜</u><ruby>時間<rt>じかん</rt></ruby>ぐらいです。<br><u>〜</u>で<ruby>有名<rt>ゆうめい</rt></ruby>です。<u>〜</u>がとてもおいしいです。<br><u>〜</u>は<ruby>日本<rt>にほん</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby><u>〜</u>です。<br>ぜひ<u>〜</u>てみてください！</p>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="panel">
+        <p class="lbl">Вопросы послу</p>
+        <ul class="ql"><li><ruby>冬<rt>ふゆ</rt></ruby>は<ruby>寒<rt>さむ</rt></ruby>いですか？<small>Зимой холодно?</small></li><li><ruby>何<rt>なに</rt></ruby>がおいしいですか？<small>Что там вкусного?</small></li><li>おすすめの<ruby>名所<rt>めいしょ</rt></ruby>はどこですか？<small>Какое место посоветуете?</small></li><li>お<ruby>土産<rt>みやげ</rt></ruby>は<ruby>何<rt>なに</rt></ruby>がいいですか？<small>Что привезти в подарок?</small></li><li><ruby>東京<rt>とうきょう</rt></ruby>からどのぐらいかかりますか？<small>Сколько ехать из Токио?</small></li><li><ruby>方言<rt>ほうげん</rt></ruby>で「ありがとう」は<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか？<small>Как там говорят «спасибо»?</small></li></ul>
+      </div>
+      <div class="panel">
+        <p class="lbl">Голосование · 「どこに<ruby>一番<rt>いちばん</rt></ruby><ruby>行<rt>い</rt></ruby>きたいですか？」</p>
+        <div class="vote" id="vote"></div>
+        <p class="note">Префектуры появляются здесь сами, когда ведущий выдаёт их на входе. Нажимайте «＋» за каждый голос.</p>
+        <button class="btn sm" id="vReset" style="justify-self:start">Обнулить голоса</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ryoko">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>06</b></span><h2><ruby>旅行会社<rt>りょこうがいしゃ</rt></ruby></h2><span class="ek-t">31–40 мин</span><p>Ролевая «турагент и клиент» с тайными пожеланиями</p></div><div class="ek-bar"><a href="#taishi">← <ruby>観光大使<rt>かんこうたいし</rt></ruby></a><a class="nx" href="#hogen"><ruby>方言<rt>ほうげん</rt></ruby> →</a></div></div>
+  <div class="g2">
+    <div class="panel">
+      <p class="lbl">Как играем (пары по 3 минуты)</p>
+      <ol class="steps">
+        <li>Клиент получает тайную карточку с пожеланиями (ведущий пришлёт ссылку в личку или кнопка ниже). Экран не показывает.</li>
+        <li>Клиент начинает: <span class="jp">すみません、<ruby>旅行<rt>りょこう</rt></ruby>のそうだんをしたいんですが…</span></li>
+        <li>Агент расспрашивает. Клиент отвечает только на заданный вопрос.</li>
+        <li>Агент советует две префектуры по карте: <span class="jp">〜なら、〜がいいと<ruby>思<rt>おも</rt></ruby>います。〜からです。</span> Клиент выбирает одну и объясняет почему.</li>
+        <li>Слушатели угадывают, что было на карточке клиента: <span class="jp">〜さんは〜がしたいと<ruby>思<rt>おも</rt></ruby>います。</span></li>
+      </ol>
+      <button class="btn primary" id="wishRand" style="justify-self:start">ひみつのカード клиента</button>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="panel">
+        <p class="lbl">Вопросы агента</p>
+        <ul class="ql"><li>いつ<ruby>行<rt>い</rt></ruby>きますか？<small>Когда поедете?</small></li><li><ruby>何日<rt>なんにち</rt></ruby>ぐらいですか？<small>Сколько дней?</small></li><li><ruby>何<rt>なに</rt></ruby>がしたいですか？<small>Что хотите делать?</small></li><li><ruby>予算<rt>よさん</rt></ruby>はどのぐらいですか？<small>Какой бюджет?</small></li><li><ruby>寒<rt>さむ</rt></ruby>いところは<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか？<small>Холод не страшен?</small></li><li><ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>は<ruby>何<rt>なに</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか？<small>Что любите из еды?</small></li></ul>
+      </div>
+      <div class="panel">
+        <p class="lbl">Ответы клиента</p>
+        <ul class="ql">
+          <li>いいですね！ そこにします。<small>Отлично, беру.</small></li>
+          <li>うーん、<ruby>寒<rt>さむ</rt></ruby>いのはちょっと…<small>Хм, холод мне не очень…</small></li>
+          <li>ほかにおすすめはありますか？<small>А что ещё посоветуете?</small></li>
+          <li><ruby>東京<rt>とうきょう</rt></ruby>からどのぐらいかかりますか？<small>Сколько ехать из Токио?</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hogen">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>07</b></span><h2><ruby>方言<rt>ほうげん</rt></ruby></h2><span class="ek-t">40–47 мин</span><p>Угадай значение и заговори на 関西弁</p></div><div class="ek-bar"><a href="#ryoko">← <ruby>旅行会社<rt>りょこうがいしゃ</rt></ruby></a><a class="nx" href="#nozei">ふるさと<ruby>納税<rt>のうぜい</rt></ruby> →</a></div></div>
+  <div class="panel">
+    <p class="lbl">А · Угадай значение · по очереди: участник читает слово вслух и выбирает ответ, остальные соглашаются или спорят</p>
+    <p class="note">Как спорить: <span class="jp">わたしは〜だと<ruby>思<rt>おも</rt></ruby>います。／ そうですね。／ え、ちがうと<ruby>思<rt>おも</rt></ruby>います。</span></p>
+  </div>
+  <div class="hq"><div class="panel" data-a="0"><span class="hw">めっちゃ</span><div class="opts"><button data-k="0">とても</button><button data-k="1">すこし</button><button data-k="2">ぜんぜん</button></div><span class="where" hidden><ruby>近畿<rt>きんき</rt></ruby> · Кинки (Кансай)</span></div><div class="panel" data-a="1"><span class="hw">おおきに</span><div class="opts"><button data-k="0">すみません</button><button data-k="1">ありがとう</button><button data-k="2">さようなら</button></div><span class="where" hidden><ruby>近畿<rt>きんき</rt></ruby> · Кинки (Кансай)</span></div><div class="panel" data-a="1"><span class="hw">なんくるないさ</span><div class="opts"><button data-k="0">もうだめだ</button><button data-k="1">なんとかなるよ</button><button data-k="2">おなかがすいた</button></div><span class="where" hidden><ruby>九州<rt>きゅうしゅう</rt></ruby>・<ruby>沖縄<rt>おきなわ</rt></ruby> · Кюсю и Окинава</span></div><div class="panel" data-a="0"><span class="hw">めんそーれ</span><div class="opts"><button data-k="0">いらっしゃい</button><button data-k="1">いただきます</button><button data-k="2">おやすみ</button></div><span class="where" hidden><ruby>九州<rt>きゅうしゅう</rt></ruby>・<ruby>沖縄<rt>おきなわ</rt></ruby> · Кюсю и Окинава</span></div><div class="panel" data-a="1"><span class="hw">しばれる</span><div class="opts"><button data-k="0">とても<ruby>暑<rt>あつ</rt></ruby>い</button><button data-k="1">とても<ruby>寒<rt>さむ</rt></ruby>い</button><button data-k="2">とても<ruby>眠<rt>ねむ</rt></ruby>い</button></div><span class="where" hidden><ruby>北海道<rt>ほっかいどう</rt></ruby> · Хоккайдо</span></div><div class="panel" data-a="2"><span class="hw">めんこい</span><div class="opts"><button data-k="0">こわい</button><button data-k="1">まずい</button><button data-k="2">かわいい</button></div><span class="where" hidden><ruby>東北<rt>とうほく</rt></ruby> · Тохоку</span></div><div class="panel" data-a="0"><span class="hw">〜じゃけん</span><div class="opts"><button data-k="0">〜だから</button><button data-k="1">〜けど</button><button data-k="2">〜ですか</button></div><span class="where" hidden><ruby>中国<rt>ちゅうごく</rt></ruby> · Тюгоку</span></div><div class="panel" data-a="1"><span class="hw">ばってん</span><div class="opts"><button data-k="0">だから</button><button data-k="1">でも</button><button data-k="2">そして</button></div><span class="where" hidden><ruby>九州<rt>きゅうしゅう</rt></ruby>・<ruby>沖縄<rt>おきなわ</rt></ruby> · Кюсю и Окинава</span></div><div class="panel" data-a="1"><span class="hw">あかん</span><div class="opts"><button data-k="0">いい</button><button data-k="1">だめ</button><button data-k="2">すごい</button></div><span class="where" hidden><ruby>近畿<rt>きんき</rt></ruby> · Кинки (Кансай)</span></div><div class="panel" data-a="0"><span class="hw">ほかす</span><div class="opts"><button data-k="0"><ruby>捨<rt>す</rt></ruby>てる</button><button data-k="1"><ruby>買<rt>か</rt></ruby>う</button><button data-k="2"><ruby>食<rt>た</rt></ruby>べる</button></div><span class="where" hidden><ruby>近畿<rt>きんき</rt></ruby> · Кинки (Кансай)</span></div></div>
+  <div class="g2">
+    <div class="panel">
+      <p class="lbl">Б · 関西弁 за минуту: шпаргалка</p>
+      <div class="ktab"><span>〜だ／〜です → <b>〜や</b></span><span>〜ない → <b>〜へん</b></span><span>とても → <b>めっちゃ</b></span><span><ruby>本当<rt>ほんとう</rt></ruby>に → <b>ほんまに</b></span><span>だめ → <b>あかん</b></span><span>ありがとう → <b>おおきに</b></span><span>いい → <b>ええ</b></span><span>〜だから → <b>〜やから</b></span><span>〜している → <b>〜してる</b></span><span>そうだね → <b>せやな</b></span></div>
+      <p class="note">Интонация тоже другая: в Кансае гласные тянут, и речь звучит «певуче». Самая известная фраза: <span class="jp">なんでやねん！</span> («Да ну тебя! С чего вдруг?»), ей отвечают на шутку.</p>
+    </div>
+    <div class="panel">
+      <p class="lbl">Б · Переведи на 関西弁 вслух, потом партнёр отвечает тоже на 関西弁</p>
+      <div class="kcards"><div class="kc"><span class="std">このたこ<ruby>焼<rt>や</rt></ruby>き、とてもおいしいね。</span><button class="btn sm red reveal" data-l="関西弁で" data-a="このたこ&lt;ruby&gt;焼&lt;rt&gt;や&lt;/rt&gt;&lt;/ruby&gt;き、めっちゃおいしいな。">関西弁で</button></div><div class="kc"><span class="std"><ruby>本当<rt>ほんとう</rt></ruby>？ それはだめだよ。</span><button class="btn sm red reveal" data-l="関西弁で" data-a="ほんま？ それはあかんで。">関西弁で</button></div><div class="kc"><span class="std"><ruby>今日<rt>きょう</rt></ruby>は<ruby>行<rt>い</rt></ruby>かない。<ruby>雨<rt>あめ</rt></ruby>だから。</span><button class="btn sm red reveal" data-l="関西弁で" data-a="&lt;ruby&gt;今日&lt;rt&gt;きょう&lt;/rt&gt;&lt;/ruby&gt;は&lt;ruby&gt;行&lt;rt&gt;い&lt;/rt&gt;&lt;/ruby&gt;かへん。&lt;ruby&gt;雨&lt;rt&gt;あめ&lt;/rt&gt;&lt;/ruby&gt;やから。">関西弁で</button></div><div class="kc"><span class="std">いいね！ ありがとう。</span><button class="btn sm red reveal" data-l="関西弁で" data-a="ええな！ おおきに。">関西弁で</button></div><div class="kc"><span class="std"><ruby>何<rt>なに</rt></ruby>をしているの？</span><button class="btn sm red reveal" data-l="関西弁で" data-a="&lt;ruby&gt;何&lt;rt&gt;なに&lt;/rt&gt;&lt;/ruby&gt;してんの？">関西弁で</button></div><div class="kc"><span class="std">そうだね。わからない。</span><button class="btn sm red reveal" data-l="関西弁で" data-a="せやな。わからへん。">関西弁で</button></div><div class="kc"><span class="std"><ruby>大阪<rt>おおさか</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は、とてもおもしろいです。</span><button class="btn sm red reveal" data-l="関西弁で" data-a="&lt;ruby&gt;大阪&lt;rt&gt;おおさか&lt;/rt&gt;&lt;/ruby&gt;の&lt;ruby&gt;人&lt;rt&gt;ひと&lt;/rt&gt;&lt;/ruby&gt;は、めっちゃおもろいで。">関西弁で</button></div><div class="kc"><span class="std">どうしてだよ！</span><button class="btn sm red reveal" data-l="関西弁で" data-a="なんでやねん！">関西弁で</button></div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="lbl">В · бонус-сценка «大阪のおばちゃん» (если есть время): турист спрашивает дорогу, тётушка из Осаки отвечает на 関西弁</p>
+    <p class="tmpl"><b>Турист:</b> すみません、<ruby>駅<rt>えき</rt></ruby>はどこですか？<br><b>おばちゃん:</b> <ruby>駅<rt>えき</rt></ruby>？ まっすぐ<ruby>行<rt>い</rt></ruby>って、<ruby>右<rt>みぎ</rt></ruby>やで。めっちゃ<ruby>近<rt>ちか</rt></ruby>いで。あ、<ruby>飴<rt>あめ</rt></ruby>ちゃん<ruby>食<rt>た</rt></ruby>べる？<br><b>Турист:</b> え、いいんですか？ おおきに！</p>
+    <p class="note">Культурология: у осакских тётушек в сумке всегда есть конфеты, и они называют их ласково 飴ちゃん. Угостить незнакомца конфетой для них нормальный способ начать разговор.</p>
+  </div>
+</section>
+
+<section id="nozei">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>08</b></span><h2>ふるさと<ruby>納税<rt>のうぜい</rt></ruby></h2><span class="ek-t">47–55 мин</span><p>Выбираем подарки из каталога и придумываем свой</p></div><div class="ek-bar"><a href="#hogen">← <ruby>方言<rt>ほうげん</rt></ruby></a><a class="nx" href="#stamp">スタンプ →</a></div></div>
+  <div class="panel">
+    <p class="lbl">Что это</p>
+    <p>ふるさと納税: японец может перечислить деньги любому городу или префектуре, налог ему за это уменьшат, а город в благодарность пришлёт местный подарок 返礼品. Выбирают по каталогу, как в интернет-магазине.</p>
+  </div>
+  <div class="panel">
+    <p class="lbl">А · Каталог · у каждого 30 000 иен. Выберите подарки и скажите почему</p>
+    <p class="tmpl"><u>〜</u><ruby>県<rt>けん</rt></ruby>の<u>〜</u>にします。<u>〜</u>からです。<u>〜</u>と<u>〜</u>と、どちらにするか<ruby>迷<rt>まよ</rt></ruby>いました。</p>
+    <div class="budget"><span>Выбрано:</span><span class="sum" id="sum">0 円</span><span>из 30 000 円</span><button class="btn sm" id="nNext">Следующий участник</button></div>
+    <div class="cat" id="cat"><button class="gift" aria-pressed="false" data-y="20000" style="--rc:#4f86c6"><span class="gp"><ruby>北海道<rt>ほっかいどう</rt></ruby></span><span class="gn">ズワイガニ 1kg</span><span class="gy">20 000 円</span></button><button class="gift" aria-pressed="false" data-y="10000" style="--rc:#3f9e8f"><span class="gp"><ruby>山形<rt>やまがた</rt></ruby></span><span class="gn">さくらんぼ 500g</span><span class="gy">10 000 円</span></button><button class="gift" aria-pressed="false" data-y="15000" style="--rc:#8a6fc4"><span class="gp"><ruby>新潟<rt>にいがた</rt></ruby></span><span class="gn">コシヒカリ 10kg</span><span class="gy">15 000 円</span></button><button class="gift" aria-pressed="false" data-y="20000" style="--rc:#8a6fc4"><span class="gp"><ruby>静岡<rt>しずおか</rt></ruby></span><span class="gn">うなぎ 2<ruby>匹<rt>ひき</rt></ruby></span><span class="gy">20 000 円</span></button><button class="gift" aria-pressed="false" data-y="10000" style="--rc:#5a9e48"><span class="gp"><ruby>愛媛<rt>えひめ</rt></ruby></span><span class="gn">みかん 5kg</span><span class="gy">10 000 円</span></button><button class="gift" aria-pressed="false" data-y="15000" style="--rc:#2f8fb0"><span class="gp"><ruby>佐賀<rt>さが</rt></ruby></span><span class="gn"><ruby>有田焼<rt>ありたやき</rt></ruby>のお<ruby>皿<rt>さら</rt></ruby></span><span class="gy">15 000 円</span></button><button class="gift" aria-pressed="false" data-y="15000" style="--rc:#2f8fb0"><span class="gp"><ruby>宮崎<rt>みやざき</rt></ruby></span><span class="gn">マンゴー 2<ruby>個<rt>こ</rt></ruby></span><span class="gy">15 000 円</span></button><button class="gift" aria-pressed="false" data-y="30000" style="--rc:#2f8fb0"><span class="gp"><ruby>沖縄<rt>おきなわ</rt></ruby></span><span class="gn">ダイビング<ruby>体験<rt>たいけん</rt></ruby></span><span class="gy">30 000 円</span></button><button class="gift" aria-pressed="false" data-y="10000" style="--rc:#5a9e48"><span class="gp"><ruby>香川<rt>かがわ</rt></ruby></span><span class="gn">うどん 20<ruby>人前<rt>にんまえ</rt></ruby></span><span class="gy">10 000 円</span></button></div>
+  </div>
+  <div class="panel">
+    <p class="lbl">Б · ふるさと納税 моего города · 45 секунд каждому</p>
+    <p class="tmpl">わたしのふるさとは<u>〜</u>です。<u>〜</u>にあります。<br><u>〜</u>で<ruby>有名<rt>ゆうめい</rt></ruby>です。<br>ふるさと<ruby>納税<rt>のうぜい</rt></ruby>の<ruby>返礼品<rt>へんれいひん</rt></ruby>は、<u>〜</u>です。<u>〜</u>からです。<br>ぜひ<ruby>来<rt>き</rt></ruby>てください！</p>
+    <p class="note">Слушатели реагируют и спрашивают: <span class="jp">いいですね！／ それは<ruby>何<rt>なん</rt></ruby>ですか？／ <ruby>冬<rt>ふゆ</rt></ruby>は<ruby>何度<rt>なんど</rt></ruby>ぐらいですか？／ わたしもほしいです！</span></p>
+  </div>
+</section>
+
+<section id="stamp">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>09</b></span><h2>スタンプ</h2><span class="ek-t">55–60 мин</span><p>今日のひとこと, штамп 雪国 и следующая станция</p></div><div class="ek-bar"><a href="#nozei">← ふるさと<ruby>納税<rt>のうぜい</rt></ruby></a><span class="nx"><ruby>明治神宮前<rt>めいじじんぐうまえ</rt></ruby> 27.12 →</span></div></div>
+  <div class="g2">
+    <div class="panel">
+      <p class="lbl">1 · 今日のひとこと · по кругу</p>
+      <p class="say">「<ruby>今日<rt>きょう</rt></ruby>のひとことをどうぞ。」</p>
+      <ul class="ql">
+        <li><ruby>今日<rt>きょう</rt></ruby>は〜が<ruby>一番<rt>いちばん</rt></ruby>おもしろかったです。</li>
+        <li>いつか〜に<ruby>行<rt>い</rt></ruby>ってみたいです。</li>
+        <li><ruby>今日<rt>きょう</rt></ruby>、「〜」という<ruby>言葉<rt>ことば</rt></ruby>をおぼえました。</li>
+        <li>〜さんの<ruby>県<rt>けん</rt></ruby>に<ruby>行<rt>い</rt></ruby>きたくなりました。</li>
+      </ul>
+      <p class="lbl">2 · スタンプ</p>
+      <p class="say">「スタンプを<ruby>押<rt>お</rt></ruby>しますか？」 ── 「はい、お<ruby>願<rt>ねが</rt></ruby>いします！」</p>
+      <div class="book">
+        <div class="cell done"><span class="cl"><ruby>第<rt>だい</rt></ruby>1<ruby>駅<rt>えき</rt></ruby> · 13.12</span><svg class="" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="60" y="36" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor" font-family="Zen Kaku Gothic New,sans-serif">神保町駅</text><g fill="currentColor"><rect x="34" y="70" width="52" height="9" rx="1.5"/><rect x="38" y="60" width="46" height="9" rx="1.5"/><rect x="31" y="50" width="50" height="9" rx="1.5"/></g><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M40 74h30M44 64h28M38 54h30"/></g><g transform="translate(26 44) scale(0.8)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5M0-7l-2-2M0-7l2-2M0 7l-2 2M0 7l2 2"/></g><g transform="translate(94 44) scale(0.8)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5M0-7l-2-2M0-7l2-2M0 7l-2 2M0 7l2 2"/></g><text x="60" y="99" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" font-family="IBM Plex Mono,monospace">2026.12.13</text></svg></div>
+        <div class="cell" id="cell2"><span class="cl"><ruby>第<rt>だい</rt></ruby>2<ruby>駅<rt>えき</rt></ruby> · 20.12</span><svg class="stampsvg" viewBox="0 0 120 120"  aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="60" y="36" text-anchor="middle" font-size="15" font-weight="900" fill="currentColor" font-family="Zen Kaku Gothic New,sans-serif">東京駅</text><path fill="currentColor" d="M22 80h76v-14h-5v-6h-6v6h-8v-8h-8v-5h-6l-5-5-5 5h-6v5h-8v8h-8v-6h-6v6h-5z"/><path fill="currentColor" d="M27 61q6-12 12 0zM81 61q6-12 12 0z"/><rect x="22" y="82" width="76" height="2.5" fill="currentColor"/><g transform="translate(30 44) scale(0.8)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5M0-7l-2-2M0-7l2-2M0 7l-2 2M0 7l2 2"/></g><g transform="translate(90 44) scale(0.8)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5M0-7l-2-2M0-7l2-2M0 7l-2 2M0 7l2 2"/></g><text x="60" y="99" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor" font-family="IBM Plex Mono,monospace">2026.12.20</text></svg></div>
+        <div class="cell later"><span class="cl"><ruby>終点<rt>しゅうてん</rt></ruby> · 27.12</span><span class="cs"><ruby>明治神宮前<rt>めいじじんぐうまえ</rt></ruby><br><small style="font:500 12px var(--ru);color:var(--muted)">お年玉 ждёт здесь</small></span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn red primary" id="stampBtn">はい、お<ruby>願<rt>ねが</rt></ruby>いします！</button></div>
+      <p class="annc" id="annc" aria-live="polite"></p>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="panel hook">
+        <p class="lbl">После часа</p>
+        <p style="font-weight:600">Хотите в Японию по своему маршруту?</p>
+        <p>На индивидуальном занятии соберём вашу поездку по префектурам и отработаем всё, что там понадобится: 観光案内所, рёкан, вокзал и разговор с местными, хоть на 関西弁. Напишите ведущему одно слово: <b class="jp">「ふるさと」</b>.</p>
+        <p class="note">Три штампа 雪国 = お年玉 на финале 27.12: внутри бесплатное индивидуальное занятие на 60 минут.</p>
+      </div>
+      <div class="panel">
+        <p class="lbl">Домашка · голосовое на 30–40 секунд</p>
+        <p class="tmpl">わたしは<u>〜</u><ruby>出身<rt>しゅっしん</rt></ruby>です。<u>〜</u>は<u>〜</u>にある<u>〜</u><ruby>町<rt>まち</rt></ruby>です。<u>〜</u>で<ruby>有名<rt>ゆうめい</rt></ruby>です。<ruby>冬<rt>ふゆ</rt></ruby>は<u>〜</u>です。わたしのおすすめは<u>〜</u>です。ぜひ<ruby>来<rt>き</rt></ruby>てください！</p>
+        <p class="note">Пришлите ведущему до следующей станции. Лучшие голосовые прозвучат 27.12.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="talk">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>＋</b></span><h2>トーク</h2><p>Запасные вопросы, если осталось время</p></div><div class="ek-bar"><span></span><a class="nx" href="#facts"><ruby>豆知識<rt>まめちしき</rt></ruby> →</a></div></div>
+  <div class="panel"><ul class="ql"><li><ruby>日本<rt>にほん</rt></ruby>の<ruby>都道府県<rt>とどうふけん</rt></ruby>で、<ruby>行<rt>い</rt></ruby>ったことがあるところはどこですか？</li><li><ruby>一番<rt>いちばん</rt></ruby><ruby>行<rt>い</rt></ruby>ってみたい<ruby>県<rt>けん</rt></ruby>はどこですか？ どうしてですか？</li><li><ruby>北海道<rt>ほっかいどう</rt></ruby>と<ruby>沖縄<rt>おきなわ</rt></ruby>と、どちらに<ruby>行<rt>い</rt></ruby>きたいですか？</li><li><ruby>日本<rt>にほん</rt></ruby>の<ruby>名物<rt>めいぶつ</rt></ruby>で、<ruby>何<rt>なに</rt></ruby>を<ruby>食<rt>た</rt></ruby>べてみたいですか？</li><li><ruby>冬<rt>ふゆ</rt></ruby>に<ruby>旅行<rt>りょこう</rt></ruby>するなら、どこがいいと<ruby>思<rt>おも</rt></ruby>いますか？</li><li><ruby>都会<rt>とかい</rt></ruby>と<ruby>田舎<rt>いなか</rt></ruby>と、どちらに<ruby>住<rt>す</rt></ruby>みたいですか？</li><li>あなたの<ruby>国<rt>くに</rt></ruby>にも<ruby>方言<rt>ほうげん</rt></ruby>がありますか？</li><li>お<ruby>土産<rt>みやげ</rt></ruby>に<ruby>何<rt>なに</rt></ruby>を<ruby>買<rt>か</rt></ruby>うのが<ruby>好<rt>す</rt></ruby>きですか？</li><li>あなたの<ruby>町<rt>まち</rt></ruby>の<ruby>一番<rt>いちばん</rt></ruby>いいところは<ruby>何<rt>なん</rt></ruby>ですか？</li><li><ruby>旅行<rt>りょこう</rt></ruby>は<ruby>一人<rt>ひとり</rt></ruby>と<ruby>友<rt>とも</rt></ruby>だちと、どちらが<ruby>好<rt>す</rt></ruby>きですか？</li></ul></div>
+</section>
+
+<section id="facts">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>＋</b></span><h2><ruby>豆知識<rt>まめちしき</rt></ruby></h2><p>Культурология: откуда 47 префектур и что с ними связано</p></div><div class="ek-bar"><a href="#talk">← トーク</a><a class="nx" href="#timer">タイマー →</a></div></div>
+  <div class="g2"><div class="panel fact"><h3>1<ruby>都<rt>と</rt></ruby>1<ruby>道<rt>どう</rt></ruby>2<ruby>府<rt>ふ</rt></ruby>43<ruby>県<rt>けん</rt></ruby></h3><p>Это формула, которую учат все японские школьники. 都 только один, Токио (с 1943 года). 道 только Хоккайдо. 府 два: Осака и Киото. Остальные 43 — 県. По правам они почти одинаковые, разница в основном историческая.</p></div><div class="panel fact"><h3><ruby>廃藩置県<rt>はいはんちけん</rt></ruby>, 1871</h3><p>До эпохи Мэйдзи страна была поделена на княжества 藩. В 1871 году их отменили и сделали префектуры: сначала больше трёхсот, потом их объединяли, и к 1888 году карта стала почти такой, как сейчас. Окинаву, бывшее королевство Рюкю, сделали префектурой в 1879 году.</p></div><div class="panel fact"><h3>「<ruby>国境<rt>こっきょう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>いトンネル」</h3><p>Первая фраза «Снежной страны» Кавабаты, названия нашей серии. «Граница» там не государственная: поезд проходит тоннель между старыми провинциями 上野国 (сейчас Гумма) и 越後国 (сейчас Ниигата). Старые названия провинций живут до сих пор: 讃岐うどん, 信州そば, 薩摩いも, 伊勢えび.</p></div><div class="panel fact"><h3><ruby>中国地方<rt>ちゅうごくちほう</rt></ruby> это не Китай</h3><p>Регион на западе Хонсю называется так же, как Китай: 中国. Раньше это значило «средние провинции» между столицей и Кюсю. Японцы, чтобы не путать, говорят 中国地方 или 山陽・山陰.</p></div><div class="panel fact"><h3><ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby></h3><p>Примерно в 18 префектурах административный центр называется не так, как префектура: Айти и Нагоя, Канагава и Йокогама, Хёго и Кобэ. Самое короткое название города в Японии — 津 (つ), центр префектуры Миэ.</p></div><div class="panel fact"><h3>ゆるキャラ</h3><p>У каждой префектуры и даже маленького города есть маскот. Самый успешный — медведь くまモン из Кумамото: товары с ним продаются больше чем на 100 млрд иен в год, а сам он «работает» в администрации префектуры.</p></div><div class="panel fact"><h3><ruby>魅力度<rt>みりょくど</rt></ruby>ランキング</h3><p>Каждый год публикуют рейтинг привлекательности префектур. Хоккайдо почти всегда первый, а Ибараки много лет был последним. Ибараки обиделся, сделал из этого рекламу, и японцы теперь шутят про него с любовью.</p></div><div class="panel fact"><h3>ふるさと<ruby>納税<rt>のうぜい</rt></ruby></h3><p>С 2008 года японец может «пожертвовать» деньги любому городу, а налог ему уменьшат почти на ту же сумму (своих платишь всего 2000 иен). В благодарность город присылает 返礼品: краба, рис, фрукты, даже экскурсию. Миллионы людей выбирают подарки по каталогу как в интернет-магазине.</p></div><div class="panel fact"><h3>ご<ruby>当地<rt>とうち</rt></ruby>マンホール</h3><p>Почти в каждом городе свои крышки люков с местными символами: замок, цветы, персонажи аниме. Для фанатов выпускают коллекционные карточки マンホールカード, их выдают бесплатно только на месте.</p></div><div class="panel fact"><h3><ruby>東京駅<rt>とうきょうえき</rt></ruby></h3><p>Наша станция. Красное кирпичное здание Маруноути открыто в 1914 году и восстановлено в 2012. Отсюда синкансэны уходят на север, на запад и к Японскому морю, поэтому Токио-эки и правда начало пути почти в любую префектуру.</p></div></div>
+</section>
+
+<section id="timer">
+  <div class="eki"><div class="ek-main"><span class="ek-no">YK<b>＋</b></span><h2>タイマー</h2><p>Для рекламы, пар и раундов</p></div><div class="ek-bar"><a href="#facts">← <ruby>豆知識<rt>まめちしき</rt></ruby></a><span></span></div></div>
+  <div class="panel">
+    <div class="timer">
+      <span class="clock" id="clock">0:45</span>
+      <button class="btn primary" id="tGo">Старт</button>
+      <button class="btn" data-s="45">0:45</button><button class="btn" data-s="60">1:00</button><button class="btn" data-s="120">2:00</button><button class="btn" data-s="180">3:00</button><button class="btn" data-s="300">5:00</button>
+    </div>
+    <p class="note">0:45 для рекламы посла и «моего города», 3:00 для пары в турагентстве. В конце прозвучит станционная мелодия.</p>
+  </div>
+</section>
+
+</div></main>
+
+<div class="ovl" id="ovl" hidden><div class="sc" id="ovlBody" role="dialog" aria-modal="true"></div></div>
+
+<script>
+(() => {
+  const D = {"prefs": [{"id": "hokkaido", "n": "北海道", "k": "ほっかいどう", "r": "hk", "cap": "《札幌|さっぽろ》", "m": "ラーメン・カニ・ジンギスカン", "ru": "Самая большая: около 22% площади Японии. В феврале в Саппоро снежный фестиваль.", "f": {"tk": "《飛行機|ひこうき》で1《時間半|じかんはん》", "see": "《札幌|さっぽろ》の《雪|ゆき》まつり・《富良野|ふらの》のラベンダー", "one": "《日本|にほん》で《一番|いちばん》《大|おお》きい《都道府県|とどうふけん》です。", "tip": "《冬|ふゆ》はとても《寒|さむ》いですが、《雪|ゆき》がきれいです。", "miy": "《白|しろ》い《恋人|こいびと》", "hg": ["なまら", "とても"]}}, {"id": "aomori", "n": "青森", "k": "あおもり", "r": "th", "cap": "《青森|あおもり》", "m": "りんご・ほたて", "ru": "Выращивает больше всех яблок в Японии. Летом фестиваль Нэбута с огромными фонарями.", "f": {"tk": "《新幹線|しんかんせん》で3《時間|じかん》", "see": "ねぶた《祭|まつ》り・《十和田湖|とわだこ》", "one": "りんごが《日本|にほん》で《一番|いちばん》たくさんとれます。", "tip": "《冬|ふゆ》は《雪|ゆき》がとても《多|おお》いです。", "miy": "りんごジュース", "hg": ["どさ？ ── ゆさ。", "Куда идёшь? В онсэн."]}}, {"id": "akita", "n": "秋田", "k": "あきた", "r": "th", "cap": "《秋田|あきた》", "m": "きりたんぽ・《秋田犬|あきたいぬ》", "ru": "Родина акита-ину. В новогоднюю ночь по домам ходят намахагэ и пугают ленивых."}, {"id": "iwate", "n": "岩手", "k": "いわて", "r": "th", "cap": "《盛岡|もりおか》", "m": "わんこそば・《冷麺|れいめん》", "ru": "Вторая по площади после Хоккайдо. Ванко-соба: подливают лапшу, пока не закроешь миску."}, {"id": "yamagata", "n": "山形", "k": "やまがた", "r": "th", "cap": "《山形|やまがた》", "m": "さくらんぼ・《芋煮|いもに》", "ru": "Больше всех черешни. Зимой деревья на горе Дзао превращаются в «снежных монстров»."}, {"id": "miyagi", "n": "宮城", "k": "みやぎ", "r": "th", "cap": "《仙台|せんだい》", "m": "《牛|ぎゅう》たん・ずんだもち", "ru": "Сэндай зовут «городом рощ». Мацусима входит в три лучших вида Японии.", "f": {"tk": "《新幹線|しんかんせん》で1《時間半|じかんはん》", "see": "《松島|まつしま》・《仙台|せんだい》《七夕|たなばた》まつり", "one": "《松島|まつしま》は「《日本三景|にほんさんけい》」のひとつです。", "tip": "《仙台|せんだい》は「《杜|もり》の《都|みやこ》」と《呼|よ》ばれています。", "miy": "《萩|はぎ》の《月|つき》", "hg": ["〜だっちゃ", "〜だよ"]}}, {"id": "fukushima", "n": "福島", "k": "ふくしま", "r": "th", "cap": "《福島|ふくしま》", "m": "もも・《喜多方|きたかた》ラーメン", "ru": "Третья по площади. Отсюда красная корова-игрушка акабэко."}, {"id": "ibaraki", "n": "茨城", "k": "いばらき", "r": "kt", "cap": "《水戸|みと》", "m": "《納豆|なっとう》・メロン", "ru": "Знаменит натто и дынями. В рейтинге привлекательности часто последний, и жители сами над этим шутят."}, {"id": "tochigi", "n": "栃木", "k": "とちぎ", "r": "kt", "cap": "《宇都宮|うつのみや》", "m": "ぎょうざ・いちご", "ru": "Больше всех клубники. В Никко храм с тремя обезьянами «не вижу, не слышу, не говорю»."}, {"id": "gunma", "n": "群馬", "k": "ぐんま", "r": "kt", "cap": "《前橋|まえばし》", "m": "こんにゃく・だるま", "ru": "Онсэн Кусацу, один из самых известных в стране. Город Такасаки делает куклы дарума."}, {"id": "saitama", "n": "埼玉", "k": "さいたま", "r": "kt", "cap": "さいたま", "m": "せんべい・《川越|かわごえ》", "ru": "Кавагоэ зовут «маленьким Эдо». Столица пишется хираганой: さいたま市."}, {"id": "chiba", "n": "千葉", "k": "ちば", "r": "kt", "cap": "《千葉|ちば》", "m": "《落花生|らっかせい》", "ru": "Здесь аэропорт Нарита и «Токийский» Диснейленд. Больше всех арахиса."}, {"id": "tokyo", "n": "東京", "k": "とうきょう", "r": "kt", "cap": "東京（《新宿|しんじゅく》）", "m": "もんじゃ《焼|や》き・《江戸前|えどまえ》《寿司|ずし》", "ru": "Единственный 都. Около 14 млн жителей. Самый южный остров Японии тоже относится к Токио."}, {"id": "kanagawa", "n": "神奈川", "k": "かながわ", "r": "kt", "cap": "《横浜|よこはま》", "m": "《中華街|ちゅうかがい》・シューマイ", "ru": "Йокогама, второй город страны по населению. Камакура с Большим Буддой и Хаконэ."}, {"id": "niigata", "n": "新潟", "k": "にいがた", "r": "cb", "cap": "《新潟|にいがた》", "m": "お《米|こめ》・《日本酒|にほんしゅ》", "ru": "Рис косихикари и саке. В Юдзаве происходит действие романа «Снежная страна»."}, {"id": "toyama", "n": "富山", "k": "とやま", "r": "cb", "cap": "《富山|とやま》", "m": "ます《寿司|ずし》・ホタルイカ", "ru": "Весной светятся кальмары-светлячки. На дороге Татэяма снежные стены до 20 метров."}, {"id": "ishikawa", "n": "石川", "k": "いしかわ", "r": "cb", "cap": "《金沢|かなざわ》", "m": "《金箔|きんぱく》・《加賀|かが》《料理|りょうり》", "ru": "Почти всё сусальное золото Японии делают в Канадзаве. Сад Кэнрокуэн."}, {"id": "fukui", "n": "福井", "k": "ふくい", "r": "cb", "cap": "《福井|ふくい》", "m": "《越前|えちぜん》ガニ・めがね", "ru": "Большинство японских оправ для очков из Сабаэ. Здесь нашли много динозавров."}, {"id": "yamanashi", "n": "山梨", "k": "やまなし", "r": "cb", "cap": "《甲府|こうふ》", "m": "ぶどう・もも・ほうとう", "ru": "Больше всех винограда и персиков, японское вино. Фудзи делит с Сидзуокой."}, {"id": "nagano", "n": "長野", "k": "ながの", "r": "cb", "cap": "《長野|ながの》", "m": "そば・おやき", "ru": "Зимняя Олимпиада 1998. Здесь живут обезьяны, которые сидят в онсэне.", "f": {"tk": "《新幹線|しんかんせん》で1《時間半|じかんはん》", "see": "《地獄谷|じごくだに》のサル・《松本城|まつもとじょう》・《善光寺|ぜんこうじ》", "one": "1998《年|ねん》に《冬|ふゆ》のオリンピックがありました。", "tip": "サルが《温泉|おんせん》に《入|はい》ります。スキーもいいですよ。", "miy": "《野沢菜|のざわな》", "hg": ["ずくがない", "нет сил, лень"]}}, {"id": "gifu", "n": "岐阜", "k": "ぎふ", "r": "cb", "cap": "《岐阜|ぎふ》", "m": "《飛騨牛|ひだぎゅう》・《五平餅|ごへいもち》", "ru": "Деревня Сиракава-го: дома под крутыми соломенными крышами, всемирное наследие."}, {"id": "shizuoka", "n": "静岡", "k": "しずおか", "r": "cb", "cap": "《静岡|しずおか》", "m": "お《茶|ちゃ》・うなぎ", "ru": "Чай, угорь из Хамамацу и вид на Фудзи. Здесь делают большинство японских сборных моделей.", "f": {"tk": "《新幹線|しんかんせん》で1《時間|じかん》", "see": "《富士山|ふじさん》・《伊豆|いず》の《温泉|おんせん》", "one": "プラモデルを《一番|いちばん》たくさん《作|つく》っています。", "tip": "《冬|ふゆ》も《暖|あたた》かくて、《富士山|ふじさん》がよく《見|み》えます。", "miy": "うなぎパイ", "hg": ["〜だら", "〜でしょう"]}}, {"id": "aichi", "n": "愛知", "k": "あいち", "r": "cb", "cap": "《名古屋|なごや》", "m": "みそかつ・《手羽先|てばさき》", "ru": "Нагоя и Тойота. Местную кухню называют «нагоя-мэси»."}, {"id": "mie", "n": "三重", "k": "みえ", "r": "kk", "cap": "《津|つ》", "m": "《伊勢|いせ》えび・《松阪牛|まつさかうし》", "ru": "Святилище Исэ. Столица Цу: название из одного звука つ. Ига, родина ниндзя."}, {"id": "shiga", "n": "滋賀", "k": "しが", "r": "kk", "cap": "《大津|おおつ》", "m": "《鮒|ふな》ずし", "ru": "Бива, самое большое озеро Японии, занимает примерно шестую часть префектуры."}, {"id": "kyoto", "n": "京都", "k": "きょうと", "r": "kk", "cap": "《京都|きょうと》", "m": "《抹茶|まっちゃ》・《八|や》つ《橋|はし》", "ru": "Был столицей больше тысячи лет, с 794 по 1869. Около 1600 буддийских храмов.", "f": {"tk": "《新幹線|しんかんせん》で2《時間|じかん》", "see": "《金閣寺|きんかくじ》・《清水寺|きよみずでら》・《伏見稲荷|ふしみいなり》", "one": "1000《年|ねん》《以上|いじょう》、《日本|にほん》の《首都|しゅと》でした。", "tip": "お《寺|てら》が1600ぐらいあります。", "miy": "《八|や》つ《橋|はし》", "hg": ["おおきに", "спасибо"]}}, {"id": "osaka", "n": "大阪", "k": "おおさか", "r": "kk", "cap": "《大阪|おおさか》", "m": "たこ《焼|や》き・お《好|この》み《焼|や》き", "ru": "«Кухня страны» (天下の台所). Вторая самая маленькая префектура после Кагавы.", "f": {"tk": "《新幹線|しんかんせん》で2《時間半|じかんはん》", "see": "《大阪城|おおさかじょう》・《道頓堀|どうとんぼり》・USJ", "one": "「《天下|てんか》の《台所|だいどころ》」と《呼|よ》ばれていました。", "tip": "《人|ひと》がフレンドリーで、よく《話|はな》しかけてくれます。", "miy": "《豚|ぶた》まん", "hg": ["めっちゃ", "очень"]}}, {"id": "hyogo", "n": "兵庫", "k": "ひょうご", "r": "kk", "cap": "《神戸|こうべ》", "m": "《神戸牛|こうべぎゅう》・《明石焼|あかしや》き", "ru": "Замок Химэдзи, «белая цапля». Стадион Косиэн, где играют школьный бейсбол."}, {"id": "nara", "n": "奈良", "k": "なら", "r": "kk", "cap": "《奈良|なら》", "m": "《柿|かき》の《葉|は》ずし", "ru": "Столица с 710 года. Большой Будда в Тодайдзи и олени, которые кланяются.", "f": {"tk": "《新幹線|しんかんせん》と《電車|でんしゃ》で3《時間|じかん》", "see": "《東大寺|とうだいじ》の《大仏|だいぶつ》・《奈良公園|ならこうえん》", "one": "710《年|ねん》に《日本|にほん》の《首都|しゅと》になりました。", "tip": "シカせんべいをあげると、シカがおじぎをします。", "miy": "シカのグッズ", "hg": ["あかん", "нельзя"]}}, {"id": "wakayama", "n": "和歌山", "k": "わかやま", "r": "kk", "cap": "《和歌山|わかやま》", "m": "みかん・《梅干|うめぼ》し", "ru": "Больше всех мандаринов и умэбоси. Гора Коя, где можно ночевать в храме."}, {"id": "tottori", "n": "鳥取", "k": "とっとり", "r": "cg", "cap": "《鳥取|とっとり》", "m": "なし・カニ", "ru": "Меньше всех жителей, около 530 тысяч. Песчаные дюны Тоттори."}, {"id": "shimane", "n": "島根", "k": "しまね", "r": "cg", "cap": "《松江|まつえ》", "m": "しじみ・《出雲|いずも》そば", "ru": "В октябре боги со всей Японии собираются в Идзумо, поэтому здесь октябрь зовут 神在月."}, {"id": "okayama", "n": "岡山", "k": "おかやま", "r": "cg", "cap": "《岡山|おかやま》", "m": "もも・きびだんご", "ru": "Родина сказки о Момотаро, мальчике из персика."}, {"id": "hiroshima", "n": "広島", "k": "ひろしま", "r": "cg", "cap": "《広島|ひろしま》", "m": "お《好|この》み《焼|や》き・かき", "ru": "Два объекта всемирного наследия: Ицукусима и Купол атомной бомбы. Больше всех устриц.", "f": {"tk": "《新幹線|しんかんせん》で4《時間|じかん》", "see": "《宮島|みやじま》・《平和記念公園|へいわきねんこうえん》", "one": "かきが《日本|にほん》で《一番|いちばん》たくさんとれます。", "tip": "《世界遺産|せかいいさん》が《二|ふた》つあります。", "miy": "もみじまんじゅう", "hg": ["〜じゃけん", "〜だから"]}}, {"id": "yamaguchi", "n": "山口", "k": "やまぐち", "r": "cg", "cap": "《山口|やまぐち》", "m": "ふぐ", "ru": "Фугу из Симоносэки. Деревянный мост Кинтайкё из пяти арок."}, {"id": "tokushima", "n": "徳島", "k": "とくしま", "r": "sk", "cap": "《徳島|とくしま》", "m": "すだち", "ru": "Летний танец Ава-одори. Водовороты Наруто."}, {"id": "kagawa", "n": "香川", "k": "かがわ", "r": "sk", "cap": "《高松|たかまつ》", "m": "うどん", "ru": "Самая маленькая префектура, сама себя зовёт «удон-кэн».", "f": {"tk": "《飛行機|ひこうき》で1《時間半|じかんはん》", "see": "《小豆島|しょうどしま》・こんぴらさん", "one": "《日本|にほん》で《一番|いちばん》《小|ちい》さい《県|けん》です。", "tip": "「うどん《県|けん》」と《呼|よ》ばれています。", "miy": "うどん", "hg": ["まんでがん", "всё целиком"]}}, {"id": "ehime", "n": "愛媛", "k": "えひめ", "r": "sk", "cap": "《松山|まつやま》", "m": "みかん・《今治|いまばり》タオル", "ru": "Мандарины и полотенца Имабари. Дого-онсэн, один из старейших онсэнов Японии."}, {"id": "kochi", "n": "高知", "k": "こうち", "r": "sk", "cap": "《高知|こうち》", "m": "かつおのたたき・ゆず", "ru": "Родина Сакамото Рёмы. Больше всех юдзу."}, {"id": "fukuoka", "n": "福岡", "k": "ふくおか", "r": "ks", "cap": "《福岡|ふくおか》", "m": "《博多|はかた》ラーメン・《明太子|めんたいこ》", "ru": "Уличные ларьки яттай. От аэропорта до центра 5 минут на метро.", "f": {"tk": "《飛行機|ひこうき》で2《時間|じかん》", "see": "《屋台|やたい》・《太宰府天満宮|だざいふてんまんぐう》", "one": "《空港|くうこう》から《町|まち》まで、《地下鉄|ちかてつ》で5《分|ふん》です。", "tip": "《夜|よる》は《屋台|やたい》でラーメンを《食|た》べてください。", "miy": "《明太子|めんたいこ》", "hg": ["なんしよーと？", "что делаешь?"]}}, {"id": "saga", "n": "佐賀", "k": "さが", "r": "ks", "cap": "《佐賀|さが》", "m": "《有田焼|ありたやき》・のり", "ru": "Фарфор Арита, которому больше 400 лет."}, {"id": "nagasaki", "n": "長崎", "k": "ながさき", "r": "ks", "cap": "《長崎|ながさき》", "m": "カステラ・ちゃんぽん", "ru": "Больше всех островов. Через Дэдзиму Япония двести лет торговала с Европой."}, {"id": "kumamoto", "n": "熊本", "k": "くまもと", "r": "ks", "cap": "《熊本|くまもと》", "m": "《馬刺|ばさ》し・からしれんこん", "ru": "Медведь Кумамон, замок Кумамото и вулкан Асо.", "f": {"tk": "《飛行機|ひこうき》で2《時間|じかん》", "see": "《熊本城|くまもとじょう》・《阿蘇山|あそさん》", "one": "くまモンのふるさとです。", "tip": "《水|みず》がとてもおいしいです。", "miy": "くまモンのグッズ", "hg": ["あとぜき", "закрой за собой дверь"]}}, {"id": "oita", "n": "大分", "k": "おおいた", "r": "ks", "cap": "《大分|おおいた》", "m": "とり《天|てん》・かぼす", "ru": "Больше всех горячих источников: Бэппу с его «адами» и Юфуин."}, {"id": "miyazaki", "n": "宮崎", "k": "みやざき", "r": "ks", "cap": "《宮崎|みやざき》", "m": "マンゴー・チキン《南蛮|なんばん》", "ru": "Манго и курица намбан. Такатихо, место из мифов о богах."}, {"id": "kagoshima", "n": "鹿児島", "k": "かごしま", "r": "ks", "cap": "《鹿児島|かごしま》", "m": "《黒豚|くろぶた》・さつまいも", "ru": "Действующий вулкан Сакурадзима прямо напротив города. Остров Якусима с древними кедрами."}, {"id": "okinawa", "n": "沖縄", "k": "おきなわ", "r": "ks", "cap": "《那覇|なは》", "m": "ゴーヤチャンプルー・ちんすこう", "ru": "Бывшее королевство Рюкю, вернулся в состав Японии в 1972 году. Зимой 15–20 градусов.", "f": {"tk": "《飛行機|ひこうき》で3《時間|じかん》", "see": "《美|ちゅ》ら《海|うみ》《水族館|すいぞくかん》・《青|あお》い《海|うみ》", "one": "1972《年|ねん》に《日本|にほん》に《戻|もど》りました。", "tip": "《冬|ふゆ》も《暖|あたた》かくて、15《度|ど》《以上|いじょう》あります。", "miy": "ちんすこう", "hg": ["めんそーれ", "добро пожаловать"]}}], "regions": {"hk": ["《北海道|ほっかいどう》", "Хоккайдо", "#4f86c6"], "th": ["《東北|とうほく》", "Тохоку", "#3f9e8f"], "kt": ["《関東|かんとう》", "Канто", "#d0673f"], "cb": ["《中部|ちゅうぶ》", "Тюбу", "#8a6fc4"], "kk": ["《近畿|きんき》", "Кинки (Кансай)", "#c9496f"], "cg": ["《中国|ちゅうごく》", "Тюгоку", "#c79a2e"], "sk": ["《四国|しこく》", "Сикоку", "#5a9e48"], "ks": ["《九州|きゅうしゅう》・《沖縄|おきなわ》", "Кюсю и Окинава", "#2f8fb0"]}, "feat": ["hokkaido", "aomori", "miyagi", "nagano", "shizuoka", "kyoto", "osaka", "nara", "hiroshima", "kagawa", "fukuoka", "kumamoto", "okinawa"], "riddles": [["hokkaido", ["《冬|ふゆ》に、《大|おお》きい《雪|ゆき》のまつりがあります。", "ジンギスカンという《料理|りょうり》が《有名|ゆうめい》です。", "《日本|にほん》で《一番|いちばん》《大|おお》きい《都道府県|とどうふけん》です。"]], ["nara", ["《昔|むかし》、《京都|きょうと》より《前|まえ》に、《日本|にほん》の《首都|しゅと》でした。", "《大|おお》きい《大仏|だいぶつ》があります。", "《公園|こうえん》にシカがたくさんいて、おじぎをします。"]], ["kagawa", ["《四国|しこく》にあります。", "《日本|にほん》で《一番|いちばん》《小|ちい》さい《県|けん》です。", "「うどん《県|けん》」と《呼|よ》ばれています。"]], ["okinawa", ["1972《年|ねん》に《日本|にほん》に《戻|もど》りました。", "シーサーという《動物|どうぶつ》の《像|ぞう》がたくさんあります。", "《冬|ふゆ》でも《暖|あたた》かくて、《海|うみ》がとてもきれいです。"]], ["aomori", ["《本州|ほんしゅう》で《一番|いちばん》《北|きた》にあります。", "《夏|なつ》に「ねぶた」という《祭|まつ》りがあります。", "りんごが《日本|にほん》で《一番|いちばん》たくさんとれます。"]], ["chiba", ["《東京|とうきょう》のとなりにあります。", "ピーナッツ（《落花生|らっかせい》）が《有名|ゆうめい》です。", "《大|おお》きい《空港|くうこう》と、「《東京|とうきょう》」ディズニーランドがあります。"]], ["osaka", ["「《天下|てんか》の《台所|だいどころ》」と《呼|よ》ばれていました。", "みんな「なんでやねん！」と《言|い》います。", "たこ《焼|や》きが《一番|いちばん》《有名|ゆうめい》です。"]], ["kumamoto", ["《大|おお》きい《火山|かざん》、《阿蘇山|あそさん》があります。", "りっぱなお《城|しろ》が《有名|ゆうめい》です。", "《黒|くろ》いクマのキャラクターがいます。"]]], "wish": [{"id": "saru", "t": "《雪|ゆき》とサル", "ru": "Вы фотограф-любитель. Хотите снег и животных, а вечером онсэн.", "a": [["いつ", "1《月|がつ》"], ["《何日|なんにち》", "2《泊|はく》3《日|か》"], ["したいこと", "《雪|ゆき》の《写真|しゃしん》をとりたい。《動物|どうぶつ》が《好|す》き。《温泉|おんせん》にも《入|はい》りたい。"], ["《予算|よさん》", "ふつう"], ["いやなこと", "《飛行機|ひこうき》はちょっと…"]], "best": "《長野|ながの》（《地獄谷|じごくだに》のサル）、《北海道|ほっかいどう》"}, {"id": "atsui", "t": "《寒|さむ》いのはきらい", "ru": "Вы устали от русской зимы. Хотите тепло, море и фрукты.", "a": [["いつ", "12《月|がつ》の《終|お》わり"], ["《何日|なんにち》", "5《日|か》"], ["したいこと", "《海|うみ》で《泳|およ》ぎたい。おいしい《果物|くだもの》が《食|た》べたい。"], ["《予算|よさん》", "たくさんあります"], ["いやなこと", "《寒|さむ》いところ、《雪|ゆき》"]], "best": "《沖縄|おきなわ》、《宮崎|みやざき》（マンゴー）"}, {"id": "rekishi", "t": "《歴史|れきし》マニア", "ru": "Вы любите историю. Времени мало, хотите древние храмы и фото с животными.", "a": [["いつ", "《来月|らいげつ》"], ["《何日|なんにち》", "《日帰|ひがえ》りか1《泊|ぱく》"], ["したいこと", "《古|ふる》いお《寺|てら》と《神社|じんじゃ》が《見|み》たい。《動物|どうぶつ》と《写真|しゃしん》をとりたい。"], ["《予算|よさん》", "ふつう"], ["いやなこと", "《人|ひと》が《多|おお》すぎるところ"]], "best": "《奈良|なら》（シカと《大仏|だいぶつ》）、《京都|きょうと》"}, {"id": "taberu", "t": "《食|く》いしん《坊|ぼう》", "ru": "Вы едете есть. Нужно дёшево, вкусно и весело, чтобы вечером было куда пойти.", "a": [["いつ", "いつでも"], ["《何日|なんにち》", "3《日|か》"], ["したいこと", "《安|やす》くておいしいものをたくさん《食|た》べたい。にぎやかな《町|まち》がいい。"], ["《予算|よさん》", "《少|すく》ない"], ["いやなこと", "《静|しず》かすぎる《田舎|いなか》"]], "best": "《大阪|おおさか》、《福岡|ふくおか》（《屋台|やたい》）"}, {"id": "onsen", "t": "《温泉|おんせん》マニア", "ru": "Вы фанат онсэнов. Хотите много разных, необычных источников.", "a": [["いつ", "2《月|がつ》"], ["《何日|なんにち》", "4《日|か》"], ["したいこと", "1《日|にち》に5《回|かい》《温泉|おんせん》に《入|はい》りたい。めずらしい《温泉|おんせん》が《見|み》たい。"], ["《予算|よさん》", "ふつう"], ["いやなこと", "《大|おお》きい《都会|とかい》"]], "best": "《大分|おおいた》（《別府|べっぷ》の《地獄|じごく》めぐり、《由布院|ゆふいん》）、《群馬|ぐんま》（《草津|くさつ》）"}, {"id": "kodomo", "t": "《子|こ》どもと《旅行|りょこう》", "ru": "Вы едете с сыном 8 лет. Он обожает динозавров, вы любите морепродукты.", "a": [["いつ", "《春休|はるやす》み"], ["《何日|なんにち》", "2《泊|はく》3《日|か》"], ["したいこと", "《息子|むすこ》は《恐竜|きょうりゅう》が《大好|だいす》き。わたしはカニが《食|た》べたい。"], ["《予算|よさん》", "ふつう"], ["いやなこと", "《長|なが》い《移動|いどう》"]], "best": "《福井|ふくい》（《恐竜博物館|きょうりゅうはくぶつかん》と《越前|えちぜん》ガニ）"}, {"id": "gakusei", "t": "お《金|かね》がない《学生|がくせい》", "ru": "Вы студент по обмену в Токио. Денег мало, хотите природу на один день.", "a": [["いつ", "《今週|こんしゅう》の《土曜日|どようび》"], ["《何日|なんにち》", "《日帰|ひがえ》り"], ["したいこと", "《山|やま》と《自然|しぜん》が《見|み》たい。《富士山|ふじさん》も《見|み》たい。"], ["《予算|よさん》", "5000《円|えん》ぐらい"], ["いやなこと", "《遠|とお》いところ"]], "best": "《神奈川|かながわ》（《箱根|はこね》）、《山梨|やまなし》（《河口湖|かわぐちこ》）、《栃木|とちぎ》（《日光|にっこう》）"}]};
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const rb = s => s.replace(/《(.+?)\|(.+?)》/g, '<ruby>$1<rt>$2</rt></ruby>');
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem('n47-' + k)); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem('n47-' + k, JSON.stringify(v)); } catch {} }
+  };
+  const P = Object.fromEntries(D.prefs.map(p => [p.id, p]));
+
+  // furigana + sound
+  const furi = $('#furi');
+  const setFuri = on => { document.documentElement.classList.toggle('nofuri', !on); furi.setAttribute('aria-pressed', on); store.set('furi', on); };
+  setFuri(store.get('furi') !== false);
+  furi.onclick = () => setFuri(furi.getAttribute('aria-pressed') !== 'true');
+  const snd = $('#snd'); let soundOn = store.get('snd') !== false;
+  const setSnd = on => { soundOn = on; snd.setAttribute('aria-pressed', on); store.set('snd', on); };
+  setSnd(soundOn); snd.onclick = () => setSnd(!soundOn);
+  let actx = null;
+  const ac = () => (actx = actx || new (window.AudioContext || window.webkitAudioContext)());
+  function tone(fq, t0, dur, vol = .12, type = 'sine') {
+    const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+    o.type = type; o.frequency.value = fq;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  // an original little platform melody, not any real station's
+  function chime() { if (!soundOn) return; try { [659, 784, 988, 1175, 988, 1319].forEach((f, i) => tone(f, i * .17, .5, .1, 'triangle')); } catch {} }
+  function thump() { if (!soundOn) return; try { tone(140, 0, .25, .3, 'sine'); tone(90, .02, .3, .25, 'square'); } catch {} }
+  $('#chime').onclick = chime;
+
+  // overlay + routes
+  const ovl = $('#ovl'), ob = $('#ovlBody');
+  const closeBtn = '<button class="btn primary" id="oClose" style="justify-self:center">Закрыть</button>';
+  function clearHash() { history.replaceState(null, '', location.pathname + location.search); route(); }
+  function prefCard(p, guest) {
+    const r = D.regions[p.r], f = p.f;
+    let h = `<div class="ph" style="--rc:${r[2]}"><span>ふるさと · ${guest ? 'ваша префектура' : 'префектура'}</span><span>${rb(r[0])}${rb('《地方|ちほう》')}</span></div><div class="pb">
+      <div class="pn">${rb(`《${p.n}|${p.k}》`)}</div><div class="pr">${p.ru}</div>
+      <dl class="dl"><dt>Центр</dt><dd>${rb(p.cap)}</dd><dt>名物</dt><dd>${rb(p.m)}</dd>`;
+    if (f) h += `<dt>名所</dt><dd>${rb(f.see)}</dd><dt>из Токио</dt><dd>${rb(f.tk)}</dd><dt>一番</dt><dd>${rb(f.one)}</dd><dt>совет</dt><dd>${rb(f.tip)}</dd><dt>お土産</dt><dd>${rb(f.miy)}</dd><dt>方言</dt><dd>${rb(f.hg[0])} <span class="note">= ${rb(f.hg[1])}</span></dd>`;
+    h += '</dl>';
+    if (guest) h += `<div class="say">はじめまして。${rb(`《${p.n}|${p.k}》`)}から<ruby>来<rt>き</rt></ruby>ました。${rb(`《${p.n}|${p.k}》`)}は${rb(p.m.split('・')[0])}で<ruby>有名<rt>ゆうめい</rt></ruby>です。どうぞよろしくお<ruby>願<rt>ねが</rt></ruby>いします。</div>`;
+    return h + '</div>';
+  }
+  function route() {
+    const h = location.hash;
+    $('#host').classList.toggle('on', h === '#host');
+    const m = h.match(/^#pref-([a-z]+)$/), p = m && P[m[1]];
+    const w = h.match(/^#wish-([a-z]+)$/), c = w && D.wish.find(x => x.id === w[1]);
+    ovl.hidden = !(p || c);
+    if (p) ob.innerHTML = `<div class="pcard" style="min-height:0">${prefCard(p, true)}</div><p class="note">Это ваша префектура на сегодня. По ней вы будете рекламировать её в «観光大使».</p>${closeBtn}`;
+    if (c) ob.innerHTML = `<div class="warnb">Тайная карточка клиента. Не показывайте экран.</div><h3>${rb(c.t)}</h3><p>${c.ru}</p>
+      <dl class="dl">${c.a.map(([k, v]) => `<dt class="jp">${rb(k)}</dt><dd>${rb(v)}</dd>`).join('')}</dl>
+      <p class="note">Не говорите всё сразу: отвечайте только на вопрос агента. Начните: <span class="jp">すみません、<ruby>旅行<rt>りょこう</rt></ruby>のそうだんをしたいんですが…</span></p>${closeBtn}`;
+    if (p || c) $('#oClose').onclick = clearHash;
+  }
+  route(); addEventListener('hashchange', route);
+  ovl.addEventListener('click', e => { if (e.target === ovl) { if (/^#(pref|wish)-/.test(location.hash)) clearHash(); else ovl.hidden = true; } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !ovl.hidden) { if (/^#(pref|wish)-/.test(location.hash)) clearHash(); else ovl.hidden = true; } });
+
+  // copy links (host)
+  $$('.cp').forEach(b => b.addEventListener('click', () => {
+    const txt = b.dataset.url, u = b.parentElement.querySelector('.u');
+    const fb = () => { u.textContent = txt; getSelection().selectAllChildren(u); b.textContent = 'Выделено'; };
+    try { navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Скопировано'; setTimeout(() => b.textContent = 'Копировать ссылку', 1500); }, fb); } catch { fb(); }
+  }));
+  $$('.reveal').forEach(b => b.addEventListener('click', () => {
+    const open = b.dataset.open === '1'; b.dataset.open = open ? '0' : '1';
+    b.innerHTML = open ? (b.dataset.l || 'Ответ') : b.dataset.a;
+  }));
+
+  // passport / entrance
+  const feat = D.feat;
+  let S = store.get('pass') || { used: [], cur: null };
+  const pcard = $('#pcard');
+  function idle() {
+    pcard.innerHTML = `<div class="ph"><span>ふるさと · как это работает</span><span>東京駅</span></div><div class="pb">
+      <div class="say">「まもなく、<ruby>東京<rt>とうきょう</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>です。」</div>
+      <p>Ведущий-проводник встречает каждого и жмёт «Следующий пассажир». Гостю выпадает префектура: сегодня это его «родина». Он читает приветствие с карточки вслух, а в 観光大使 будет её рекламировать.</p></div>`;
+    $('#pCnt').textContent = '';
+  }
+  function showP(id, anim) {
+    pcard.innerHTML = prefCard(P[id], true);
+    pcard.classList.remove('pop'); if (anim) { void pcard.offsetWidth; pcard.classList.add('pop'); }
+    $('#pCnt').textContent = `Пассажиров: ${S.used.length}. Ссылка на карточку для гостя есть в блоке ведущего (#host).`;
+  }
+  $('#nextP').onclick = () => {
+    const left = feat.filter(x => !S.used.includes(x));
+    const id = pick(left.length ? left : feat);
+    if (!left.length) S.used = [];
+    S.used.push(id); S.cur = id; store.set('pass', S); showP(id, true); chime(); drawVote(); mapSel(id);
+  };
+  $('#pReset').onclick = () => { S = { used: [], cur: null }; store.set('pass', S); V = {}; store.set('vote', V); idle(); drawVote(); };
+  if (S.cur && P[S.cur]) showP(S.cur); else idle();
+
+  // vote
+  let V = store.get('vote') || {};
+  function drawVote() {
+    const ids = S.used.length ? S.used : [];
+    const max = Math.max(1, ...ids.map(i => V[i] || 0));
+    $('#vote').innerHTML = ids.length ? ids.map(i => `<div class="vrow" style="--rc:${D.regions[P[i].r][2]}"><span>${rb(`《${P[i].n}|${P[i].k}》`)}</span><span class="n">${V[i] || 0}</span><button class="btn sm" data-v="${i}" aria-label="Голос за ${P[i].n}">＋</button><span class="bar"><i style="width:${(V[i] || 0) / max * 100}%"></i></span></div>`).join('')
+      : '<p class="note">Пока пусто: префектуры появятся после входа.</p>';
+    $$('#vote [data-v]').forEach(b => b.onclick = () => { V[b.dataset.v] = (V[b.dataset.v] || 0) + 1; store.set('vote', V); drawVote(); });
+  }
+  $('#vReset').onclick = () => { V = {}; store.set('vote', V); drawVote(); };
+  drawVote();
+
+  // map
+  const map = $('#map'), info = $('#info');
+  function mapSel(id) {
+    $$('.tile').forEach(t => t.classList.toggle('sel', t.dataset.id === id));
+    const p = P[id], r = D.regions[p.r];
+    info.innerHTML = `<span class="rgn" style="--rc:${r[2]}">${rb(r[0])}${rb('《地方|ちほう》')} · ${r[1]}</span><div class="in">${rb(`《${p.n}|${p.k}》`)}</div>
+      <p>${p.ru}</p><dl class="dl"><dt>Центр</dt><dd>${rb(p.cap)}</dd><dt>名物</dt><dd>${rb(p.m)}</dd>${p.f ? `<dt>名所</dt><dd>${rb(p.f.see)}</dd><dt>из Токио</dt><dd>${rb(p.f.tk)}</dd>` : ''}</dl>
+      ${p.f ? '<p class="note">Для посла: полная карточка с советом, сувениром и словом на диалекте открывается по ссылке из блока ведущего.</p>' : ''}`;
+  }
+  $$('.tile').forEach(t => t.onclick = () => mapSel(t.dataset.id));
+  info.innerHTML = `<p class="lbl">Как читать карту</p><p>Каждая плитка — префектура, цвет — регион (地方). Форма условная: это схема, как карта метро. Нажмите на плитку или на регион выше.</p>
+    <p class="jp" style="font-size:17px;line-height:1.9">1<ruby>都<rt>と</rt></ruby> · 1<ruby>道<rt>どう</rt></ruby> · 2<ruby>府<rt>ふ</rt></ruby> · 43<ruby>県<rt>けん</rt></ruby> ＝ 47</p>`;
+  $$('#regions .chip').forEach(b => b.onclick = () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    $$('#regions .chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', on);
+    map.classList.toggle('dim', on);
+    $$('.tile').forEach(t => t.classList.toggle('on', on && t.dataset.r === b.dataset.r));
+    const r = D.regions[b.dataset.r], n = D.prefs.filter(p => p.r === b.dataset.r);
+    $('#maplabel').innerHTML = on ? `${rb(r[0])}: ${n.length}` : 'Нажмите на префектуру';
+  });
+
+  // riddles
+  let R = 0, H = 1;
+  const rnav = $('#rnav');
+  rnav.innerHTML = D.riddles.map((_, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${i + 1}</button>`).join('');
+  function drawR() {
+    const [id, hs] = D.riddles[R];
+    $('#rhints').innerHTML = hs.slice(0, H).map((h, i) => `<div class="hint"><b>${i + 1}</b>${rb(h)}</div>`).join('');
+    $('#rMore').disabled = H >= 3;
+    $$('#rnav .chip').forEach(c => c.setAttribute('aria-pressed', +c.dataset.i === R));
+  }
+  $$('#rnav .chip').forEach(c => c.onclick = () => { R = +c.dataset.i; H = 1; drawR(); });
+  $('#rMore').onclick = () => { H = Math.min(3, H + 1); drawR(); };
+  $('#rAns').onclick = () => {
+    const id = D.riddles[R][0]; H = 3; drawR(); mapSel(id);
+    const t = $(`.tile[data-id="${id}"]`); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+  };
+  drawR();
+
+  // wish
+  $('#wishRand').onclick = () => { location.hash = 'wish-' + pick(D.wish).id; };
+
+  // hogen quiz
+  $$('.hq .opts button').forEach(b => b.onclick = () => {
+    const box = b.closest('.panel'), ok = +b.dataset.k === +box.dataset.a;
+    if (ok) { box.querySelectorAll('button').forEach(x => x.disabled = true); b.classList.add('ok'); box.querySelector('.where').hidden = false; chime(); }
+    else b.classList.add('ng');
+  });
+
+  // nozei
+  function sum() {
+    const s = $$('.gift[aria-pressed="true"]').reduce((a, g) => a + +g.dataset.y, 0), el = $('#sum');
+    el.textContent = s.toLocaleString('ja-JP') + ' 円'; el.classList.toggle('over', s > 30000);
+  }
+  $$('.gift').forEach(g => g.onclick = () => { g.setAttribute('aria-pressed', g.getAttribute('aria-pressed') !== 'true'); sum(); });
+  $('#nNext').onclick = () => { $$('.gift').forEach(g => g.setAttribute('aria-pressed', 'false')); sum(); };
+
+  // stamp
+  const cell2 = $('#cell2');
+  if (store.get('stamped')) cell2.classList.add('done');
+  $('#stampBtn').onclick = () => {
+    cell2.classList.remove('done'); void cell2.offsetWidth; cell2.classList.add('done'); thump(); store.set('stamped', true);
+    setTimeout(() => { $('#annc').innerHTML = '「<ruby>次<rt>つぎ</rt></ruby>は、<ruby>明治神宮前<rt>めいじじんぐうまえ</rt></ruby>です。」<br><span style="font:500 15px var(--ru);color:var(--muted)">Следующая станция 27.12, финал серии: お正月 и お年玉 за три штампа.</span>'; chime(); }, 700);
+  };
+
+  // timer
+  let left = 45, total = 45, tid = null;
+  const clock = $('#clock'), go = $('#tGo');
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  function draw() { clock.textContent = fmt(left); clock.classList.toggle('end', left === 0); }
+  function stop() { clearInterval(tid); tid = null; go.textContent = 'Старт'; }
+  go.onclick = () => {
+    if (tid) return stop();
+    if (left === 0) left = total;
+    go.textContent = 'Пауза';
+    tid = setInterval(() => { left--; draw(); if (left <= 0) { stop(); chime(); } }, 1000);
+  };
+  $$('[data-s]').forEach(b => b.onclick = () => { stop(); total = left = +b.dataset.s; draw(); });
+  draw();
+})();
+</script>
